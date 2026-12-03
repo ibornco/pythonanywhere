@@ -8,7 +8,7 @@ import hashlib, secrets
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.6'
+API_VERSION = '3.0.7'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
@@ -398,6 +398,23 @@ def stores_list():
     """The stores a new token can be bound to, for the issuing panel."""
     with connect() as c:
         rows = c.execute('SELECT id,code,name FROM stores ORDER BY code').fetchall()
+    return jsonify(stores=[dict(x) for x in rows])
+
+
+@store_api.get('/stores/overview')
+@master_only()
+def stores_overview():
+    """Per-store summary so the owner can see every store at a glance."""
+    with connect() as c:
+        rows = c.execute('''SELECT s.id,s.code,s.name,
+          (SELECT COUNT(*) FROM batches b WHERE b.store_id=s.id) batch_count,
+          (SELECT COALESCE(SUM(b.quantity),0) FROM batches b WHERE b.store_id=s.id) total_qty,
+          (SELECT MIN(b.expiry_date) FROM batches b WHERE b.store_id=s.id AND b.quantity>0) next_expiry,
+          (SELECT COUNT(*) FROM stock_movements m WHERE m.store_id=s.id) movement_count,
+          (SELECT COUNT(*) FROM price_checks pc WHERE pc.store_id=s.id AND pc.status='pending') pending_prices,
+          (SELECT COUNT(*) FROM transfers t WHERE t.store_id=s.id) transfer_count,
+          (SELECT MAX(a.created_at) FROM audit_log a WHERE a.store_id=s.id) last_activity
+          FROM stores s ORDER BY s.code''').fetchall()
     return jsonify(stores=[dict(x) for x in rows])
 
 
