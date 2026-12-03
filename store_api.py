@@ -7,10 +7,21 @@ from urllib.parse import unquote
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.1'
-CORS_HEADERS = 'Content-Type, X-Idempotency-Key, X-Store-Code, X-Store-Name'
+API_VERSION = '3.0.2'
+CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
+
+
+def api_tokens():
+    """Access tokens from the environment; an empty set leaves the API open."""
+    raw = os.environ.get('REMINDER_API_TOKENS', '')
+    return {t.strip() for t in raw.split(',') if t.strip()}
+
+
+def bearer_token():
+    header = request.headers.get('Authorization', '')
+    return header[7:].strip() if header[:7].lower() == 'bearer ' else ''
 
 
 @store_api.before_request
@@ -271,10 +282,17 @@ def save_idempotent_response(response):
 
 
 def auth():
-    """All endpoints are open; there is no login, role, or permission system."""
+    """Endpoints stay open until REMINDER_API_TOKENS is set in the WSGI file.
+    When it is (comma-separated tokens), every request must send
+    `Authorization: Bearer <token>` with one of those tokens, matching the
+    token field the Android app offers in Store > Store status."""
     def deco(fn):
         @wraps(fn)
         def wrapped(*args, **kwargs):
+            tokens = api_tokens()
+            if tokens:
+                if bearer_token() not in tokens:
+                    return jsonify(error='unauthorized'), 401
             request.store = resolve_store()
             request.store_user = default_store_user()
             return fn(*args, **kwargs)
