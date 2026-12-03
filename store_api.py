@@ -4,19 +4,26 @@ from functools import wraps
 from pathlib import Path
 from datetime import date, datetime, timezone
 from urllib.parse import unquote
+import hashlib, secrets
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.3'
+API_VERSION = '3.0.4'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
 
 
-def api_tokens():
-    """Access tokens from the environment; an empty set leaves the API open."""
+def master_tokens():
+    """Admin tokens from the environment; they can issue and revoke per-person
+    tokens. An empty set only disables the master role, not the per-person
+    tokens that already exist in the database."""
     raw = os.environ.get('REMINDER_API_TOKENS', '')
     return {t.strip() for t in raw.split(',') if t.strip()}
+
+
+def token_fingerprint(raw):
+    return hashlib.sha256(raw.encode('utf-8')).hexdigest()
 
 
 def bearer_token():
@@ -118,6 +125,12 @@ def init_store_db():
           id INTEGER PRIMARY KEY, store_id INTEGER REFERENCES stores(id),
           user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
           action TEXT NOT NULL, detail TEXT DEFAULT '', created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS api_tokens(
+          id INTEGER PRIMARY KEY, label TEXT DEFAULT '',
+          token_hash TEXT UNIQUE NOT NULL,
+          store_id INTEGER REFERENCES stores(id),
+          active INTEGER NOT NULL DEFAULT 1,
+          created_at TEXT DEFAULT CURRENT_TIMESTAMP, last_used_at TEXT);
         CREATE INDEX IF NOT EXISTS idx_batches_expiry ON batches(expiry_date);
         CREATE INDEX IF NOT EXISTS idx_movements_product ON stock_movements(product_id,moved_on);
         CREATE INDEX IF NOT EXISTS idx_price_checks_status ON price_checks(status,checked_on);
@@ -291,23 +304,119 @@ def save_idempotent_response(response):
     return response
 
 
+def resolve_store_by_id(sid):
+    """The store a per-person token is bound to, without header resolution."""
+    with connect() as c:
+        row = c.execute('SELECT * FROM stores WHERE id=?', (sid,)).fetchone()
+    if not row:
+        return None
+    store = dict(row)
+    store['created'] = False
+    return store
+
+
+def lookup_personal_token(bearer):
+    with connect() as c:
+        row = c.execute('SELECT * FROM api_tokens WHERE token_hash=? AND active=1',
+                        (token_fingerprint(bearer),)).fetchone()
+    return dict(row) if row else None
+
+
 def auth():
-    """Endpoints stay open until REMINDER_API_TOKENS is set in the WSGI file.
-    When it is (comma-separated tokens), every request must send
-    `Authorization: Bearer <token>` with one of those tokens, matching the
-    token field the Android app offers in Store > Store status."""
+    """Access control in three levels:
+    - A valid per-person token (issued through /tokens) opens only the store it
+      was issued for, no matter what X-Store-Code says.
+    - A master token from REMINDER_API_TOKENS acts on any requested store and
+      may manage tokens.
+    - If neither a master token exists nor any active per-person token has been
+      issued, the API stays open exactly like before."""
     def deco(fn):
         @wraps(fn)
         def wrapped(*args, **kwargs):
-            tokens = api_tokens()
-            if tokens:
-                if bearer_token() not in tokens:
-                    return jsonify(error='unauthorized'), 401
+            bearer = bearer_token()
+            personal = lookup_personal_token(bearer) if bearer else None
+            if personal:
+                if personal['store_id']:
+                    request.store = resolve_store_by_id(personal['store_id'])
+                    if not request.store:
+                        return jsonify(error='store_not_found'), 403
+                else:
+                    request.store = resolve_store()
+                request.store_user = default_store_user()
+                try:
+                    with connect() as c:
+                        c.execute('UPDATE api_tokens SET last_used_at=CURRENT_TIMESTAMP WHERE id=?',
+                                  (personal['id'],))
+                except Exception:
+                    current_app.logger.exception('Could not stamp token usage')
+                return fn(*args, **kwargs)
+            masters = master_tokens()
+            if masters:
+                if bearer in masters:
+                    request.store = resolve_store()
+                    request.store_user = default_store_user()
+                    return fn(*args, **kwargs)
+                return jsonify(error='unauthorized'), 401
+            with connect() as c:
+                locked = c.execute('SELECT 1 FROM api_tokens WHERE active=1 LIMIT 1').fetchone()
+            if locked:
+                # Once at least one personal token is issued, the API is closed
+                # to everyone else — even to holders of an old build.
+                return jsonify(error='unauthorized'), 401
             request.store = resolve_store()
             request.store_user = default_store_user()
             return fn(*args, **kwargs)
         return wrapped
     return deco
+
+
+def master_only():
+    """Token management is reserved for REMINDER_API_TOKENS holders."""
+    def deco(fn):
+        @wraps(fn)
+        def wrapped(*args, **kwargs):
+            masters = master_tokens()
+            if not masters or bearer_token() not in masters:
+                return jsonify(error='unauthorized'), 401
+            return fn(*args, **kwargs)
+        return wrapped
+    return deco
+
+
+@store_api.get('/tokens')
+@master_only()
+def tokens_list():
+    with connect() as c:
+        rows = c.execute('''SELECT t.id,t.label,t.active,t.created_at,t.last_used_at,s.code store_code
+          FROM api_tokens t LEFT JOIN stores s ON s.id=t.store_id ORDER BY t.id DESC''').fetchall()
+    return jsonify(tokens=[dict(x) for x in rows])
+
+
+@store_api.post('/tokens')
+@master_only()
+def tokens_create():
+    b = request.get_json(silent=True) or {}
+    label = str(b.get('label', '')).strip()[:80]
+    code = normalize_store_code(b.get('store_code', ''))
+    raw = secrets.token_urlsafe(24)
+    with connect() as c:
+        sid = None
+        if code:
+            row = c.execute('SELECT id FROM stores WHERE code=?', (code,)).fetchone()
+            sid = row['id'] if row else c.execute(
+                'INSERT INTO stores(code,name) VALUES(?,?)', (code, code)).lastrowid
+        c.execute('INSERT INTO api_tokens(label,token_hash,store_id) VALUES(?,?,?)',
+                  (label, token_fingerprint(raw), sid))
+    # The raw token is shown exactly once; only its SHA-256 is stored.
+    return jsonify(ok=True, token=raw), 201
+
+
+@store_api.delete('/tokens/<int:tid>')
+@master_only()
+def tokens_revoke(tid):
+    with connect() as c:
+        c.execute('UPDATE api_tokens SET active=0 WHERE id=?', (tid,))
+    return jsonify(ok=True)
 
 
 def audit(c, user_id, action, detail=''):
