@@ -8,7 +8,7 @@ import hashlib, secrets
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.5'
+API_VERSION = '3.0.6'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
@@ -653,6 +653,20 @@ def bootstrap():
 @store_api.get('/version')
 def version():
     return jsonify(service='reminder-store-api', version=API_VERSION)
+
+
+@store_api.get('/whoami')
+def whoami():
+    """Tells a holder what its token opens, without touching any data."""
+    bearer = bearer_token()
+    personal = lookup_personal_token(bearer) if bearer else None
+    if personal:
+        store = resolve_store_by_id(personal['store_id']) if personal['store_id'] else resolve_store(create=False)
+        return jsonify(kind='personal', label=personal['label'],
+                       store=({'code': store['code'], 'name': store['name']} if store else None))
+    if bearer and bearer in master_tokens():
+        return jsonify(kind='master')
+    return jsonify(error='unauthorized'), 401
 
 
 @store_api.get('/ledger')
