@@ -8,7 +8,7 @@ import hashlib, secrets
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.7'
+API_VERSION = '3.0.8'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
@@ -404,18 +404,22 @@ def stores_list():
 @store_api.get('/stores/overview')
 @master_only()
 def stores_overview():
-    """Per-store summary so the owner can see every store at a glance."""
+    """Which store has which (active) admin, and when each was last used."""
     with connect() as c:
-        rows = c.execute('''SELECT s.id,s.code,s.name,
-          (SELECT COUNT(*) FROM batches b WHERE b.store_id=s.id) batch_count,
-          (SELECT COALESCE(SUM(b.quantity),0) FROM batches b WHERE b.store_id=s.id) total_qty,
-          (SELECT MIN(b.expiry_date) FROM batches b WHERE b.store_id=s.id AND b.quantity>0) next_expiry,
-          (SELECT COUNT(*) FROM stock_movements m WHERE m.store_id=s.id) movement_count,
-          (SELECT COUNT(*) FROM price_checks pc WHERE pc.store_id=s.id AND pc.status='pending') pending_prices,
-          (SELECT COUNT(*) FROM transfers t WHERE t.store_id=s.id) transfer_count,
-          (SELECT MAX(a.created_at) FROM audit_log a WHERE a.store_id=s.id) last_activity
-          FROM stores s ORDER BY s.code''').fetchall()
-    return jsonify(stores=[dict(x) for x in rows])
+        stores = c.execute('SELECT id,code,name FROM stores ORDER BY code').fetchall()
+        tokens = c.execute('''SELECT label,last_used_at,store_id FROM api_tokens
+          WHERE active=1 ORDER BY last_used_at DESC''').fetchall()
+    by_store = {}
+    for t in tokens:
+        by_store.setdefault(t['store_id'], []).append(t)
+    out = []
+    for s in stores:
+        admins = [{'label': (t['label'] or 'بدون نام'),
+                   'last_used_at': t['last_used_at']}
+                  for t in by_store.get(s['id'], [])]
+        out.append({'code': s['code'], 'name': s['name'],
+                    'admins': admins, 'admin_count': len(admins)})
+    return jsonify(stores=out)
 
 
 @store_api.post('/tokens')
