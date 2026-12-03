@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1018"><title>یادآور من</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head><body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="hero"><div class="hero-top"><div><div class="eyebrow">PERSONAL SPACE</div><h1 id="pageTitle">یادآور من <span>⏰</span></h1><p id="today"></p></div><button class="icon-btn" id="settingsBtn" aria-label="تنظیمات">⚙</button></div>
+<div class="stats" id="stats"></div></header>
+<main class="main">
+<div class="notice" id="notice"><div><b>اعلان‌ها خاموش‌اند</b><small>برای دریافت هشدار هنگام باز بودن برنامه فعالشان کن.</small></div><button class="primary small" id="enableNotify">فعال‌سازی</button></div>
+<section id="reminderSection">
+<div class="segmented" id="remTabs"><button class="active" data-tab="up">پیش رو</button><button data-tab="td">امروز</button><button data-tab="dn">انجام‌شده</button></div>
+<div id="reminderList" class="list"></div></section>
+<section id="expirySection" hidden><div class="filters" id="expiryFilters"><button class="active" data-filter="all">همه</button><button data-filter="ex">منقضی</button><button data-filter="wn">نزدیک</button><button data-filter="ok">سالم</button></div><div id="expiryList" class="list"></div></section>
+</main>
+<nav class="bottom-nav"><button id="navRem" class="nav-item active"><span>🔔</span>یادآور</button><button id="addBtn" class="add-fab">+</button><button id="navExp" class="nav-item"><span>📦</span>تاریخ مصرف</button></nav>
+<div class="overlay" id="editor"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><span class="eyebrow" id="formEyebrow">NEW ITEM</span><h2 id="formTitle">یادآوری جدید</h2></div><button class="icon-btn close" data-close>✕</button></div>
+<div id="remForm"><label>عنوان</label><input id="rTitle" placeholder="مثلاً پیگیری سفارش"><label>توضیح</label><textarea id="rNote" placeholder="جزئیات اختیاری"></textarea><label>زمان یادآوری</label><input id="rDate" type="datetime-local"><div class="quick" id="quickTimes"><button data-min="10">۱۰ دقیقه</button><button data-min="60">۱ ساعت</button><button data-tomorrow="1">فردا ۹ صبح</button></div><label>دسته‌بندی</label><div class="pills" id="rCats"><button data-cat="shop" class="chosen">🏪 فروشگاه</button><button data-cat="work">💼 کار</button><button data-cat="me">🌿 شخصی</button><button data-cat="hl">❤️ سلامت</button></div><label>تکرار</label><select id="rRepeat"><option value="">یک بار</option><option value="d">هر روز</option><option value="w">هر هفته</option><option value="m">هر ماه</option></select></div>
+<div id="expForm" hidden><label>نام کالا</label><input id="eName" placeholder="مثلاً شیر یک لیتری"><label>تاریخ انقضا</label><input id="eDate" type="date"><div class="quick" id="quickExpiry"><button data-days="7">۱ هفته</button><button data-days="30">۱ ماه</button><button data-days="90">۳ ماه</button><button data-days="365">۱ سال</button></div><label>تعداد / محل قفسه</label><input id="eQty" placeholder="مثلاً ۱۲ عدد - قفسه ۳"><label>دسته‌بندی</label><div class="pills" id="eCats"><button data-cat="food" class="chosen">🥛 خوراکی</button><button data-cat="drug">💊 دارویی</button><button data-cat="care">🧴 بهداشتی</button><button data-cat="oth">📦 سایر</button></div></div>
+<div class="sheet-actions"><button class="ghost" data-close>انصراف</button><button class="primary" id="saveBtn">ذخیره تغییرات</button></div></div></div>
+<div class="overlay center" id="settings"><div class="sheet compact"><div class="sheet-handle"></div><div class="sheet-head"><h2>تنظیمات</h2><button class="icon-btn close" data-close>✕</button></div><label class="switch"><span>صدای هشدار</span><input type="checkbox" id="soundSetting" checked></label><label class="switch"><span>لرزش</span><input type="checkbox" id="vibeSetting" checked></label><label>هشدار انقضا از چند روز قبل</label><select id="warningDays"><option value="3">۳ روز</option><option value="7" selected>۷ روز</option><option value="14">۱۴ روز</option><option value="30">۳۰ روز</option></select><hr><h3>تغییر رمز عبور</h3><input id="oldPassword" type="password" placeholder="رمز فعلی"><input id="newPassword" type="password" placeholder="رمز جدید (حداقل ۸ کاراکتر)"><button class="primary full" id="changePassword">ثبت رمز جدید</button><form action="/logout" method="post"><button class="ghost full logout">خروج از حساب</button></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

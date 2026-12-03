@@ -1,0 +1,7 @@
+[
+  {
+    "username": "admin",
+    "password_hash": "scrypt:32768:8:1$G0kqRCXK6rKBQyZb$75b9c0f9ffdd6c711388550bf423179c9f4565d2b99d335fa8697d8886afe21f51d8179d72492127ec5288a27e68ae562eb8bd16fabe007a25da2b12459e3f0f",
+    "must_change_password": true
+  }
+]

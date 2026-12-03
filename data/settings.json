@@ -1,0 +1,5 @@
+{
+  "expiry_warning_days": 7,
+  "sound": true,
+  "vibration": true
+}
