@@ -7,7 +7,7 @@ from urllib.parse import unquote
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.2'
+API_VERSION = '3.0.3'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
@@ -139,12 +139,11 @@ def init_store_db():
             c.execute('INSERT INTO stores(code,name) VALUES(?,?)', (default_code, 'فروشگاه اصلی'))
             store_row = c.execute('SELECT id FROM stores WHERE code=?', (default_code,)).fetchone()
         default_store_id = store_row['id']
-        for table in ('products', 'audit_log', 'notifications'):
+        for table in ('audit_log', 'notifications'):
             cols = [row['name'] for row in c.execute(f'PRAGMA table_info({table})').fetchall()]
             if 'store_id' not in cols:
                 c.execute(f'ALTER TABLE {table} ADD COLUMN store_id INTEGER REFERENCES stores(id)')
             c.execute(f'UPDATE {table} SET store_id=? WHERE store_id IS NULL', (default_store_id,))
-        c.execute('CREATE INDEX IF NOT EXISTS idx_products_store ON products(store_id)')
         c.execute('CREATE INDEX IF NOT EXISTS idx_audit_store ON audit_log(store_id, id DESC)')
         c.execute('CREATE INDEX IF NOT EXISTS idx_notifications_store ON notifications(store_id, user_id, created_at DESC)')
         # Management-only build: keep a single active store account.
@@ -163,6 +162,17 @@ def init_store_db():
             c.execute("ALTER TABLE products ADD COLUMN brand TEXT DEFAULT ''")
         if 'product_type' not in pd_cols:
             c.execute("ALTER TABLE products ADD COLUMN product_type TEXT DEFAULT ''")
+        # Shared product catalog (3.0.3): every store sees the same products;
+        # only batches, movements, transfers and price checks are per store.
+        # First each child table learns about its store, then the catalog
+        # itself is released from store ownership.
+        for table in ('batches', 'stock_movements', 'transfers', 'price_checks'):
+            cols = [row['name'] for row in c.execute(f'PRAGMA table_info({table})').fetchall()]
+            if 'store_id' not in cols:
+                c.execute(f'ALTER TABLE {table} ADD COLUMN store_id INTEGER REFERENCES stores(id)')
+            c.execute(f'''UPDATE {table} SET store_id=(SELECT p.store_id FROM products p WHERE p.id={table}.product_id)
+              WHERE store_id IS NULL''')
+        c.execute('UPDATE products SET store_id=NULL')
 
 
 def valid_date(value):
@@ -309,13 +319,14 @@ def audit(c, user_id, action, detail=''):
 
 
 def fetch_product_rows(c, sid):
+    # The catalog is shared; a store only sees its own expiry batches.
     return c.execute('''SELECT p.id,p.name,p.barcode,p.brand,p.product_type,c.name category,b.id batch_id,b.quantity,b.expiry_date,
       (SELECT bic.counted_quantity FROM batch_inventory_checks bic WHERE bic.batch_id=b.id ORDER BY bic.checked_at DESC,bic.id DESC LIMIT 1) checked_quantity,
       (SELECT bic.checked_at FROM batch_inventory_checks bic WHERE bic.batch_id=b.id ORDER BY bic.checked_at DESC,bic.id DESC LIMIT 1) checked_at,
       (SELECT u.display_name FROM batch_inventory_checks bic JOIN users u ON u.id=bic.user_id WHERE bic.batch_id=b.id ORDER BY bic.checked_at DESC,bic.id DESC LIMIT 1) checked_by
       FROM products p LEFT JOIN categories c ON c.id=p.category_id
-      LEFT JOIN batches b ON b.product_id=p.id
-      WHERE p.store_id=? ORDER BY p.name,b.expiry_date''', (sid,)).fetchall()
+      LEFT JOIN batches b ON b.product_id=p.id AND b.store_id=?
+      WHERE p.store_id IS NULL ORDER BY p.name,b.expiry_date''', (sid,)).fetchall()
 
 
 @store_api.get('/products')
@@ -346,12 +357,28 @@ def product_create():
             cid = c.execute('SELECT id FROM categories WHERE name=?', (cat,)).fetchone()['id']
         else:
             cid = None
-        cur = c.execute('INSERT INTO products(store_id,name,barcode,brand,product_type,category_id,created_by) VALUES(?,?,?,?,?,?,?)',
-                        (store_id(), name, barcode, brand, product_type, cid, request.store_user['id']))
+        # The catalog is shared between stores: an identical barcode or name
+        # reuses the existing product instead of creating a duplicate.
+        existing = None
+        if barcode:
+            existing = c.execute('SELECT id FROM products WHERE barcode=?', (barcode,)).fetchone()
+        if not existing:
+            existing = c.execute('SELECT id FROM products WHERE lower(name)=lower(?)', (name,)).fetchone()
+        if existing:
+            pid = existing['id']
+            batch_id = None
+            if expiry:
+                batch_id = c.execute('INSERT INTO batches(product_id,store_id,quantity,expiry_date) VALUES(?,?,?,?)',
+                                     (pid, store_id(), qty, expiry)).lastrowid
+            audit(c, request.store_user['id'], 'product_reuse', name)
+            return jsonify(ok=True, id=pid, batch_id=batch_id, existing=True), 200
+        cur = c.execute('INSERT INTO products(name,barcode,brand,product_type,category_id,created_by) VALUES(?,?,?,?,?,?)',
+                        (name, barcode, brand, product_type, cid, request.store_user['id']))
         pid = cur.lastrowid
         batch_id = None
         if expiry:
-            batch_cur = c.execute('INSERT INTO batches(product_id,quantity,expiry_date) VALUES(?,?,?)', (pid, qty, expiry))
+            batch_cur = c.execute('INSERT INTO batches(product_id,store_id,quantity,expiry_date) VALUES(?,?,?,?)',
+                                  (pid, store_id(), qty, expiry))
             batch_id = batch_cur.lastrowid
         audit(c, request.store_user['id'], 'product_create', name)
     return jsonify(ok=True, id=pid, batch_id=batch_id), 201
@@ -369,9 +396,10 @@ def batch_create(pid):
     if qty < 0 or not valid_date(expiry):
         return jsonify(error='invalid_batch'), 400
     with connect() as c:
-        if not c.execute('SELECT id FROM products WHERE id=? AND store_id=?', (pid, store_id())).fetchone():
+        if not c.execute('SELECT id FROM products WHERE id=?', (pid,)).fetchone():
             return jsonify(error='not_found'), 404
-        cur = c.execute('INSERT INTO batches(product_id,quantity,expiry_date) VALUES(?,?,?)', (pid, qty, expiry))
+        cur = c.execute('INSERT INTO batches(product_id,store_id,quantity,expiry_date) VALUES(?,?,?,?)',
+                        (pid, store_id(), qty, expiry))
     return jsonify(ok=True, batch_id=cur.lastrowid), 201
 
 
@@ -387,8 +415,8 @@ def batch_inventory_check(bid):
         return jsonify(error='invalid_quantity'), 400
     user = request.store_user
     with connect() as c:
-        batch = c.execute('''SELECT b.id FROM batches b JOIN products p ON p.id=b.product_id
-          WHERE b.id=? AND p.store_id=?''', (bid, store_id())).fetchone()
+        batch = c.execute('''SELECT b.id FROM batches b
+          WHERE b.id=? AND b.store_id=?''', (bid, store_id())).fetchone()
         if not batch:
             return jsonify(error='not_found'), 404
         c.execute('UPDATE batches SET quantity=? WHERE id=?', (qty, bid))
@@ -402,8 +430,8 @@ def batch_inventory_check(bid):
 def batch_update(bid):
     b = request.get_json(silent=True) or {}
     with connect() as c:
-        batch = c.execute('''SELECT b.* FROM batches b JOIN products p ON p.id=b.product_id
-          WHERE b.id=? AND p.store_id=?''', (bid, store_id())).fetchone()
+        batch = c.execute('''SELECT b.* FROM batches b
+          WHERE b.id=? AND b.store_id=?''', (bid, store_id())).fetchone()
         if not batch:
             return jsonify(error='not_found'), 404
         try:
@@ -421,8 +449,7 @@ def batch_update(bid):
 @auth()
 def batch_delete(bid):
     with connect() as c:
-        c.execute('''DELETE FROM batches WHERE id=? AND product_id IN
-          (SELECT id FROM products WHERE store_id=?)''', (bid, store_id()))
+        c.execute('DELETE FROM batches WHERE id=? AND store_id=?', (bid, store_id()))
     return jsonify(ok=True)
 
 
@@ -438,7 +465,7 @@ def product_update(pid):
     if not name:
         return jsonify(error='name_required'), 400
     with connect() as c:
-        if not c.execute('SELECT id FROM products WHERE id=? AND store_id=?', (pid, store_id())).fetchone():
+        if not c.execute('SELECT id FROM products WHERE id=?', (pid,)).fetchone():
             return jsonify(error='not_found'), 404
         cid = None
         if category:
@@ -452,8 +479,9 @@ def product_update(pid):
 @store_api.delete('/products/<int:pid>')
 @auth()
 def product_delete(pid):
+    # Deleting from the shared catalog removes the product for every store.
     with connect() as c:
-        c.execute('DELETE FROM products WHERE id=? AND store_id=?', (pid, store_id()))
+        c.execute('DELETE FROM products WHERE id=?', (pid,))
     return jsonify(ok=True)
 
 
@@ -478,7 +506,7 @@ def bootstrap():
           m.created_at,p.name product_name,u.display_name created_by_name
           FROM stock_movements m JOIN products p ON p.id=m.product_id
           LEFT JOIN users u ON u.id=m.created_by
-          WHERE p.store_id=?
+          WHERE m.store_id=?
           ORDER BY m.moved_on DESC,m.id DESC LIMIT 500''', (sid,)).fetchall()]
         prices = [dict(x) for x in c.execute('''SELECT pc.id,pc.product_id,pc.shelf_price,pc.cash_price,pc.note,
           pc.status,pc.checked_on,pc.created_at,pc.reviewed_by,pc.reviewed_at,p.name product_name,
@@ -486,13 +514,13 @@ def bootstrap():
           FROM price_checks pc JOIN products p ON p.id=pc.product_id
           LEFT JOIN users u ON u.id=pc.created_by
           LEFT JOIN users ru ON ru.id=pc.reviewed_by
-          WHERE p.store_id=?
+          WHERE pc.store_id=?
           ORDER BY pc.id DESC LIMIT 300''', (sid,)).fetchall()]
         transfers = [dict(x) for x in c.execute('''SELECT t.id,t.product_id,t.kind,t.quantity,t.branch_no,
           t.transfer_date,t.created_at,p.name product_name,u.display_name created_by_name
           FROM transfers t JOIN products p ON p.id=t.product_id
           LEFT JOIN users u ON u.id=t.created_by
-          WHERE p.store_id=?
+          WHERE t.store_id=?
           ORDER BY t.transfer_date DESC,t.id DESC LIMIT 500''', (sid,)).fetchall()]
     return jsonify(profile={'id': u['id'], 'username': u['username'],
                             'display_name': u['display_name']},
@@ -519,7 +547,7 @@ def ledger_get():
           p.name product_name,u.display_name created_by_name
           FROM stock_movements m JOIN products p ON p.id=m.product_id
           LEFT JOIN users u ON u.id=m.created_by
-          WHERE p.store_id=? AND m.moved_on BETWEEN ? AND ?
+          WHERE m.store_id=? AND m.moved_on BETWEEN ? AND ?
           ORDER BY m.moved_on DESC,m.id DESC LIMIT 500''',
           (store_id(), start, end)).fetchall()
     return jsonify(ledger=[dict(x) for x in rows])
@@ -540,10 +568,10 @@ def ledger_create():
     if kind not in ('in', 'out') or quantity <= 0 or not valid_date(moved_on):
         return jsonify(error='invalid_movement'), 400
     with connect() as c:
-        if not c.execute('SELECT id FROM products WHERE id=? AND store_id=?', (product_id, store_id())).fetchone():
+        if not c.execute('SELECT id FROM products WHERE id=?', (product_id,)).fetchone():
             return jsonify(error='not_found'), 404
-        cur = c.execute('''INSERT INTO stock_movements(product_id,kind,quantity,note,moved_on,created_by)
-          VALUES(?,?,?,?,?,?)''', (product_id, kind, quantity, note, moved_on, request.store_user['id']))
+        cur = c.execute('''INSERT INTO stock_movements(product_id,store_id,kind,quantity,note,moved_on,created_by)
+          VALUES(?,?,?,?,?,?,?)''', (product_id, store_id(), kind, quantity, note, moved_on, request.store_user['id']))
         audit(c, request.store_user['id'], 'ledger_create', f'{kind} {quantity} product={product_id}')
     return jsonify(ok=True, id=cur.lastrowid), 201
 
@@ -552,8 +580,7 @@ def ledger_create():
 @auth()
 def ledger_delete(mid):
     with connect() as c:
-        c.execute('''DELETE FROM stock_movements WHERE id=? AND product_id IN
-          (SELECT id FROM products WHERE store_id=?)''', (mid, store_id()))
+        c.execute('DELETE FROM stock_movements WHERE id=? AND store_id=?', (mid, store_id()))
         audit(c, request.store_user['id'], 'ledger_delete', f'id={mid}')
     return jsonify(ok=True)
 
@@ -571,7 +598,7 @@ def transfers_get():
           p.name product_name,u.display_name created_by_name
           FROM transfers t JOIN products p ON p.id=t.product_id
           LEFT JOIN users u ON u.id=t.created_by
-          WHERE p.store_id=? AND t.transfer_date BETWEEN ? AND ?'''
+          WHERE t.store_id=? AND t.transfer_date BETWEEN ? AND ?'''
         params = [store_id(), start, end]
         if kind in ('in', 'out'):
             query += ' AND t.kind=?'
@@ -597,10 +624,10 @@ def transfer_create():
     if kind not in ('in', 'out') or quantity <= 0 or not valid_date(transfer_date):
         return jsonify(error='invalid_transfer'), 400
     with connect() as c:
-        if not c.execute('SELECT id FROM products WHERE id=? AND store_id=?', (product_id, store_id())).fetchone():
+        if not c.execute('SELECT id FROM products WHERE id=?', (product_id,)).fetchone():
             return jsonify(error='not_found'), 404
-        cur = c.execute('''INSERT INTO transfers(product_id,kind,quantity,branch_no,transfer_date,created_by)
-          VALUES(?,?,?,?,?,?)''', (product_id, kind, quantity, branch_no, transfer_date, request.store_user['id']))
+        cur = c.execute('''INSERT INTO transfers(product_id,store_id,kind,quantity,branch_no,transfer_date,created_by)
+          VALUES(?,?,?,?,?,?,?)''', (product_id, store_id(), kind, quantity, branch_no, transfer_date, request.store_user['id']))
         audit(c, request.store_user['id'], 'transfer_create', f'{kind} {quantity} product={product_id} branch={branch_no}')
     return jsonify(ok=True, id=cur.lastrowid), 201
 
@@ -609,8 +636,7 @@ def transfer_create():
 @auth()
 def transfer_delete(tid):
     with connect() as c:
-        c.execute('''DELETE FROM transfers WHERE id=? AND product_id IN
-          (SELECT id FROM products WHERE store_id=?)''', (tid, store_id()))
+        c.execute('DELETE FROM transfers WHERE id=? AND store_id=?', (tid, store_id()))
         audit(c, request.store_user['id'], 'transfer_delete', f'id={tid}')
     return jsonify(ok=True)
 
@@ -623,12 +649,12 @@ def prices_get():
         if status in ('open', 'closed'):
             rows = c.execute('''SELECT pc.*,p.name product_name,u.display_name created_by_name
               FROM price_checks pc JOIN products p ON p.id=pc.product_id
-              LEFT JOIN users u ON u.id=pc.created_by WHERE pc.status=? AND p.store_id=?
+              LEFT JOIN users u ON u.id=pc.created_by WHERE pc.status=? AND pc.store_id=?
               ORDER BY pc.id DESC LIMIT 300''', (status, store_id())).fetchall()
         else:
             rows = c.execute('''SELECT pc.*,p.name product_name,u.display_name created_by_name
               FROM price_checks pc JOIN products p ON p.id=pc.product_id
-              LEFT JOIN users u ON u.id=pc.created_by WHERE p.store_id=?
+              LEFT JOIN users u ON u.id=pc.created_by WHERE pc.store_id=?
               ORDER BY pc.id DESC LIMIT 300''', (store_id(),)).fetchall()
     return jsonify(prices=[dict(x) for x in rows])
 
@@ -648,10 +674,10 @@ def price_create():
     if shelf < 0 or cash < 0 or shelf == cash or not valid_date(checked_on):
         return jsonify(error='invalid_prices'), 400
     with connect() as c:
-        if not c.execute('SELECT id FROM products WHERE id=? AND store_id=?', (product_id, store_id())).fetchone():
+        if not c.execute('SELECT id FROM products WHERE id=?', (product_id,)).fetchone():
             return jsonify(error='not_found'), 404
-        cur = c.execute('''INSERT INTO price_checks(product_id,shelf_price,cash_price,note,checked_on,created_by)
-          VALUES(?,?,?,?,?,?)''', (product_id, shelf, cash, note, checked_on, request.store_user['id']))
+        cur = c.execute('''INSERT INTO price_checks(product_id,store_id,shelf_price,cash_price,note,checked_on,created_by)
+          VALUES(?,?,?,?,?,?,?)''', (product_id, store_id(), shelf, cash, note, checked_on, request.store_user['id']))
         price_id = cur.lastrowid
         audit(c, request.store_user['id'], 'price_report', f'product={product_id} shelf={shelf} cash={cash}')
     return jsonify(ok=True, id=price_id), 201
@@ -665,8 +691,8 @@ def price_update(cid):
     if status not in ('open', 'closed'):
         return jsonify(error='invalid_status'), 400
     with connect() as c:
-        row = c.execute('''SELECT pc.id FROM price_checks pc JOIN products p ON p.id=pc.product_id
-          WHERE pc.id=? AND p.store_id=?''', (cid, store_id())).fetchone()
+        row = c.execute('''SELECT pc.id FROM price_checks pc
+          WHERE pc.id=? AND pc.store_id=?''', (cid, store_id())).fetchone()
         if not row:
             return jsonify(error='not_found'), 404
         if status == 'closed':
@@ -682,8 +708,7 @@ def price_update(cid):
 @auth()
 def price_delete(cid):
     with connect() as c:
-        c.execute('''DELETE FROM price_checks WHERE id=? AND product_id IN
-          (SELECT id FROM products WHERE store_id=?)''', (cid, store_id()))
+        c.execute('DELETE FROM price_checks WHERE id=? AND store_id=?', (cid, store_id()))
         audit(c, request.store_user['id'], 'price_delete', f'id={cid}')
     return jsonify(ok=True)
 
@@ -693,8 +718,8 @@ def price_delete(cid):
 def price_approve(cid):
     u = request.store_user
     with connect() as c:
-        row = c.execute('''SELECT pc.id,pc.created_by FROM price_checks pc JOIN products p ON p.id=pc.product_id
-          WHERE pc.id=? AND p.store_id=?''', (cid, store_id())).fetchone()
+        row = c.execute('''SELECT pc.id,pc.created_by FROM price_checks pc
+          WHERE pc.id=? AND pc.store_id=?''', (cid, store_id())).fetchone()
         if not row:
             return jsonify(error='not_found'), 404
         c.execute('UPDATE price_checks SET status=\'approved\',reviewed_by=?,reviewed_at=CURRENT_TIMESTAMP WHERE id=?',
@@ -708,8 +733,8 @@ def price_approve(cid):
 def price_reject(cid):
     u = request.store_user
     with connect() as c:
-        row = c.execute('''SELECT pc.id,pc.created_by FROM price_checks pc JOIN products p ON p.id=pc.product_id
-          WHERE pc.id=? AND p.store_id=?''', (cid, store_id())).fetchone()
+        row = c.execute('''SELECT pc.id,pc.created_by FROM price_checks pc
+          WHERE pc.id=? AND pc.store_id=?''', (cid, store_id())).fetchone()
         if not row:
             return jsonify(error='not_found'), 404
         c.execute('UPDATE price_checks SET status=\'rejected\',reviewed_by=?,reviewed_at=CURRENT_TIMESTAMP WHERE id=?',
