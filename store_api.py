@@ -8,7 +8,7 @@ import hashlib, secrets
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.4'
+API_VERSION = '3.0.5'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
@@ -392,19 +392,30 @@ def tokens_list():
     return jsonify(tokens=[dict(x) for x in rows])
 
 
+@store_api.get('/stores')
+@master_only()
+def stores_list():
+    """The stores a new token can be bound to, for the issuing panel."""
+    with connect() as c:
+        rows = c.execute('SELECT id,code,name FROM stores ORDER BY code').fetchall()
+    return jsonify(stores=[dict(x) for x in rows])
+
+
 @store_api.post('/tokens')
 @master_only()
 def tokens_create():
     b = request.get_json(silent=True) or {}
     label = str(b.get('label', '')).strip()[:80]
+    # Every personal token is bound to exactly one store: its holder can only
+    # open that store, no matter what X-Store-Code says.
     code = normalize_store_code(b.get('store_code', ''))
+    if not code:
+        return jsonify(error='store_required'), 400
     raw = secrets.token_urlsafe(24)
     with connect() as c:
-        sid = None
-        if code:
-            row = c.execute('SELECT id FROM stores WHERE code=?', (code,)).fetchone()
-            sid = row['id'] if row else c.execute(
-                'INSERT INTO stores(code,name) VALUES(?,?)', (code, code)).lastrowid
+        row = c.execute('SELECT id FROM stores WHERE code=?', (code,)).fetchone()
+        sid = row['id'] if row else c.execute(
+            'INSERT INTO stores(code,name) VALUES(?,?)', (code, code)).lastrowid
         c.execute('INSERT INTO api_tokens(label,token_hash,store_id) VALUES(?,?,?)',
                   (label, token_fingerprint(raw), sid))
     # The raw token is shown exactly once; only its SHA-256 is stored.
