@@ -325,6 +325,21 @@ body{background:#05090a}
   radial-gradient(48% 30% at 108% 88%,#3d2a5e55 0,transparent 62%),
   linear-gradient(168deg,#101c18 0,#080e0d 58%,#0c1613 100%);
 }
+/* نور محیطی متحرک: فقط transform/opacity (روی GPU) — بدون فیلتر، بدون reflow */
+.app-glow{position:absolute;inset:-14%;z-index:0;pointer-events:none;overflow:visible}
+.app-glow i{position:absolute;border-radius:50%;opacity:.6;will-change:transform}
+.app-glow .g1{width:72%;height:46%;top:-14%;right:-20%;
+  background:radial-gradient(closest-side,#2f6a4570,transparent 72%);
+  animation:glowDrift1 26s ease-in-out infinite alternate}
+.app-glow .g2{width:62%;height:42%;bottom:-16%;left:-18%;
+  background:radial-gradient(closest-side,#1b545670,transparent 72%);
+  animation:glowDrift2 34s ease-in-out infinite alternate}
+@keyframes glowDrift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7%,8%,0) scale(1.14)}}
+@keyframes glowDrift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8%,-7%,0) scale(1.09)}}
+body.light .app-glow .g1{background:radial-gradient(closest-side,#cfe9d4,transparent 72%)}
+body.light .app-glow .g2{background:radial-gradient(closest-side,#d5e9ef,transparent 72%)}
+@media (prefers-reduced-motion:reduce){.app-glow i{animation:none}}
+.header,.content{position:relative;z-index:1}
 .hero{
  background:
   linear-gradient(122deg,#ffffff26 0,#ffffff00 42%),
@@ -756,6 +771,7 @@ body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol>
 </svg>
 <div class="app">
+<div class="app-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
 
 <header class="header">
  <div>
