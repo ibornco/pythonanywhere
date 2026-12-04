@@ -1409,7 +1409,7 @@ function storeErrorText(e) {
   const msg = (e && e.message) || 'نامشخص';
   const map = {
     not_found: 'مورد موردنظر روی سرور پیدا نشد.',
-    unauthorized: 'سرور توکن را نپذیرفت. چک کن: فایل store_api.py نسخه 3.0.8 روی سرور باشد؛ در WSGI مقدار REMINDER_API_TOKENS دقیقاً همین رشته باشد (بدون کوتیشن، فاصله یا خط اضافه)؛ توکن لغو نشده باشد. وضعیت سرور: /api/v1/health',
+    unauthorized: 'سرور توکن را نپذیرفت. توکن را از پشتیبانی بگیر و دقیقاً همان را وارد کن.',
     store_not_found: 'فروشگاهِ این توکن روی سرور پیدا نشد. کد فروشگاه یا توکن را بررسی کنید.',
     store_required: 'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',
     timeout: 'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',
@@ -1832,7 +1832,7 @@ async function storeVerifyToken() {
   try {
     const info = await storeHttp('GET', '/whoami', null, null, raw);
     let msg;
-    if (info.kind === 'master') msg = 'این توکن، <b>توکن مدیر</b> است و به همه فروشگاهها دسترسی دارد.';
+    if (info.kind === 'master') msg = 'این توکن، توکن مدیر است.';
     else if (info.kind === 'personal' && info.store) msg = 'این توکن برای فروشگاه <b>' + esc(info.store.name || info.store.code) + '</b> (' + esc(info.store.code) + ') صادر شده' + (info.label ? ' — ' + esc(info.label) : '') + '.';
     else msg = 'توکن معتبر است.';
     db.settings.isMaster = info.kind === 'master';
@@ -1859,7 +1859,7 @@ async function storeSaveServer() {
   if (db.settings.storeToken) {
     try {
       const info = await storeHttp('GET', '/whoami', null, null, db.settings.storeToken);
-      if (info.kind === 'master') { msg = 'توکن مدیر ذخیره شد؛ به همه فروشگاهها دسترسی داری.'; db.settings.isMaster = true; }
+      if (info.kind === 'master') { msg = 'توکن مدیر ذخیره شد.'; db.settings.isMaster = true; }
       else if (info.kind === 'personal' && info.store) {
         msg = 'توکن ذخیره شد؛ یوزرنیم «' + (info.label || 'بدون نام') + '» برای فروشگاه «' + (info.store.name || info.store.code) + '».';
         db.settings.tokenLabel = info.label || '';
@@ -1885,8 +1885,7 @@ async function openMasterOverview() {
       return '<div class="data-card lot-card"><div class="main"><b>' + esc(s.name || s.code) + '</b><small>کد ' + esc(s.code) + ' · ' + (s.admin_count ? fa(s.admin_count) + ' ادمین فعال' : 'بدون ادمین فعال') + '</small>' + admins + '</div></div>';
     }).join('');
     openModal('نمای فروشگاه‌ها (' + fa(stores.length) + ')',
-      (rows || empty('هنوز فروشگاهی ثبت نشده است.')) +
-      '<p class="setting-note">این فهرست فقط با توکن مدیر دیده میشود و فقط گزارش است؛ از همین‌جا به هیچ فروشگاهی وارد نمیشوی.</p>');
+      (rows || empty('هنوز فروشگاهی ثبت نشده است.')));
   } catch (e) {
     openModal('نمای فروشگاه‌ها', '<p class="desc">' + esc(storeErrorText(e)) + '</p><div class="btn-row"><button class="btn" onclick="closeModal()">باشه</button></div>');
   }
@@ -1901,7 +1900,6 @@ function storeAdminApi(method, path, body) {
 async function openTokenAdmin() {
   openModal('مدیریت توکن‌ها',
     field('توکن مدیر', 'master', db.settings.masterToken || '', 'password') +
-    '<p class="panel-hint">توکن مدیر در فایل WSGI سرور در متغیر <b dir="ltr">REMINDER_API_TOKENS</b> تنظیم می‌شود. با آن می‌توانی برای هر نفر یک توکن شخصی صادر کنی و هر وقت خواستی لغوش کنی؛ صادق کردن اولین توکن، API را برای همه‌ی بدون‌توکن‌ها می‌بندد.</p>' +
     '<div class="btn-row"><button class="btn" onclick="storeSaveMaster()">ذخیره و نمایش فهرست</button></div>' +
     '<div id="tokenListWrap"></div>' +
     '<div id="newTokResult"></div>'
