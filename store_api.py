@@ -403,6 +403,19 @@ def master_only():
     return deco
 
 
+def product_mutation_allowed():
+    """Product edit/delete is reserved for the master token. While the server is
+    still open (no master configured and no personal token issued) it stays
+    allowed so the first setup can work."""
+    bearer = bearer_token()
+    if bearer and bearer in master_tokens():
+        return True
+    masters = master_tokens()
+    with connect() as c:
+        locked = c.execute('SELECT 1 FROM api_tokens WHERE active=1 LIMIT 1').fetchone()
+    return not masters and not locked
+
+
 @store_api.get('/tokens')
 @master_only()
 def tokens_list():
@@ -619,6 +632,8 @@ def batch_delete(bid):
 @store_api.patch('/products/<int:pid>')
 @auth()
 def product_update(pid):
+    if not product_mutation_allowed():
+        return jsonify(error='master_required'), 403
     b = request.get_json(silent=True) or {}
     name = str(b.get('name', '')).strip()
     barcode = str(b.get('barcode', '')).strip()
@@ -642,6 +657,8 @@ def product_update(pid):
 @store_api.delete('/products/<int:pid>')
 @auth()
 def product_delete(pid):
+    if not product_mutation_allowed():
+        return jsonify(error='master_required'), 403
     # Deleting from the shared catalog removes the product for every store.
     with connect() as c:
         c.execute('DELETE FROM products WHERE id=?', (pid,))

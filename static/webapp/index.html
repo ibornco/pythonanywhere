@@ -1587,9 +1587,440 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
 .lang-opts{display:flex;gap:8px;padding:12px 2px}
 .lang-opts .chip{flex:1;justify-content:center}
 .lang-opts .chip.on{color:#2a1206}
+/* ---------- Theme: Cream (soft light, teal accent) ---------- */
+.theme-dot{width:22px;height:22px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(0,0,0,.25)}
+.theme-dot.theme-dark{background:linear-gradient(135deg,#ef8f4f,#2a2320)}
+.theme-dot.theme-light{background:linear-gradient(135deg,#e6e6e6,#b45f1e)}
+.theme-dot.theme-cream{background:linear-gradient(135deg,#f4eee2,#155f58)}
+.theme-dot.theme-rose{background:linear-gradient(135deg,#f6c6ad,#4c4c50)}
+body.cream{--bg:#f0e9dd;--ink:#33403c;--muted:#8b877d;
+  --surface:#f7f2e9;--line:#e2d9c8;--input:#fdfbf5;--input-line:#d8cfbe;
+  --ok-text:#0e6a63;--warn-text:#9a6a1d;--bad-text:#b04a3a;--info-text:#23608f;--violet-text:#5b47b8;
+  --amber:#9a6a1d;
+  --raise:7px 7px 16px rgba(184,168,140,.35),-6px -6px 14px rgba(255,255,255,.9);
+  --press:inset 4px 4px 9px rgba(184,168,140,.32),inset -2px -2px 6px rgba(255,255,255,.85);
+  --well:inset 3px 3px 8px rgba(184,168,140,.32),inset -2px -2px 5px rgba(255,255,255,.85);
+  --copper-grad:linear-gradient(180deg,#2f8d82,#155f58);
+  --shadow:var(--raise);
+  background:#f0e9dd;color:#33403c}
+body.cream .app{background:linear-gradient(160deg,#f6f0e4,#ece3d3)}
+body.cream .card,body.cream .rowcard,body.cream .data-card,body.cream .stat,body.cream .store-card,
+body.cream .personal-card,body.cream .setting-group,body.cream .calendar,body.cream .detail-box,
+body.cream .profile-list,body.cream .store-account,body.cream .modal,body.cream .picker,
+body.cream .setup-card,body.cream .timeline{background:linear-gradient(145deg,#f8f3ea,#efe7d8);border-color:#ddd2bd;box-shadow:var(--raise)}
+body.cream .brand::before{color:#fdfbf5;box-shadow:0 0 14px rgba(21,95,88,.3),inset 0 1px 0 rgba(255,255,255,.55)}
+body.cream .brand span,body.cream .back,body.cream .verified{color:#0e6a63}
+body.cream .net-badge{color:#fdfbf5}
+body.cream .header-avatar,body.cream .net-status{background:linear-gradient(145deg,#f7f2e9,#ece4d3);border-color:#ddd2bd;box-shadow:var(--raise);color:#8b877d}
+body.cream .net-status.on .dot{background:#155f58;box-shadow:0 0 8px rgba(21,95,88,.6)}
+body.cream .hero,body.cream .personal-banner,body.cream .profile-cover,body.cream .store-alert{background:linear-gradient(145deg,#f8f3ea,#ebe2d0);border-color:#ddd2bd;box-shadow:var(--raise)}
+body.cream .hero strong,body.cream .personal-banner strong{color:#155f58;text-shadow:none}
+body.cream .personal-banner small{color:#0e6a63}
+body.cream .stat .symbol,body.cream .store-card .ico,body.cream .personal-card .ico,
+body.cream .profile-photo,body.cream .info-cell,body.cream .profile-action .ico,body.cream .setting-icon,
+body.cream .locked,body.cream .date-chip,body.cream .mini-tag,body.cream .account-cell,
+body.cream .setup-logo,body.cream .pill,body.cream .store-account .ico{background:#eee6d6;border-color:#ddd2bd;box-shadow:var(--well);color:#0e6a63}
+body.cream .stat .symbol .ico-svg,body.cream .store-card .ico .ico-svg,body.cream .personal-card .ico .ico-svg,
+body.cream .profile-photo .ico-svg,body.cream .profile-action .ico .ico-svg,body.cream .setting-icon .ico-svg,
+body.cream .setup-logo .ico-svg{stroke:#0e6a63}
+body.cream .stat .symbol.sym-alerts{color:#9a6a1d!important}
+body.cream .stat .symbol.sym-prices,body.cream .stat .symbol.sym-progress,body.cream .stat .symbol.sym-lots{color:#23608f!important}
+body.cream .stat .symbol.sym-alerts .ico-svg{stroke:#9a6a1d}
+body.cream .stat .symbol.sym-prices .ico-svg,body.cream .stat .symbol.sym-progress .ico-svg,body.cream .stat .symbol.sym-lots .ico-svg{stroke:#23608f}
+body.cream .store-card .card-arrow{stroke:#8b877d}
+body.cream .day{background:#ece4d3;border-color:#ddd2bd;box-shadow:var(--well);color:#4a564f}
+body.cream .day.empty{background:transparent;border-color:transparent;box-shadow:none}
+body.cream .day.normal{color:#0e6a63}
+body.cream .day.warning{color:#9a6a1d}
+body.cream .day.critical,body.cream .day.expired{color:#b04a3a}
+body.cream .day.selected{background:var(--copper-grad);color:#fdfbf5;box-shadow:0 0 14px rgba(21,95,88,.35)}
+body.cream .day.selected .dot{background:#fdfbf5}
+body.cream .dot,body.cream .timeline-dot,body.cream .perm-dot.on,body.cream .sync-dot.on{background:#155f58}
+body.cream .timeline-dot{box-shadow:0 0 8px rgba(21,95,88,.5)}
+body.cream .month-btn{background:linear-gradient(145deg,#f7f2e9,#ece4d3);border-color:#ddd2bd;color:#0e6a63;box-shadow:var(--raise)}
+body.cream .btn{border-color:#155f58}
+body.cream .btn.ghost,body.cream .btn.secondary,body.cream .btn.danger,
+body.cream .icon-btn,body.cream .seg-btn,body.cream .chip{background:linear-gradient(145deg,#f7f2e9,#ece4d3);border-color:#ddd2bd;color:#33403c;box-shadow:var(--raise)}
+body.cream .btn.secondary,body.cream .tag-ok,body.cream .tag-info,body.cream .picker-item.on{color:#0e6a63}
+body.cream .btn.danger,body.cream .tag-danger{color:#b04a3a}
+body.cream .tag-warn{color:#9a6a1d}
+body.cream .icon-btn.danger{background:linear-gradient(145deg,#f6e7e2,#eedbd4);border-color:#ddd2bd;color:#b04a3a}
+body.cream .chip.on{color:#fdfbf5}
+body.cream .chip.add{background:transparent;border-color:#b9ad96;color:#0e6a63}
+body.cream .lang-opts .chip.on{color:#fdfbf5}
+body.cream .chip-input input{background:#fdfbf5;border-color:#d8cfbe;box-shadow:var(--well)}
+body.cream .chip-input button{color:#fdfbf5;border-color:#155f58}
+body.cream .chip-input .chip-cancel{background:#f0e9dd;border-color:#ddd2bd;color:#33403c}
+body.cream .chip-manage{border-color:#b9ad96}
+body.cream .field input,body.cream .field select,body.cream .field textarea{background-color:#fdfbf5;border-color:#d8cfbe;color:#33403c;box-shadow:var(--well)}
+body.cream .field input:focus,body.cream .field select:focus,body.cream .field textarea:focus{border-color:#155f58;box-shadow:var(--well),0 0 0 2px rgba(21,95,88,.16)}
+body.cream .field input.date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155f58' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+body.cream .tag{background:#ece4d3;border-color:#ddd2bd;color:#33403c;box-shadow:inset 1px 1px 2px rgba(0,0,0,.05)}
+body.cream .toast{background:linear-gradient(145deg,#f8f3ea,#efe7d8);border-color:#ddd2bd;color:#33403c;box-shadow:var(--raise)}
+body.cream .toast.error{background:linear-gradient(145deg,#f6e7e2,#eedbd4);border-color:#ddd2bd;color:#b04a3a}
+body.cream .modal,body.cream .picker{background:linear-gradient(145deg,#f9f4eb,#f0e8d9)}
+body.cream .modal-close{background:#ece4d3;border-color:#ddd2bd;color:#33403c;box-shadow:var(--well)}
+body.cream .picker-fade{background:linear-gradient(180deg,rgba(246,240,228,.96) 0,transparent 36%,transparent 64%,rgba(246,240,228,.96) 100%)}
+body.cream .picker-preview{background:#ece4d3;border-color:#ddd2bd;color:#0e6a63;box-shadow:var(--well)}
+body.cream .picker-band{border-color:rgba(21,95,88,.5);background:rgba(21,95,88,.07)}
+body.cream .token-gate{background:radial-gradient(ellipse at 50% 0%,rgba(21,95,88,.10),transparent 55%),var(--bg)}
+body.cream .main-nav{background:linear-gradient(145deg,#f7f2e9,#ebe3d2);border-color:#ddd2bd;box-shadow:var(--raise)}
+body.cream .nav-btn{color:#8b877d}
+body.cream .nav-btn.active{color:#fdfbf5}
+body.cream .main-nav .capsule{box-shadow:0 0 14px rgba(21,95,88,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+body.cream .empty-state{border-color:#cfc4ab;color:#8b877d}
+body.cream .progress{background:#e2d9c8;border-color:#ddd2bd}
+/* ---------- Theme: Rose gold (dark slate, rose accents) ---------- */
+body.rose{--bg:#4c4c50;--ink:#f2ece9;--muted:#b9b3b0;
+  --surface:#5a5a5f;--surface-2:#636367;--line:#3f3f43;--input:#4a4a4e;--input-line:#37373b;
+  --ok-text:#f4c3ac;--warn-text:#f4c3ac;--bad-text:#f0a9a0;--info-text:#cfc4bf;--violet-text:#f4c3ac;
+  --amber:#f4c3ac;
+  --raise:8px 8px 18px rgba(0,0,0,.45),-5px -5px 12px rgba(255,255,255,.10);
+  --press:inset 4px 4px 10px rgba(0,0,0,.45),inset -2px -2px 6px rgba(255,255,255,.08);
+  --well:inset 3px 3px 9px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.09);
+  --copper-grad:linear-gradient(180deg,#f6c6ad,#c97e5f);
+  --shadow:var(--raise);
+  background:linear-gradient(160deg,#56565a,#414144);color:#f2ece9}
+body.rose .app{background:linear-gradient(160deg,#56565a,#414144)}
+body.rose .card,body.rose .rowcard,body.rose .data-card,body.rose .stat,body.rose .store-card,
+body.rose .personal-card,body.rose .setting-group,body.rose .calendar,body.rose .detail-box,
+body.rose .profile-list,body.rose .store-account,body.rose .modal,body.rose .picker,
+body.rose .setup-card,body.rose .timeline{background:linear-gradient(145deg,#5e5e63,#4e4e53);border-color:#38383c;box-shadow:var(--raise)}
+body.rose .brand::before{color:#3a1c10}
+body.rose .brand span,body.rose .back,body.rose .verified,body.rose .hero strong{color:#f4c3ac}
+body.rose .header-avatar{background:linear-gradient(145deg,#616166,#505055);border-color:#38383c;color:#f4c3ac;box-shadow:4px 4px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
+body.rose .net-status{color:#b9b3b0}
+body.rose .net-badge{color:#3a1c10}
+body.rose .net-status.on .dot,body.rose .net-status.warn .dot{background:#f4c3ac;box-shadow:0 0 8px rgba(246,198,173,.7)}
+body.rose .hero,body.rose .personal-banner,body.rose .profile-cover,body.rose .store-alert{background:linear-gradient(145deg,#64545a,#4c4448);border-color:#38383c;box-shadow:var(--raise),inset 0 1px 0 rgba(255,255,255,.06)}
+body.rose .personal-banner strong{color:#f6d4c2}
+body.rose .personal-banner small{color:#f4c3ac}
+body.rose .stat .symbol,body.rose .store-card .ico,body.rose .personal-card .ico,
+body.rose .profile-photo,body.rose .info-cell,body.rose .profile-action .ico,body.rose .setting-icon,
+body.rose .locked,body.rose .date-chip,body.rose .mini-tag,body.rose .account-cell,
+body.rose .setup-logo,body.rose .pill,body.rose .store-account .ico{background:#4d4d52;border-color:#37373b;box-shadow:var(--well);color:#f4c3ac}
+body.rose .stat .symbol .ico-svg,body.rose .store-card .ico .ico-svg,body.rose .personal-card .ico .ico-svg,
+body.rose .profile-photo .ico-svg,body.rose .profile-action .ico .ico-svg,body.rose .setting-icon .ico-svg,
+body.rose .setup-logo .ico-svg{stroke:#f4c3ac}
+body.rose .stat .symbol.sym-alerts{color:#f4c3ac!important}
+body.rose .stat .symbol.sym-prices,body.rose .stat .symbol.sym-progress,body.rose .stat .symbol.sym-lots{color:#f4c3ac!important}
+body.rose .stat .symbol.sym-prices .ico-svg,body.rose .stat .symbol.sym-progress .ico-svg,body.rose .stat .symbol.sym-lots .ico-svg{stroke:#f4c3ac}
+body.rose .store-card .card-arrow{stroke:#8b8683}
+body.rose .day{background:#4d4d52;border-color:#37373b;box-shadow:var(--well);color:#e8e2df}
+body.rose .day.empty{background:transparent;border-color:transparent;box-shadow:none}
+body.rose .day.normal,body.rose .day.warning,body.rose .day.critical,body.rose .day.expired{color:#f4c3ac}
+body.rose .day.selected{background:var(--copper-grad);color:#3a1c10;border-color:#8a5138;box-shadow:0 0 18px rgba(246,198,173,.4)}
+body.rose .day.selected .dot{background:#3a1c10}
+body.rose .dot,body.rose .timeline-dot,body.rose .perm-dot.on,body.rose .sync-dot.on{background:#f4c3ac}
+body.rose .timeline-dot,body.rose .perm-dot.on,body.rose .sync-dot.on{box-shadow:0 0 8px rgba(246,198,173,.6)}
+body.rose .month-btn{background:linear-gradient(145deg,#616166,#505055);border-color:#38383c;color:#f4c3ac;box-shadow:4px 4px 9px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
+body.rose .btn{border-color:#8a5138;box-shadow:0 7px 16px rgba(0,0,0,.45),0 0 22px rgba(246,198,173,.30),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.3)}
+body.rose .btn.ghost,body.rose .btn.secondary{background:linear-gradient(145deg,#616166,#505055);border-color:#38383c;color:#f2ece9;box-shadow:4px 4px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
+body.rose .btn.danger{background:linear-gradient(145deg,#6a4a46,#513532);border-color:#3b2a28;color:#f0a9a0}
+body.rose .icon-btn{background:linear-gradient(145deg,#616166,#505055);border-color:#38383c;color:#f2ece9;box-shadow:3px 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
+body.rose .icon-btn.danger{color:#f0a9a0}
+body.rose .seg-btn{background:linear-gradient(145deg,#5b5b60,#4c4c51);border-color:#38383c;color:#b9b3b0}
+body.rose .seg-btn.active{color:#3a1c10}
+body.rose .tag{background:#525256;border-color:#38383c;color:#f2ece9;box-shadow:inset 1px 1px 3px rgba(0,0,0,.35)}
+body.rose .tag-ok,body.rose .tag-warn,body.rose .mini-tag{color:#f4c3ac}
+body.rose .tag-danger{color:#f0a9a0}
+body.rose .tag-info{color:#cfc4bf}
+body.rose .chip{background:linear-gradient(145deg,#616166,#505055);border-color:#38383c;color:#cfc9c6;box-shadow:3px 3px 7px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+body.rose .chip .dot-mark{background:#8b8683}
+body.rose .chip.on{color:#3a1c10;border-color:#8a5138}
+body.rose .chip.on .dot-mark{background:#3a1c10}
+body.rose .chip.add{color:#f4c3ac}
+body.rose .lang-opts .chip.on{color:#3a1c10}
+body.rose .chip-input input{background:#4d4d52;border-color:#37373b;box-shadow:var(--well)}
+body.rose .chip-input button{color:#3a1c10;border-color:#8a5138}
+body.rose .chip-input .chip-cancel{background:linear-gradient(145deg,#616166,#505055);border-color:#38383c;color:#f2ece9}
+body.rose .chip-manage{border-color:#6a6a6e}
+body.rose .field input,body.rose .field select,body.rose .field textarea{background-color:#4d4d52;border-color:#37373b;color:#f2ece9;box-shadow:var(--well)}
+body.rose .field input:focus,body.rose .field select:focus,body.rose .field textarea:focus{border-color:#f6c6ad;box-shadow:var(--well),0 0 0 2px rgba(246,198,173,.20),0 0 16px rgba(246,198,173,.18)}
+body.rose .toast{background:linear-gradient(145deg,#5e5e63,#4e4e53);border-color:#38383c;color:#f2ece9;box-shadow:6px 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+body.rose .toast.error{background:linear-gradient(145deg,#6a4a46,#513532);border-color:#3b2a28;color:#f0a9a0}
+body.rose .modal{background:linear-gradient(145deg,#5e5e63,#4e4e53)}
+body.rose .modal-close{background:#4d4d52;border-color:#37373b;color:#f2ece9;box-shadow:var(--well)}
+body.rose .picker{background:linear-gradient(145deg,#5e5e63,#4e4e53)}
+body.rose .picker-preview{background:#4d4d52;border-color:#37373b;color:#f4c3ac;box-shadow:var(--well)}
+body.rose .picker-item.on{color:#f4c3ac}
+body.rose .picker-fade{background:linear-gradient(180deg,rgba(78,78,83,.96) 0,transparent 36%,transparent 64%,rgba(78,78,83,.96) 100%)}
+body.rose .picker-band{border-color:rgba(246,198,173,.5);background:rgba(246,198,173,.10)}
+body.rose .token-gate{background:radial-gradient(ellipse at 50% 0%,rgba(246,198,173,.10),transparent 55%),#3f3f43}
+body.rose .main-nav{background:linear-gradient(145deg,#56565b,#45454a);border-color:#38383c;
+  box-shadow:8px 8px 18px rgba(0,0,0,.45),-4px -4px 10px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.10)}
+body.rose .main-nav::after{display:none}
+body.rose .nav-btn{color:#a8a29f}
+body.rose .nav-btn.active{color:#3a1c10}
+body.rose .main-nav .capsule{border-color:#8a5138;box-shadow:0 0 20px rgba(246,198,173,.45),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 5px rgba(0,0,0,.25)}
+body.rose .empty-state{border-color:#6a6a6e;color:#b9b3b0}
+/* ---------- Theme: Neon glass (dark, blue-violet glow) ---------- */
+.theme-dot.theme-neon{background:linear-gradient(135deg,#3d8bff,#8a5cf6)}
+.theme-dot.theme-slate{background:linear-gradient(135deg,#7fb3ff,#3e434b)}
+body.neon{--bg:#10131a;--ink:#eef1fa;--muted:#8d95ad;
+  --surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.09);--line:rgba(130,160,255,.22);
+  --input:rgba(10,14,24,.6);--input-line:rgba(120,150,255,.25);
+  --ok-text:#7fd7c4;--warn-text:#ffd39a;--bad-text:#ff9bb0;--info-text:#8fc0ff;--violet-text:#c3b0ff;
+  --amber:#ffb26b;
+  --raise:inset 0 1px 0 rgba(255,255,255,.14),0 14px 40px -18px rgba(0,0,0,.7),0 0 30px -14px rgba(90,140,255,.45);
+  --press:inset 0 2px 10px rgba(0,0,0,.5);
+  --well:inset 0 2px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(120,150,255,.12);
+  --copper-grad:linear-gradient(135deg,#3d8bff,#8a5cf6);
+  --shadow:var(--raise);
+  background:radial-gradient(ellipse at 20% -10%,rgba(90,60,220,.18),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(40,120,255,.12),transparent 50%),#10131a;color:#eef1fa}
+body.neon .app{background:transparent}
+body.neon .card,body.neon .rowcard,body.neon .data-card,body.neon .stat,body.neon .store-card,
+body.neon .personal-card,body.neon .setting-group,body.neon .calendar,body.neon .detail-box,
+body.neon .profile-list,body.neon .store-account,body.neon .modal,body.neon .picker,
+body.neon .setup-card,body.neon .timeline{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(130,160,255,.22);border-radius:22px;
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:var(--raise)}
+body.neon .brand::before{background:var(--copper-grad);color:#fff;box-shadow:0 0 24px rgba(90,140,255,.55)}
+body.neon .brand span,body.neon .back,body.neon .verified,body.neon .hero strong{color:#8fc0ff}
+body.neon .header-avatar{background:rgba(255,255,255,.06);border:1px solid rgba(130,160,255,.3);color:#8fc0ff;box-shadow:0 0 18px -4px rgba(90,140,255,.5)}
+body.neon .net-badge{background:var(--copper-grad);color:#fff}
+body.neon .net-status{background:rgba(255,255,255,.06);border:1px solid rgba(130,160,255,.25);color:#8d95ad}
+body.neon .net-status.on .dot{background:#4da3ff;box-shadow:0 0 10px #4da3ff}
+body.neon .hero{background:linear-gradient(135deg,rgba(61,139,255,.25),rgba(138,92,246,.20));
+  border:1px solid rgba(130,160,255,.35);box-shadow:var(--raise),0 0 40px -18px rgba(90,140,255,.6)}
+body.neon .personal-banner{background:linear-gradient(135deg,rgba(138,92,246,.28),rgba(61,139,255,.15));
+  border:1px solid rgba(180,140,255,.4);box-shadow:var(--raise)}
+body.neon .personal-banner strong{color:#dcd2ff}
+body.neon .personal-banner small{color:#c3b0ff}
+body.neon .profile-cover{background:linear-gradient(135deg,rgba(61,139,255,.22),rgba(20,26,40,.5));
+  border:1px solid rgba(130,160,255,.35);box-shadow:var(--raise)}
+body.neon .stat .symbol,body.neon .store-card .ico,body.neon .personal-card .ico,body.neon .profile-photo,
+body.neon .profile-action .ico,body.neon .setting-icon,body.neon .locked,body.neon .date-chip,
+body.neon .mini-tag,body.neon .account-cell,body.neon .setup-logo,body.neon .pill,body.neon .store-account .ico{
+  background:rgba(90,140,255,.12);border:1px solid rgba(130,160,255,.3);
+  box-shadow:0 0 16px -6px rgba(90,140,255,.5);color:#8fc0ff}
+body.neon .stat .symbol .ico-svg,body.neon .store-card .ico .ico-svg,body.neon .personal-card .ico .ico-svg,
+body.neon .profile-photo .ico-svg,body.neon .profile-action .ico .ico-svg,body.neon .setting-icon .ico-svg,
+body.neon .setup-logo .ico-svg{stroke:#8fc0ff}
+body.neon .stat .symbol.sym-alerts{background:rgba(255,140,180,.12)!important;color:#ff9bb0!important;border-color:rgba(255,140,180,.3)}
+body.neon .stat .symbol.sym-alerts .ico-svg{stroke:#ff9bb0}
+body.neon .stat .symbol.sym-prices,body.neon .stat .symbol.sym-progress{color:#8fc0ff!important}
+body.neon .stat .symbol.sym-prices .ico-svg,body.neon .stat .symbol.sym-progress .ico-svg{stroke:#8fc0ff}
+body.neon .stat .symbol.sym-lots{background:rgba(138,92,246,.14)!important;color:#c3b0ff!important;border-color:rgba(180,140,255,.3)}
+body.neon .stat .symbol.sym-lots .ico-svg{stroke:#c3b0ff}
+body.neon .store-card .card-arrow{stroke:#8d95ad}
+body.neon .store-alert{background:linear-gradient(135deg,rgba(255,178,107,.14),rgba(255,255,255,.03));
+  border:1px solid rgba(255,178,107,.35);box-shadow:0 0 30px -16px rgba(255,178,107,.4)}
+body.neon .store-alert strong,body.neon .store-alert .inline-ico{color:#ffb26b}
+body.neon .info-cell{background:rgba(255,255,255,.04);border:1px solid rgba(130,160,255,.2)}
+body.neon .day{background:rgba(255,255,255,.04);border:1px solid rgba(130,160,255,.14);box-shadow:none;color:#eef1fa}
+body.neon .day.empty{background:transparent;border-color:transparent}
+body.neon .day.normal{color:#7fd7c4;border-color:rgba(127,215,196,.35)}
+body.neon .day.warning{color:#ffd39a;border-color:rgba(255,211,154,.4)}
+body.neon .day.critical,body.neon .day.expired{color:#ff9bb0;background:rgba(255,107,144,.12);border-color:rgba(255,140,180,.4)}
+body.neon .day.selected{background:var(--copper-grad);color:#fff;border-color:transparent;box-shadow:0 0 22px rgba(90,140,255,.55)}
+body.neon .dot{background:#4da3ff}
+body.neon .day.selected .dot{background:#fff}
+body.neon .timeline-dot,body.neon .perm-dot.on,body.neon .sync-dot.on{background:#4da3ff;box-shadow:0 0 8px rgba(77,163,255,.7)}
+body.neon .month-btn{background:rgba(255,255,255,.06);border:1px solid rgba(130,160,255,.25);color:#8fc0ff}
+body.neon .btn{background:var(--copper-grad);color:#fff;border:0;
+  box-shadow:0 8px 20px -8px rgba(60,110,255,.6),0 0 26px -6px rgba(138,92,246,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+body.neon .btn.ghost,body.neon .btn.secondary,body.neon .btn.danger{background:rgba(255,255,255,.06);
+  border:1px solid rgba(130,160,255,.3);color:#dfe6f5;box-shadow:none;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.neon .btn.secondary{color:#c3b0ff;border-color:rgba(180,140,255,.35)}
+body.neon .btn.danger{color:#ff9bb0;border-color:rgba(255,140,180,.35)}
+body.neon .icon-btn{background:rgba(255,255,255,.06);border:1px solid rgba(130,160,255,.25);color:#dfe6f5;
+  box-shadow:0 0 16px -8px rgba(90,140,255,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.neon .icon-btn.danger{color:#ff9bb0;border-color:rgba(255,140,180,.35)}
+body.neon .seg-btn{background:rgba(255,255,255,.05);border:1px solid rgba(130,160,255,.2);color:#8d95ad}
+body.neon .seg-btn.active{background:var(--copper-grad);color:#fff;box-shadow:0 0 18px rgba(90,140,255,.5)}
+body.neon .tag{background:rgba(255,255,255,.06);border:1px solid rgba(130,160,255,.22);color:#dfe6f5}
+body.neon .tag-ok{color:#7fd7c4}
+body.neon .tag-warn{color:#ffd39a}
+body.neon .tag-danger{color:#ff9bb0}
+body.neon .tag-info,body.neon .mini-tag.info{color:#8fc0ff}
+body.neon .chip{background:rgba(255,255,255,.05);border:1px solid rgba(130,160,255,.2);color:#b9c2d8}
+body.neon .chip .dot-mark{background:#5d6880}
+body.neon .chip.on{background:var(--copper-grad);color:#fff;border-color:transparent;box-shadow:0 0 18px rgba(90,140,255,.5)}
+body.neon .chip.on .dot-mark{background:#fff}
+body.neon .chip.add{color:#8fc0ff}
+body.neon .lang-opts .chip.on{color:#fff}
+body.neon .chip-input input{background:rgba(10,14,24,.6);border:1px solid rgba(120,150,255,.25);box-shadow:0 8px 24px -14px rgba(90,140,255,.5)}
+body.neon .chip-input button{color:#fff}
+body.neon .chip-input .chip-cancel{background:rgba(255,255,255,.06);border:1px solid rgba(130,160,255,.25);color:#dfe6f5}
+body.neon .field input,body.neon .field select,body.neon .field textarea{background-color:rgba(10,14,24,.55);
+  border:1px solid rgba(120,150,255,.22);color:#eef1fa;
+  box-shadow:0 12px 30px -16px rgba(90,140,255,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+body.neon .field input:focus,body.neon .field select:focus,body.neon .field textarea:focus{border-color:#6ea8ff;
+  box-shadow:0 0 0 3px rgba(90,140,255,.22),0 0 20px -4px rgba(90,140,255,.55)}
+body.neon .field input.date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fc0ff' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+body.neon .toast{background:rgba(16,20,30,.95);border:1px solid rgba(130,160,255,.35);color:#eef1fa;box-shadow:0 0 30px -10px rgba(90,140,255,.5)}
+body.neon .toast.error{background:rgba(40,16,24,.95);border-color:rgba(255,140,180,.45);color:#ff9bb0}
+body.neon .modal{background:rgba(18,22,32,.92);border:1px solid rgba(130,160,255,.3);
+  box-shadow:0 24px 70px -20px rgba(0,0,0,.8),0 0 60px -24px rgba(90,140,255,.5)}
+body.neon .modal-close{background:rgba(255,255,255,.08);border:1px solid rgba(130,160,255,.25)}
+body.neon .picker{background:rgba(18,22,32,.94);border:1px solid rgba(130,160,255,.3)}
+body.neon .picker-preview{background:rgba(90,140,255,.12);border:1px solid rgba(130,160,255,.35);color:#8fc0ff}
+body.neon .picker-item.on{color:#8fc0ff}
+body.neon .picker-fade{background:linear-gradient(180deg,rgba(18,22,32,.96) 0,transparent 36%,transparent 64%,rgba(18,22,32,.96) 100%)}
+body.neon .picker-band{border-color:rgba(110,168,255,.5);background:rgba(90,140,255,.10)}
+body.neon .token-gate{background:radial-gradient(ellipse at 50% 0%,rgba(90,140,255,.20),transparent 55%),#0d1017}
+body.neon .main-nav{background:rgba(16,20,30,.85);border:1px solid rgba(130,160,255,.28);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7),0 0 30px -12px rgba(90,140,255,.45);
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+body.neon .main-nav::after{display:none}
+body.neon .nav-btn{color:#8d95ad}
+body.neon .nav-btn.active{color:#fff}
+body.neon .main-nav .capsule{background:var(--copper-grad);border:0;
+  box-shadow:0 0 24px rgba(90,140,255,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+body.neon .empty-state{border:1px dashed rgba(130,160,255,.3);color:#8d95ad}
+body.neon .progress{background:rgba(255,255,255,.08)}
+body.neon .progress span{box-shadow:0 0 14px rgba(90,140,255,.6)}
+/* ---------- Theme: Slate glow (dark slate, soft blue + cream highlight) ---------- */
+body.slate{--bg:#3e434b;--ink:#eef0f4;--muted:#aab2bd;
+  --surface:#4a505a;--surface-2:#545a64;--line:#33383f;--input:#3a3f47;--input-line:#2c3138;
+  --ok-text:#a9c9f2;--warn-text:#f0dfb8;--bad-text:#f0a9a0;--info-text:#a9c9f2;--violet-text:#c9c0f0;
+  --amber:#f0dfb8;
+  --raise:6px 8px 16px rgba(0,0,0,.35),-3px -3px 8px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.08);
+  --press:inset 3px 3px 8px rgba(0,0,0,.4),inset -2px -2px 5px rgba(255,255,255,.05);
+  --well:inset 3px 3px 8px rgba(0,0,0,.38),inset -2px -2px 5px rgba(255,255,255,.06);
+  --copper-grad:linear-gradient(180deg,#7fb3ff,#3d6fae);
+  --shadow:var(--raise);
+  background:linear-gradient(160deg,#454b54,#34383f);color:#eef0f4}
+body.slate .app{background:linear-gradient(160deg,#454b54,#34383f)}
+body.slate .card,body.slate .rowcard,body.slate .data-card,body.slate .stat,body.slate .store-card,
+body.slate .personal-card,body.slate .setting-group,body.slate .calendar,body.slate .detail-box,
+body.slate .profile-list,body.slate .store-account,body.slate .modal,body.slate .picker,
+body.slate .setup-card,body.slate .timeline{background:linear-gradient(145deg,#4d535d,#40454e);
+  border:1px solid #2e333a;border-radius:22px;box-shadow:var(--raise)}
+body.slate .brand::before{color:#eef4ff}
+body.slate .brand span,body.slate .back,body.slate .verified,body.slate .hero strong{color:#a9c9f2}
+body.slate .header-avatar{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#a9c9f2;box-shadow:var(--raise)}
+body.slate .net-badge{color:#eef4ff}
+body.slate .net-status{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#aab2bd;box-shadow:var(--raise)}
+body.slate .net-status.on .dot{background:#7fb3ff;box-shadow:0 0 8px rgba(127,179,255,.7)}
+body.slate .hero,body.slate .personal-banner,body.slate .profile-cover,body.slate .store-alert{
+  background:linear-gradient(145deg,#4d535d,#40454e);border:1px solid #2e333a;
+  box-shadow:var(--raise),inset 0 1px 0 rgba(255,255,255,.08)}
+body.slate .hero strong{color:#a9c9f2;text-shadow:none}
+body.slate .personal-banner small{color:#a9c9f2}
+body.slate .personal-banner strong{color:#dfe8f5}
+body.slate .store-alert{box-shadow:var(--raise),inset 0 0 0 1px rgba(240,223,184,.15)}
+body.slate .store-alert strong,body.slate .store-alert .inline-ico{color:#f0dfb8}
+body.slate .stat .symbol,body.slate .store-card .ico,body.slate .personal-card .ico,body.slate .profile-photo,
+body.slate .profile-action .ico,body.slate .setting-icon,body.slate .locked,body.slate .date-chip,
+body.slate .mini-tag,body.slate .account-cell,body.slate .setup-logo,body.slate .pill,body.slate .store-account .ico{
+  background:#3a3f47;border:1px solid #2c3138;box-shadow:var(--well);color:#a9c9f2}
+body.slate .stat .symbol .ico-svg,body.slate .store-card .ico .ico-svg,body.slate .personal-card .ico .ico-svg,
+body.slate .profile-photo .ico-svg,body.slate .profile-action .ico .ico-svg,body.slate .setting-icon .ico-svg,
+body.slate .setup-logo .ico-svg{stroke:#a9c9f2}
+body.slate .stat .symbol.sym-alerts{color:#f0dfb8!important}
+body.slate .stat .symbol.sym-alerts .ico-svg{stroke:#f0dfb8}
+body.slate .stat .symbol.sym-prices,body.slate .stat .symbol.sym-progress,body.slate .stat .symbol.sym-lots{color:#a9c9f2!important}
+body.slate .stat .symbol.sym-prices .ico-svg,body.slate .stat .symbol.sym-progress .ico-svg,body.slate .stat .symbol.sym-lots .ico-svg{stroke:#a9c9f2}
+body.slate .store-card .card-arrow{stroke:#8b94a0}
+body.slate .day{background:#3a3f47;border:1px solid #2c3138;box-shadow:var(--well);color:#dfe3ea}
+body.slate .day.empty{background:transparent;border-color:transparent;box-shadow:none}
+body.slate .day.normal{color:#a9c9f2}
+body.slate .day.warning{color:#f0dfb8}
+body.slate .day.critical,body.slate .day.expired{color:#f0a9a0}
+body.slate .day.selected{background:var(--copper-grad);color:#eef4ff;border-color:#2c3138;
+  box-shadow:0 6px 16px -6px rgba(61,111,174,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+body.slate .day.selected .dot{background:#eef4ff}
+body.slate .dot,body.slate .timeline-dot,body.slate .perm-dot.on,body.slate .sync-dot.on{background:#7fb3ff}
+body.slate .timeline-dot,body.slate .perm-dot.on,body.slate .sync-dot.on{box-shadow:0 0 8px rgba(127,179,255,.6)}
+body.slate .month-btn{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#a9c9f2;box-shadow:var(--raise)}
+body.slate .btn{border-color:#2c3138;color:#eef4ff;
+  box-shadow:0 6px 14px -6px rgba(61,111,174,.7),0 0 18px -8px rgba(127,179,255,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+body.slate .btn:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.4)}
+body.slate .btn.ghost,body.slate .btn.secondary{background:linear-gradient(145deg,#4d535d,#40454e);
+  border-color:#2e333a;color:#dfe3ea;box-shadow:var(--raise)}
+body.slate .btn.secondary{color:#a9c9f2}
+body.slate .btn.danger{background:linear-gradient(145deg,#55464a,#43353a);border-color:#2e333a;color:#f0a9a0}
+body.slate .icon-btn{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#dfe3ea;box-shadow:var(--raise)}
+body.slate .icon-btn.danger{color:#f0a9a0}
+body.slate .seg-btn{background:linear-gradient(145deg,#474c55,#3b4048);border-color:#2c3138;color:#aab2bd;box-shadow:var(--raise)}
+body.slate .seg-btn.active{color:#eef4ff}
+body.slate .tag{background:#3f444d;border:1px solid #2c3138;color:#dfe3ea;box-shadow:inset 1px 1px 3px rgba(0,0,0,.3)}
+body.slate .tag-ok,body.slate .tag-info,body.slate .mini-tag{color:#a9c9f2}
+body.slate .tag-warn{color:#f0dfb8}
+body.slate .tag-danger{color:#f0a9a0}
+body.slate .chip{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#c5ccd6;box-shadow:var(--raise)}
+body.slate .chip .dot-mark{background:#6b7480}
+body.slate .chip.on{color:#eef4ff;border-color:#2c3138;
+  box-shadow:0 6px 14px -6px rgba(61,111,174,.8),0 0 18px -8px rgba(127,179,255,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+body.slate .chip.on .dot-mark{background:#eef4ff}
+body.slate .chip.add{color:#a9c9f2}
+body.slate .lang-opts .chip.on{color:#eef4ff}
+body.slate .chip-input input{background:#3a3f47;border-color:#2c3138;box-shadow:var(--well)}
+body.slate .chip-input button{color:#eef4ff;border-color:#2c3138}
+body.slate .chip-input .chip-cancel{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#dfe3ea}
+body.slate .chip-manage{border-color:#5a606a}
+body.slate .field input,body.slate .field select,body.slate .field textarea{background-color:#3a3f47;
+  border:1px solid #2c3138;color:#eef0f4;box-shadow:var(--well),0 0 0 1px rgba(127,179,255,.06)}
+body.slate .field input:focus,body.slate .field select:focus,body.slate .field textarea:focus{border-color:#7fb3ff;
+  box-shadow:var(--well),0 0 0 2px rgba(127,179,255,.25),0 0 16px -4px rgba(127,179,255,.5)}
+body.slate .field input.date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9c9f2' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+body.slate .toast{background:linear-gradient(145deg,#4d535d,#40454e);border-color:#2e333a;color:#dfe3ea;box-shadow:var(--raise)}
+body.slate .toast.error{background:linear-gradient(145deg,#55464a,#43353a);border-color:#2e333a;color:#f0a9a0}
+body.slate .modal,body.slate .picker{background:linear-gradient(145deg,#4d535d,#40454e)}
+body.slate .modal-close{background:#3a3f47;border-color:#2c3138;color:#dfe3ea;box-shadow:var(--well)}
+body.slate .picker-preview{background:#f0dfb8;border-color:#d8c896;color:#4a4030;box-shadow:var(--well)}
+body.slate .picker-item.on{color:#a9c9f2}
+body.slate .picker-fade{background:linear-gradient(180deg,rgba(64,69,78,.96) 0,transparent 36%,transparent 64%,rgba(64,69,78,.96) 100%)}
+body.slate .picker-band{border-color:rgba(127,179,255,.45);background:rgba(127,179,255,.08)}
+body.slate .token-gate{background:radial-gradient(ellipse at 50% 0%,rgba(127,179,255,.12),transparent 55%),#34383f}
+body.slate .main-nav{background:linear-gradient(145deg,#484e58,#3b4048);border-color:#2e333a;box-shadow:var(--raise)}
+body.slate .nav-btn{color:#8b94a0}
+body.slate .nav-btn.active{color:#eef4ff}
+body.slate .main-nav .capsule{box-shadow:0 6px 16px -6px rgba(61,111,174,.9),0 0 18px -4px rgba(127,179,255,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+body.slate .empty-state{border-color:#5a606a;color:#aab2bd}
+body.slate .progress{background:#33383f;border-color:#2c3138}
+body.slate .progress span{box-shadow:0 0 12px rgba(127,179,255,.5)}
+/* ---------- Dashboard chart ---------- */
+.chart-bars{display:flex;gap:5px;margin-top:6px;height:110px}
+.chart-bars .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;cursor:pointer}
+.chart-bars .col .cnt{font-size:9px;font-weight:800;color:var(--muted);min-height:12px}
+.chart-bars .col .bar{width:100%;max-width:26px;border-radius:7px;background:var(--input);border:1px solid var(--line);transform-origin:bottom;animation:grow .5s cubic-bezier(.22,1.2,.36,1) both}
+.chart-bars .col .bar.hot{background:var(--copper-grad);border-color:transparent;box-shadow:0 0 14px -6px rgba(128,128,128,.45)}
+.chart-bars .col .day-lbl{font-size:8px;color:var(--muted);white-space:nowrap}
+.chart-bars .col.today .day-lbl{color:var(--ok-text);font-weight:800}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* ---------- Modal stagger ---------- */
+#modalBody>*{animation:rise .3s cubic-bezier(.22,1.2,.36,1) both}
+#modalBody>*:nth-child(2){animation-delay:.04s}
+#modalBody>*:nth-child(3){animation-delay:.08s}
+#modalBody>*:nth-child(4){animation-delay:.12s}
+#modalBody>*:nth-child(5){animation-delay:.16s}
+/* ---------- Urgent severity tints ---------- */
+.data-card.sev-crit{background:linear-gradient(145deg,rgba(224,102,85,.16),rgba(120,40,32,.08))!important;border-color:rgba(224,102,85,.4)!important}
+.data-card.sev-warn{background:linear-gradient(145deg,rgba(242,168,59,.12),rgba(120,90,32,.06))!important;border-color:rgba(242,168,59,.35)!important}
+/* ---------- Compact density ---------- */
+body.compact .content{padding-top:6px}
+body.compact .data-card{padding:10px}
+body.compact .stat{min-height:88px;padding:12px}
+body.compact .setting-row{min-height:48px}
+body.compact .section-title{margin:14px 2px 8px}
+body.compact .data-card b{font-size:12px}
+body.compact .data-card small{font-size:9.5px;margin-top:3px}
+body.compact .hero{padding:14px}
+body.compact h2{font-size:21px}
+/* ---------- Splash ---------- */
+#splash{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  background:#0d1117;pointer-events:none;animation:splashOut .5s ease .95s forwards}
+#splash .mark{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;
+  font:900 28px/1 -apple-system,Arial;background:linear-gradient(135deg,#ef8f4f,#d96f35);color:#2a1206;
+  box-shadow:0 0 44px rgba(239,143,79,.5);animation:splashPop .55s cubic-bezier(.3,1.3,.4,1)}
+@keyframes splashPop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+/* ---------- Calendar polish: today marker + per-day batch badge ---------- */
+.lot-badge{font-size:7.5px;font-weight:800;font-style:normal;padding:1px 5px;border-radius:99px;
+  line-height:1.5;background:rgba(239,143,79,.18);color:var(--ok-text)}
+.day.warning .lot-badge{background:rgba(242,168,59,.18);color:var(--warn-text)}
+.day.critical .lot-badge,.day.expired .lot-badge{background:rgba(255,107,107,.16);color:var(--bad-text)}
+.day.today:not(.selected){border-color:var(--amber);color:var(--warn-text)}
+.day.today .dot,.day.today .lot-badge{animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="mark">R</div></div>
 <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol>
@@ -1736,6 +2167,11 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
   <div class="card stat"><div class="symbol sym-prices"><svg class="ico-svg"><use href="#i-scale"/></svg></div><strong id="statPrices">۰</strong><small>مغایرت قیمت باز</small></div>
   <div class="card stat"><div class="symbol sym-lots"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><strong id="statLots">۰</strong><small>سری انقضای ثبت‌شده</small></div>
  </div>
+<div class="card" style="padding:16px;margin-top:4px">
+ <div class="muted" id="expiryChartTitle" style="margin-bottom:4px;font-weight:800"></div>
+ <div class="chart-bars" id="expiryChart"></div>
+ <div class="muted" id="expiryChartNote"></div>
+</div>
  <div class="section-title">آمار شخصی <small>نمای کلی</small></div>
  <div class="stat-grid">
   <div class="card stat"><div class="symbol sym-reminders"><svg class="ico-svg"><use href="#i-alarm-clock"/></svg></div><strong id="statReminders">۰</strong><small>یادآور فعال</small></div>
@@ -1781,6 +2217,7 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
    <button type="button" class="chip" data-lang-opt="fa">فارسی</button>
   </div>
   <div class="setting-row" data-setting="calendar"><div class="setting-icon"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><div class="setting-text"><b>نوع تقویم</b><small>نمایش تاریخ‌ها</small></div><span class="setting-end">شمسی ‹</span></div>
+  <div class="setting-row" data-setting="density"><div class="setting-icon"><svg class="ico-svg"><use href="#i-notebook-tabs"/></svg></div><div class="setting-text"><b>Row density</b><small>Compact or comfortable</small></div><span class="setting-end" id="densityValue">Comfortable</span></div>
  </div>
  <div class="section-title">اعلان‌ها و یادآورها</div>
  <div class="setting-group">
@@ -1816,7 +2253,7 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
  <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
  <h2>ثبت انقضای جدید</h2><div class="desc">ثبت یک یا چند تاریخ انقضا برای یک محصول</div>
  <div class="card" style="padding:15px">
-  <div class="field"><label>محصول</label><select id="lotProduct"></select></div>
+  <div class="field"><label>محصول</label><select id="lotProduct"></select></div><div class="field"><label>جست‌وجوی محصول</label><input id="lotProductSearch" placeholder="نام یا کد محصول..." oninput="refreshProductPickers()"></div><div class="filter-row"><div class="filter-label">برند</div><div class="chip-bar" id="lotBrandFilter"></div></div><div class="filter-row"><div class="filter-label">نوع کالا</div><div class="chip-bar" id="lotTypeFilter"></div></div>
   <div id="lotDatesContainer">
    <div class="lot-date-emph">
     <div class="field"><label>تاریخ انقضا ۱ (شمسی) · مهم</label><input class="lotDate date-field" placeholder="۱۴۰۵/۰۹/۱۵" readonly data-picker="date"></div>
@@ -1825,7 +2262,7 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
   </div>
   <button type="button" class="btn ghost small" onclick="addLotDateRow()">+ افزودن تاریخ انقضا دیگری</button>
   <div class="lot-note">تاریخ انقضا را به دقت ثبت کنید؛ اعلان انقضا ۷ روز، ۱ روز و روز انقضا ارسال می‌شود.</div>
-  <div class="field"><label>تعداد (برای همه موارد)</label><input id="lotQty" type="number" min="1" placeholder="تعداد موجودی"></div>
+  <div class="field"><label>تعداد (برای همه موارد)</label><input id="lotQty" type="number" inputmode="numeric" min="1" placeholder="تعداد موجودی"></div>
   <button class="btn" style="width:100%" onclick="saveLot()">ثبت سری‌های جدید</button>
  </div>
  <div class="section-title">سری‌های ثبت‌شده</div><div id="lotsList" class="data-list"></div>
@@ -1856,9 +2293,9 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
  <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
  <h2>فیره و اضافه</h2><div class="desc">ثبت ورود و خروج و محاسبه مانده هر محصول</div>
  <div class="card" style="padding:15px">
-  <div class="field"><label>محصول</label><select id="ledgerProduct"></select></div>
+  <div class="field"><label>محصول</label><select id="ledgerProduct"></select></div><div class="field"><label>جست‌وجوی محصول</label><input id="ledgerProductSearch" placeholder="نام یا کد محصول..." oninput="refreshProductPickers()"></div><div class="filter-row"><div class="filter-label">برند</div><div class="chip-bar" id="ledgerBrandFilter"></div></div><div class="filter-row"><div class="filter-label">نوع کالا</div><div class="chip-bar" id="ledgerTypeFilter"></div></div>
   <div class="field"><label>نوع عملیات</label><select id="ledgerType"><option value="plus">اضافه</option><option value="minus">فیره</option></select></div>
-  <div class="field"><label>تعداد</label><input id="ledgerQty" type="number" min="1" placeholder="تعداد"></div>
+  <div class="field"><label>تعداد</label><input id="ledgerQty" type="number" inputmode="numeric" min="1" placeholder="تعداد"></div>
   <div class="field"><label>توضیحات</label><input id="ledgerNote" placeholder="اختیاری"></div>
   <button class="btn" onclick="saveLedger()">ثبت عملیات</button>
  </div>
@@ -1868,9 +2305,9 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
  <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
  <h2>مغایرت قیمت</h2><div class="desc">ثبت اختلاف قیمت قفسه و صندوق</div>
  <div class="card" style="padding:15px">
-  <div class="field"><label>محصول</label><select id="priceProduct"></select></div>
-  <div class="field"><label>قیمت قفسه</label><input id="shelfPrice" type="number" min="0"></div>
-  <div class="field"><label>قیمت صندوق</label><input id="cashPrice" type="number" min="0"></div>
+  <div class="field"><label>محصول</label><select id="priceProduct"></select></div><div class="field"><label>جست‌وجوی محصول</label><input id="priceProductSearch" placeholder="نام یا کد محصول..." oninput="refreshProductPickers()"></div><div class="filter-row"><div class="filter-label">برند</div><div class="chip-bar" id="priceBrandFilter"></div></div><div class="filter-row"><div class="filter-label">نوع کالا</div><div class="chip-bar" id="priceTypeFilter"></div></div>
+  <div class="field"><label>قیمت قفسه</label><input id="shelfPrice" type="number" inputmode="numeric" min="0"></div>
+  <div class="field"><label>قیمت صندوق</label><input id="cashPrice" type="number" inputmode="numeric" min="0"></div>
   <div class="field"><label>توضیحات</label><input id="priceNote" placeholder="اختیاری"></div>
   <button class="btn" onclick="savePrice()">ثبت مغایرت</button>
  </div>
@@ -1886,9 +2323,9 @@ html[dir="rtl"] .chip-field>label small{text-align:left}
  <input type="hidden" id="trKind" value="in">
  <div class="card" style="padding:15px">
   <div class="field"><label>تاریخ (شمسی)</label><input id="trDate" placeholder="۱۴۰۵/۰۹/۱۲" readonly data-picker="date" class="date-field"></div>
-  <div class="field"><label>جنس / کالا</label><select id="trProduct"></select><button type="button" class="btn small ghost" onclick="openProductForm()" style="margin-top:6px">＋ افزودن جنس جدید از محصولات</button></div>
-  <div class="field"><label>تعداد</label><input id="trQty" type="number" min="1" placeholder="تعداد"></div>
-  <div class="field"><label>شماره شعبه</label><input id="trBranch" placeholder="مثلاً شعبه ۱"></div>
+  <div class="field"><label>جنس / کالا</label><select id="trProduct"></select><button type="button" class="btn small ghost" onclick="openProductForm()" style="margin-top:6px">＋ افزودن جنس جدید از محصولات</button></div><div class="field"><label>جست‌وجوی محصول</label><input id="trProductSearch" placeholder="نام یا کد محصول..." oninput="refreshProductPickers()"></div><div class="filter-row"><div class="filter-label">برند</div><div class="chip-bar" id="trBrandFilter"></div></div><div class="filter-row"><div class="filter-label">نوع کالا</div><div class="chip-bar" id="trTypeFilter"></div></div>
+  <div class="field"><label>تعداد</label><input id="trQty" type="number" inputmode="numeric" min="1" placeholder="تعداد"></div>
+  <div class="field"><label>شماره شعبه</label><input id="trBranch" inputmode="numeric" placeholder="مثلاً شعبه ۱"></div>
   <div class="field"><label>توضیحات</label><input id="trNote" placeholder="اختیاری"></div>
   <button class="btn" id="trSubmitBtn" onclick="saveTransfer()">ثبت ترانسفر ورود</button>
  </div>
@@ -1948,7 +2385,7 @@ function goBack(){const pages=document.querySelectorAll('.page.active');const id
 function updateNetStatusUI(){const el=document.getElementById('netStatus');const txt=document.getElementById('netText');if(!el)return;const net=(typeof storeNet!=='undefined')?storeNet:null;const st=net&&net.state?net.state:'offline';el.classList.remove('hidden');el.classList.remove('on','warn','off');if(st==='online'){el.classList.add('on');txt.textContent='متصل · سرور';}else if(st==='syncing'){el.classList.add('warn');txt.textContent='در حال همگام‌سازی…';}else{el.classList.add('off');txt.textContent=net&&net.error?net.error:'آفلاین · فیلترشکن را بررسی کنید';}}
 function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBackdrop').classList.add('show')}
 function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
-function field(label,name,value='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function field(label,name,value='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}"${type==='number'?' inputmode="decimal"':(type==='tel'?' inputmode="tel"':'')} ${extra}></div>`}
 function formData(){const o={};document.querySelectorAll('#modalBody [name]').forEach(x=>o[x.name]=x.value.trim());return o}
 /* ---------- برند و نوع کالا: فهرست قابل انتخاب + ثبت مورد جدید ---------- */
 function brandList(){const set=new Set();(db.brands||[]).forEach(v=>{const s=String(v||'').trim();if(s)set.add(s)});(db.products||[]).forEach(p=>{const s=String(p.brand||'').trim();if(s)set.add(s)});return Array.from(set).sort((a,b)=>a.localeCompare(b,'fa'))}
@@ -2016,7 +2453,7 @@ function renderCalendar(){
     if(lots.length){const s=expiryClass(lots);if(s)cls+=' '+s;}
     if(today.jy===jy&&today.jm===jm&&today.jd===d)cls+=' selected';
     if(calendarState.selected===key)cls+=' selected';
-    html+='<button type="button" class="'+cls.trim()+'" onclick="selectCalendarDay('+d+')"><span>'+fa(d)+'</span>'+(lots.length?'<i class="dot"></i>':'')+'</button>';
+    html+='<button type="button" class="'+cls.trim()+'" data-day="'+d+'" onclick="selectCalendarDay('+d+')"><span>'+fa(d)+'</span>'+(lots.length===1?'<i class="dot"></i>':(lots.length?'<i class="lot-badge">'+fa(lots.length)+'</i>':''))+'</button>';
   }
   daysEl.innerHTML=html;
   const title=document.getElementById('calTitle');if(title)title.textContent=JAL_MONTHS[jm-1]+' '+fa(jy);
@@ -2076,7 +2513,7 @@ function lotChangeQty(id){
   const row=document.querySelector('[data-lot-row="'+CSS.escape(id)+'"]');if(!row||row.dataset.editing)return;
   row.dataset.editing='1';
   const main=row.querySelector('.main');
-  main.innerHTML='<div class="chip-input" style="flex:1"><input type="number" min="0" value="'+Number(l.qty||0)+'" enterkeyhint="done"><button type="button" data-qty-save="1">ثبت</button><button type="button" class="chip-cancel" data-qty-cancel="1">×</button></div>';
+  main.innerHTML='<div class="chip-input" style="flex:1"><input type="number" inputmode="numeric" min="0" value="'+Number(l.qty||0)+'" enterkeyhint="done"><button type="button" data-qty-save="1">ثبت</button><button type="button" class="chip-cancel" data-qty-cancel="1">×</button></div>';
   const input=main.querySelector('input');
   const commit=()=>lotSetQty(id,input.value);
   const cancel=()=>renderAll();
@@ -2133,7 +2570,7 @@ document.addEventListener('click',e=>{
  const fchip=e.target.closest('[data-filter-chip]');
  if(fchip){fchip.parentElement.dataset.value=fchip.dataset.filterChip||'';renderProducts()}
 });
-function profileAction(act){if(act==='profile-info'){openModal('اطلاعات شخصی',`${field('نام','name',db.profile.name)}${field('شماره تماس','phone',db.profile.phone)}<div class="btn-row"><button class="btn" onclick="const f=formData();db.profile.name=f.name;db.profile.phone=f.phone;log('ویرایش پروفایل',f.name);closeModal();saveDB()">ذخیره</button></div>`)}else if(act==='work'){openModal('اطلاعات محل کار',`${field('نام مجموعه','workplace',db.profile.workplace)}<div class="btn-row"><button class="btn" onclick="db.profile.workplace=formData().workplace;log('ویرایش محل کار',db.profile.workplace);closeModal();saveDB()">ذخیره</button></div>`)}else if(act==='activity'){go('history')}else if(act==='security'){openModal('امنیت و حریم خصوصی',`<p class="desc">یادآورها، کارها و اهداف فقط در حافظه محلی همین دستگاه ذخیره می‌شوند؛ اطلاعات فروشگاه با سرور همگام می‌شود. برای جلوگیری از دسترسی دیگران، قفل صفحه گوشی را فعال نگه دارید.</p><button class="btn" onclick="exportBackup()">خروجی پشتیبان اطلاعات</button>`)}}
+function profileAction(act){if(act==='profile-info'){openModal('اطلاعات شخصی',`${field('نام','name',db.profile.name)}${field('شماره تماس','phone',db.profile.phone,'tel')}<div class="btn-row"><button class="btn" onclick="const f=formData();db.profile.name=f.name;db.profile.phone=f.phone;log('ویرایش پروفایل',f.name);closeModal();saveDB()">ذخیره</button></div>`)}else if(act==='work'){openModal('اطلاعات محل کار',`${field('نام مجموعه','workplace',db.profile.workplace)}<div class="btn-row"><button class="btn" onclick="db.profile.workplace=formData().workplace;log('ویرایش محل کار',db.profile.workplace);closeModal();saveDB()">ذخیره</button></div>`)}else if(act==='activity'){go('history')}else if(act==='security'){openModal('امنیت و حریم خصوصی',`<p class="desc">یادآورها، کارها و اهداف فقط در حافظه محلی همین دستگاه ذخیره می‌شوند؛ اطلاعات فروشگاه با سرور همگام می‌شود. برای جلوگیری از دسترسی دیگران، قفل صفحه گوشی را فعال نگه دارید.</p><button class="btn" onclick="exportBackup()">خروجی پشتیبان اطلاعات</button>`)}}
 function settingAction(s){if(s==='theme'){db.settings.theme=db.settings.theme==='light'?'dark':'light';log('تغییر ظاهر برنامه',db.settings.theme==='light'?'روشن':'تاریک');saveDB()}else if(s==='update'){if(window.AndroidUpdater&&AndroidUpdater.checkForUpdate){openModal('به‌روزرسانی برنامه','<p class="desc">در حال آماده‌سازی بررسی نسخه…</p>');AndroidUpdater.checkForUpdate()}else{openModal('به‌روزرسانی برنامه','<p class="desc">بررسی و نصب خودکار نسخه جدید فقط داخل نسخه اندروید فعال است.</p>')}}else if(s==='about')openModal('درباره Reminder','<p class="desc">Reminder · نسخه '+appVersion()+'<br>نسخه آفلاین با ذخیره‌سازی محلی<br>آیکون‌ها: Lucide (ISC)</p>');else if(s==='language')openModal('زبان برنامه','<p class="desc">در این نسخه فقط زبان فارسی فعال است.</p>');else if(s==='calendar')openModal('نوع تقویم','<p class="desc">تاریخ‌های این نسخه با قالب شمسی ثبت می‌شوند.</p>');else if(s==='notifications'||s==='personal-notifications'||s==='expiry-notifications')notificationPanel();else if(s==='help')openModal('راهنما','<p class="desc">برای شروع، ابتدا محصولات را در بانک محصولات ثبت کنید؛ سپس سری‌های انقضا، فیره و اضافه و مغایرت قیمت را اضافه کنید. اطلاعات روی همین دستگاه ذخیره می‌شوند.</p>')}
 function appVersion(){try{return (window.AndroidUpdater&&AndroidUpdater.getVersionName)?AndroidUpdater.getVersionName():'3.0.1'}catch(e){return '3.0.1'}}
 window.onReminderUpdateStatus=function(status,message){
@@ -2457,7 +2894,7 @@ function storeMerge(data) {
       const old = prevByServer[String(r.id)] || {};
       products.push({
         id: pid, serverId: r.id, name: r.name, code: r.barcode || '',
-        brand: old.brand || '', product_type: old.product_type || '',
+        brand: old.brand || r.brand || '', product_type: old.product_type || r.product_type || '',
         note: r.category || old.note || '',
         created: Date.parse(r.created_at) || old.created || Date.now()
       });
@@ -3209,7 +3646,14 @@ syncNotifications();
     ['Recent errors','خطاهای اخیر'],
     ['No errors captured.','خطایی ثبت نشده است.'],
     ['This panel is visible only with the manager key. It keeps the last 20 runtime errors from this device.','این پنل فقط با کلید مدیر دیده می‌شود و ۲۰ خطای اخیر همین دستگاه را نگه می‌دارد.'],
-    ['Clear','پاک کردن']
+    ['Clear','پاک کردن'],
+    ['Row density','تراکم نمایش'],
+    ['Compact or comfortable','فشرده یا راحت'],
+    ['Compact','فشرده'],
+    ['Comfortable','راحت'],
+    ['Expiry for the next 14 days','انقضای ۱۴ روز آینده'],
+    ['Busiest day','شلوغ‌ترین روز'],
+    ['Display density updated.','تراکم نمایش تغییر کرد.']
   ];
   const reversePairs=Object.entries(translations).map(([faStr,enStr])=>[enStr,faStr]).concat(extras).sort((a,b)=>b[0].length-a[0].length);
   const isFa=()=>((typeof db!=='undefined'&&db.settings&&db.settings.language)==='fa');
@@ -3259,8 +3703,8 @@ syncNotifications();
     if(e&&e.status===451)return L('Connection is temporarily unavailable.','سرور از شبکه‌ی شما مسدود است. فیلترشکن را روشن کنید.');
     const msg=(e&&e.message)||'';
     const map=L(
-      {not_found:'The requested item was not found.',unauthorized:'Access was not accepted. Enter a valid key.',store_not_found:'This key is not linked to an available store.',store_required:'Choose a store for this access key.',timeout:'The connection timed out. Try again.',network_error:'Could not connect. Check your connection and try again.',https_required:'A secure connection could not be established.',invalid_prices:'Enter two different valid prices.',invalid_movement:'Enter a valid inventory movement.',invalid_batch:'Enter a valid quantity and expiry date.','Failed to fetch':'Could not connect. Check your connection and try again.','Failed_to_fetch':'Could not connect. Check your connection and try again.'},
-      {not_found:'مورد موردنظر روی سرور پیدا نشد.',unauthorized:'سرور توکن را نپذیرفت. توکن را از پشتیبانی بگیر و دقیقاً همان را وارد کن.',store_not_found:'فروشگاهِ این توکن روی سرور پیدا نشد.',store_required:'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',timeout:'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',network_error:'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.',https_required:'اتصال امن به سرور برقرار نشد.',invalid_prices:'قیمت قفسه و صندوق باید پر شوند و با هم برابر نباشند.',invalid_movement:'نوع و تعداد عملیات انبار معتبر نیست.',invalid_batch:'تعداد یا تاریخ سری معتبر نیست.','Failed to fetch':'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.','Failed_to_fetch':'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.'});
+      {not_found:'The requested item was not found.',unauthorized:'Access was not accepted. Enter a valid key.',store_not_found:'This key is not linked to an available store.',store_required:'Choose a store for this access key.',timeout:'The connection timed out. Try again.',network_error:'Could not connect. Check your connection and try again.',https_required:'A secure connection could not be established.',invalid_prices:'Enter two different valid prices.',invalid_movement:'Enter a valid inventory movement.',invalid_batch:'Enter a valid quantity and expiry date.',master_required:'Only the manager can edit or delete products.','Failed to fetch':'Could not connect. Check your connection and try again.','Failed_to_fetch':'Could not connect. Check your connection and try again.'},
+      {not_found:'مورد موردنظر روی سرور پیدا نشد.',unauthorized:'سرور توکن را نپذیرفت. توکن را از پشتیبانی بگیر و دقیقاً همان را وارد کن.',store_not_found:'فروشگاهِ این توکن روی سرور پیدا نشد.',store_required:'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',timeout:'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',network_error:'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.',https_required:'اتصال امن به سرور برقرار نشد.',invalid_prices:'قیمت قفسه و صندوق باید پر شوند و با هم برابر نباشند.',invalid_movement:'نوع و تعداد عملیات انبار معتبر نیست.',invalid_batch:'تعداد یا تاریخ سری معتبر نیست.',master_required:'ویرایش و حذف محصول فقط با توکن مدیر ممکن است.','Failed to fetch':'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.','Failed_to_fetch':'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.'});
     return map[msg]||L('Something went wrong. Please try again.','خطا: '+msg);
   };
   if(typeof updateNetStatusUI==='function')updateNetStatusUI=function(){
@@ -3551,6 +3995,341 @@ syncNotifications();
     }catch(e){
       if(baseRenderHistory)baseRenderHistory();
     }
+  };
+})();
+</script>
+<script>
+/* Product pickers: search + brand/type filters everywhere a product is chosen;
+   product edit/delete is master-only (UI hides the buttons, server enforces). */
+(function(){
+  const isMasterNow=()=>{try{return !!db.settings&&(!!db.settings.isMaster||!!String(db.settings.masterToken||'').trim())}catch(e){return false}};
+  const PICKERS=[
+    {sel:'lotProduct',search:'lotProductSearch',brand:'lotBrandFilter',type:'lotTypeFilter'},
+    {sel:'ledgerProduct',search:'ledgerProductSearch',brand:'ledgerBrandFilter',type:'ledgerTypeFilter'},
+    {sel:'priceProduct',search:'priceProductSearch',brand:'priceBrandFilter',type:'priceTypeFilter'},
+    {sel:'trProduct',search:'trProductSearch',brand:'trBrandFilter',type:'trTypeFilter'}
+  ];
+  function refreshPickers(){
+    try{
+      PICKERS.forEach(pk=>{
+        renderChipFilter(pk.brand,brandList(),'همه برندها');
+        renderChipFilter(pk.type,typeList(),'همه انواع');
+        const sel=document.getElementById(pk.sel);if(!sel)return;
+        const q=(document.getElementById(pk.search)?.value||'').toLowerCase();
+        const bq=(document.getElementById(pk.brand)?.dataset.value||'').toLowerCase();
+        const tq=(document.getElementById(pk.type)?.dataset.value||'').toLowerCase();
+        const items=db.products.filter(p=>(((p.name||'')+' '+(p.code||'')+' '+(p.brand||'')+' '+(p.product_type||'')).toLowerCase().includes(q)
+          &&(!bq||String(p.brand||'').toLowerCase().includes(bq))
+          &&(!tq||String(p.product_type||'').toLowerCase().includes(tq))));
+        const cur=sel.value;
+        sel.innerHTML=items.length?items.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+(p.brand?' | '+esc(p.brand):'')+(p.product_type?' | '+esc(p.product_type):'')+(p.code?' · '+esc(p.code):'')+'</option>').join(''):'<option value="">ابتدا محصول ثبت کنید</option>';
+      });
+    }catch(e){}
+  }
+  const baseRenderProducts=window.renderProducts;
+  window.renderProducts=function(){
+    if(baseRenderProducts)baseRenderProducts();
+    if(!isMasterNow()){
+      document.querySelectorAll('#productsList .data-card .actions').forEach(a=>{
+        a.querySelectorAll('.icon-btn').forEach(b=>{if(/ویرایش|Edit|حذف|Delete/.test(b.textContent||''))b.remove()});
+        if(!a.querySelector('.icon-btn'))a.remove();
+      });
+    }
+    refreshPickers();
+  };
+  ['renderLots','renderLedger','renderPrices','loadTransfers'].forEach(name=>{
+    const base=window[name];
+    if(typeof base==='function')window[name]=function(){base();refreshPickers()};
+  });
+  window.refreshProductPickers=refreshPickers;
+})();
+</script>
+<script>
+/* Themes: Dark copper (current), Cream, Rose gold — chosen in Settings > Appearance */
+(function(){
+  const THEMES={dark:['Dark copper','تیره (مسی)'],cream:['Cream','کرم'],rose:['Rose gold','رزگلد'],neon:['Neon glass','نئون گلس'],slate:['Slate glow','اسلیت آبی']};
+  const fa=()=>document.documentElement.lang==='fa';
+  const themeName=code=>{const t=THEMES[code]||THEMES.dark;return fa()?t[1]:t[0]};
+  function applyTheme(){
+    let theme=(db.settings&&db.settings.theme)||'dark';
+    if(theme==='light')theme='cream';
+    if(!THEMES[theme])theme='dark';
+    document.body.classList.toggle('light',false);
+    document.body.classList.toggle('cream',theme==='cream');
+    document.body.classList.toggle('rose',theme==='rose');
+    document.body.classList.toggle('neon',theme==='neon');
+    document.body.classList.toggle('slate',theme==='slate');
+    const t=document.getElementById('themeValue');
+    if(t)t.textContent=themeName(theme);
+  }
+  window.chooseTheme=function(code){
+    db.settings.theme=THEMES[code]?code:'dark';
+    saveDB();closeModal();applyTheme();
+    storeToast(fa()?'تم تغییر کرد.':'Theme updated.');
+  };
+  function themeRow(code,cur){
+    const L=(en,f)=>fa()?f:en;
+    const p=THEME_PREVIEW[code]||THEME_PREVIEW.dark;
+    return '<div class="data-card" style="cursor:pointer;align-items:center" onclick="chooseTheme(\''+code+'\')">'+
+      themePreview(p)+
+      '<div class="main"><b>'+themeName(code)+'</b><small>'+(cur===code?L('Selected','انتخاب‌شده'):'')+'</small></div>'+
+      (cur===code?'<span class="tag tag-ok">'+L('Active','فعال')+'</span>':'')+'</div>';
+  }
+  const THEME_PREVIEW={
+    dark:{bg:'#141414',card:'#232323',accent:'#ef8f4f',text:'#eae7e2'},
+    light:{bg:'#e6e6e6',card:'#ffffff',accent:'#b45f1e',text:'#18251c'},
+    cream:{bg:'#f0e9dd',card:'#f8f3ea',accent:'#155f58',text:'#33403c'},
+    rose:{bg:'#4c4c50',card:'#5e5e63',accent:'#f6c6ad',text:'#f2ece9'},
+    neon:{bg:'#10131a',card:'rgba(90,140,255,.16)',accent:'#3d8bff',text:'#eef1fa'},
+    slate:{bg:'#3e434b',card:'#4d535d',accent:'#7fb3ff',text:'#eef0f4'}
+  };
+  function themePreview(p){
+    return '<span style="display:inline-flex;flex-direction:column;gap:4px;width:62px;height:62px;border-radius:14px;padding:8px;background:'+p.bg+';border:1px solid rgba(128,128,128,.35);flex:0 0 auto">'+
+      '<span style="display:block;width:100%;height:20px;border-radius:8px;background:'+p.card+'"></span>'+
+      '<span style="display:block;width:58%;height:9px;border-radius:99px;background:'+p.accent+'"></span>'+
+      '<span style="display:block;width:82%;height:6px;border-radius:99px;background:'+p.text+';opacity:.45"></span>'+
+      '</span>';
+  }
+  const baseSettingAction=window.settingAction;
+  window.settingAction=function(s){
+    if(s==='theme'){
+      let cur=(db.settings&&db.settings.theme)||'dark';
+      if(cur==='light')cur='cream';
+      const L=(en,f)=>fa()?f:en;
+      openModal(L('Appearance','ظاهر برنامه'),
+        '<div class="data-list">'+
+        ['dark','cream','rose','neon','slate'].map(c=>themeRow(c,cur)).join('')+
+        '</div><p class="panel-hint">'+L('Pick a theme; it applies instantly.','تم را انتخاب کن؛ بلافاصله اعمال می‌شود.')+'</p>');
+      return;
+    }
+    if(baseSettingAction)baseSettingAction(s);
+  };
+  const baseRenderAll=window.renderAll;
+  window.renderAll=function(){if(baseRenderAll)baseRenderAll();applyTheme()};
+  applyTheme();
+})();
+</script>
+<script>
+/* Adjust quantity directly from the saved-batches list */
+(function(){
+  const baseRenderLots=window.renderLots;
+  window.renderLots=function(){
+    if(baseRenderLots)baseRenderLots();
+    document.querySelectorAll('#lotsList .data-card').forEach(card=>{
+      if(card.querySelector('[data-qty-adjust]'))return;
+      const del=card.querySelector('button.icon-btn.danger');
+      const match=del&&/removeItem\('lots','([^']+)'\)/.exec(del.getAttribute('onclick')||'');
+      if(!match)return;
+      const adj=document.createElement('button');
+      adj.type='button';adj.className='icon-btn';adj.dataset.qtyAdjust='1';
+      adj.textContent='تغییر تعداد';
+      adj.onclick=()=>openLotQtyModal(match[1]);
+      card.insertBefore(adj,del);
+    });
+  };
+  window.openLotQtyModal=function(id){
+    const l=db.lots.find(x=>x.id===id);if(!l)return;
+    openModal('تغییر تعداد',
+      field('تعداد موجودی','qty',l.qty,'number','min="0"')+
+      '<div class="btn-row"><button class="btn" onclick="saveLotQty(\''+id+'\')">ذخیره</button></div>');
+  };
+  window.saveLotQty=async function(id){
+    const l=db.lots.find(x=>x.id===id);if(!l)return;
+    const val=Number(formData().qty);
+    if(!Number.isFinite(val)||val<0){storeToast('تعداد معتبر وارد کن.',true);return}
+    l.qty=Math.max(0,Math.floor(val));
+    log('تغییر تعداد سری',l.productName);
+    saveDB();
+    try{
+      if(l.serverBatchId)await storeApi('POST','/batches/'+l.serverBatchId+'/check',{counted_quantity:l.qty});
+      await storeBootstrap({silent:true});
+      storeToast('تعداد «'+l.productName+'» به '+fa(l.qty)+' رسید.');
+    }catch(e){storeToast(storeErrorText(e),true)}
+  };
+})();
+</script>
+<script>
+/* Barcode scanner: uses the built-in BarcodeDetector when available, with a
+   manual entry fallback. Wires into every product search field. */
+(function(){
+  const tfa=(en,f)=>document.documentElement.lang==='fa'?f:en;
+  const WIRING=[
+    {input:'lotProductSearch',select:'lotProduct',kind:'picker'},
+    {input:'ledgerProductSearch',select:'ledgerProduct',kind:'picker'},
+    {input:'priceProductSearch',select:'priceProduct',kind:'picker'},
+    {input:'trProductSearch',select:'trProduct',kind:'picker'},
+    {input:'productSearch',kind:'list'}
+  ];
+  let scanSession=null;
+  function applyScan(w,code){
+    const value=String(code||'').trim();if(!value)return;
+    const input=document.getElementById(w.input);
+    if(input)input.value=value;
+    if(w.kind==='list'){if(typeof renderProducts==='function')renderProducts();return}
+    if(typeof refreshProductPickers==='function')refreshProductPickers();
+    const sel=document.getElementById(w.select);if(!sel)return;
+    const exact=db.products.find(p=>String(p.code||'').trim()===value);
+    const matches=exact?[exact]:db.products.filter(p=>
+      String(p.code||'').toLowerCase().includes(value.toLowerCase())||
+      String(p.name||'').toLowerCase().includes(value.toLowerCase()));
+    if(matches.length===1)sel.value=matches[0].id;
+    storeToast(exact?('«'+exact.name+'» انتخاب شد.'):(tfa('محصولی با این کد پیدا نشد.','No product matches this code.')),!exact);
+  }
+  function injectScanButtons(){
+    WIRING.forEach(w=>{
+      const input=document.getElementById(w.input);
+      if(!input||input.parentElement.querySelector('[data-scan-btn]'))return;
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='icon-btn';btn.dataset.scanBtn='1';
+      btn.textContent=tfa('اسکن بارکد','Scan barcode');
+      btn.onclick=()=>openBarcodeScanner(code=>applyScan(w,code));
+      input.parentElement.appendChild(btn);
+    });
+  }
+  window.openBarcodeScanner=function(onCode){
+    if(scanSession)return;
+    const overlay=document.createElement('div');
+    overlay.id='barcodeScanOverlay';
+    overlay.style.cssText='position:fixed;inset:0;z-index:200;background:#0a0d12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px';
+    overlay.innerHTML=
+      '<div style="position:relative;width:100%;max-width:430px;height:52vh;border-radius:22px;overflow:hidden;background:#000">'+
+        '<video id="scanVideo" playsinline autoplay muted style="width:100%;height:100%;object-fit:cover"></video>'+
+        '<div style="position:absolute;inset:14% 8%;border:2px solid rgba(120,200,255,.7);border-radius:14px;box-shadow:0 0 0 2000px rgba(4,6,10,.45);pointer-events:none"></div>'+
+      '</div>'+
+      '<div id="scanMsg" style="margin:12px 0 8px;font-size:12px;color:#cfd6e4;text-align:center;line-height:1.8"></div>'+
+      '<div style="display:flex;gap:8px;width:100%;max-width:430px">'+
+        '<input id="scanManual" inputmode="numeric" placeholder="'+tfa('کد را دستی وارد کن','Enter code manually')+'" style="flex:1;min-width:0;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px;background:rgba(0,0,0,.4);color:#fff;font-family:inherit;font-size:13px;outline:none">'+
+        '<button id="scanManualBtn" class="btn" type="button">'+tfa('ثبت','Use')+'</button>'+
+      '</div>'+
+      '<button id="scanClose" class="btn ghost" type="button" style="margin-top:10px">'+tfa('بستن','Close')+'</button>';
+    document.body.appendChild(overlay);
+    scanSession={active:true,stream:null};
+    overlay.querySelector('#scanClose').onclick=closeBarcodeScanner;
+    const submit=()=>{const v=overlay.querySelector('#scanManual').value.trim();if(v){closeBarcodeScanner();onCode(v)}};
+    overlay.querySelector('#scanManualBtn').onclick=submit;
+    overlay.querySelector('#scanManual').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+    const msg=overlay.querySelector('#scanMsg');
+    msg.textContent=tfa('دوربین را روی بارکد نگه دار…','Point the camera at the barcode…');
+    (async()=>{
+      try{
+        if(!('BarcodeDetector' in window))throw new Error('no-detector');
+        const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}});
+        if(!scanSession||!scanSession.active)return;
+        scanSession.stream=stream;
+        const video=overlay.querySelector('#scanVideo');
+        video.srcObject=stream;await video.play();
+        const detector=new window.BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code']});
+        const tick=async()=>{
+          if(!scanSession||!scanSession.active)return;
+          try{
+            const found=await detector.detect(video);
+            if(found&&found.length){
+              const code=found[0].rawValue;
+              closeBarcodeScanner();onCode(code);return;
+            }
+          }catch(e){}
+          setTimeout(tick,180);
+        };
+        tick();
+      }catch(e){
+        msg.innerHTML=tfa('دوربین یا اسکنر در این دستگاه در دسترس نیست؛ کد را دستی وارد کن.','The camera or scanner is not available here; enter the code manually.');
+      }
+    })();
+  };
+  window.closeBarcodeScanner=function(){
+    if(scanSession){scanSession.active=false;if(scanSession.stream)scanSession.stream.getTracks().forEach(t=>t.stop())}
+    scanSession=null;
+    const o=document.getElementById('barcodeScanOverlay');if(o)o.remove();
+  };
+  const baseRenderAll=window.renderAll;
+  window.renderAll=function(){if(baseRenderAll)baseRenderAll();injectScanButtons()};
+  injectScanButtons();
+})();
+</script>
+<script>
+/* Visual extras: dashboard expiry chart, row density, urgent severity tint, splash */
+(function(){
+  const tfa=(en,f)=>document.documentElement.lang==='fa'?f:en;
+  function renderExpiryChart(){
+    const wrap=document.getElementById('expiryChart');if(!wrap)return;
+    const title=document.getElementById('expiryChartTitle');
+    const note=document.getElementById('expiryChartNote');
+    const days=[],counts=[];
+    for(let i=0;i<14;i++){
+      const d=new Date();d.setDate(d.getDate()+i);
+      const j=d2j(jG2d(d.getFullYear(),d.getMonth()+1,d.getDate()));
+      days.push({j:j,date:d});
+      counts.push(db.lots.filter(l=>lotDaysLeft(l)===i).length);
+    }
+    const max=Math.max(1,...counts);
+    const peak=counts.indexOf(Math.max(...counts));
+    if(title)title.textContent=tfa('Expiry for the next 14 days','انقضای ۱۴ روز آینده');
+    wrap.innerHTML=days.map((d,i)=>{
+      const h=Math.max(counts[i]?10:5,Math.round(counts[i]/max*68));
+      const lbl=i===0?tfa('Today','امروز'):fa(d.j.jd);
+      return '<div class="col'+(i===0?' today':'')+'" data-i="'+i+'">'+
+        '<span class="cnt">'+(counts[i]||'')+'</span>'+
+        '<div class="bar'+(i===peak&&counts[i]?' hot':'')+'" style="height:'+h+'px;animation-delay:'+(i*28)+'ms"></div>'+
+        '<span class="day-lbl">'+lbl+'</span></div>';
+    }).join('');
+    if(note){
+      if(counts.some(c=>c>0)){
+        const wd=days[peak].date.toLocaleDateString(document.documentElement.lang==='fa'?'fa-IR':'en-US',{weekday:'short'});
+        note.textContent=tfa('Busiest day','شلوغ‌ترین روز')+': '+wd+' · '+fa(counts[peak])+(document.documentElement.lang==='fa'?' مورد':' items');
+      }else note.textContent='—';
+    }
+    wrap.querySelectorAll('.col').forEach(col=>{
+      col.onclick=()=>{
+        const i=+col.dataset.i,j=days[i].j;
+        calendarState.jy=j.jy;calendarState.jm=j.jm;
+        calendarState.selected=j.jy+'/'+j.jm+'/'+j.jd;
+        go('calendar');
+      };
+    });
+  }
+  function applyDensity(){
+    const compact=(db.settings&&db.settings.density)==='compact';
+    document.body.classList.toggle('compact',compact);
+    const el=document.getElementById('densityValue');
+    if(el)el.textContent=compact?'Compact':'Comfortable';
+  }
+  const baseLAH=window.lotActionsHtml;
+  window.lotActionsHtml=function(l,d){
+    const html=baseLAH?baseLAH(l,d):'';
+    const sev=(d===null||d===undefined)?'':(d<=1?'sev-crit':(d<=3?'sev-warn':''));
+    return sev?html.replace('data-card lot-card','data-card lot-card '+sev):html;
+  };
+  const baseSettingAction=window.settingAction;
+  window.settingAction=function(s){
+    if(s==='density'){
+      db.settings.density=(db.settings.density==='compact')?'':'compact';
+      log('تراکم نمایش',db.settings.density==='compact'?'فشرده':'راحت');
+      saveDB();closeModal();applyDensity();
+      storeToast(tfa('Display density updated.','تراکم نمایش تغییر کرد.'));
+      return;
+    }
+    if(baseSettingAction)baseSettingAction(s);
+  };
+  const baseRH=window.renderHome;
+  window.renderHome=function(){if(baseRH)baseRH();try{renderExpiryChart()}catch(e){}};
+  const baseRA=window.renderAll;
+  window.renderAll=function(){if(baseRA)baseRA();try{applyDensity()}catch(e){}};
+  applyDensity();
+  setTimeout(()=>{const s=document.getElementById('splash');if(s)s.remove()},1600);
+})();
+</script>
+<script>
+/* Calendar polish: mark today's cell and let it breathe */
+(function(){
+  const baseRC=window.renderCalendar;
+  window.renderCalendar=function(){
+    if(baseRC)baseRC();
+    try{
+      const t=todayJalali();
+      if(calendarState.jy===t.jy&&calendarState.jm===t.jm){
+        document.querySelectorAll('#calDays .day[data-day="'+t.jd+'"]').forEach(b=>b.classList.add('today'));
+      }
+    }catch(e){}
   };
 })();
 </script>
