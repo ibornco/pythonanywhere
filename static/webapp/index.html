@@ -1719,6 +1719,11 @@ async function storeBootstrap(opts) {
     else if (!opts.silent) storeToast('همگام‌سازی انجام شد.');
     return true;
   } catch (e) {
+    if (e && (e.status === 401 || e.message === 'unauthorized')) {
+      // سرور توکن را رد کرد: هیچ داده‌ای از فروشگاه نباید بماند یا دیده شود.
+      storeInvalidateToken();
+      return false;
+    }
     storeNet.state = 'offline';
     storeNet.error = storeErrorText(e);
     applyStoreUI();
@@ -1726,6 +1731,21 @@ async function storeBootstrap(opts) {
     if (!opts.silent) storeToast(storeNet.error, true);
     return false;
   }
+}
+/* رد شدن توکن: توکن و دادههای فروشگاه پاک و برنامه پشت دروازه توکن میرود */
+function storeInvalidateToken() {
+  db.settings.storeToken = '';
+  db.settings.tokenLabel = '';
+  db.settings.isMaster = false;
+  db.products = []; db.lots = []; db.ledger = []; db.prices = []; db.transfers = [];
+  storePending = {};
+  storeProfile = STORE_PROFILE;
+  storeNet = { state: 'offline', error: '', lastSync: 0 };
+  saveDB();
+  renderAll();
+  applyStoreUI();
+  updateNetStatusUI();
+  storeToast('توکن پذیرفته نشد؛ برای ادامه توکن معتبر وارد کن.', true);
 }
 async function storeStart() {
   await storeBootstrap({ silent: true });
