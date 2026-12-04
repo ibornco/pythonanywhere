@@ -1414,7 +1414,7 @@ function storeErrorText(e) {
     store_required: 'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',
     timeout: 'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',
     network_error: 'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.',
-    https_required: 'آدرس سرور باید با https:// شروع شود.',
+    https_required: 'اتصال امن به سرور برقرار نشد.',
     invalid_prices: 'قیمت قفسه و صندوق باید پر شوند و با هم برابر نباشند.',
     invalid_movement: 'نوع و تعداد عملیات انبار معتبر نیست.',
     invalid_batch: 'تعداد یا تاریخ سری معتبر نیست.',
@@ -1806,7 +1806,6 @@ function storeAccountPanel() {
       '<div class="account-cell"><small>وضعیت</small><b>' + status + '</b></div>' +
       '<div class="account-cell"><small>آخرین همگام‌سازی</small><b>' + esc(last) + '</b></div>' +
       '<div class="account-cell"><small>یوزرنیم (توکن)</small><b>' + esc(db.settings.tokenLabel || (db.settings.isMaster ? 'مدیر' : '—')) + '</b></div>' +
-      '<div class="account-cell"><small>آدرس سرور</small><b>' + esc(storeBase()) + '</b></div>' +
       '<div class="account-cell"><small>توکن دسترسی</small><b>' + (storeToken() ? 'تنظیم شده' : 'تنظیم نشده') + '</b></div>' +
     '</div>' +
     '<p class="panel-hint">محصولات بین همه فروشگاه‌ها مشترک است؛ سری‌های انقضا، فیره و اضافه، مغایرت قیمت و ترانسفر مال هر فروشگاه جدا هستند. اطلاعات شخصی (یادآورها، کارهای شخصی و اهداف) روی همین دستگاه می‌ماند و رکوردهایی که آفلاین ثبت شده‌اند بعد از وصل شدن سرور باقی می‌مانند.</p>' +
@@ -1816,7 +1815,6 @@ function storeAccountPanel() {
 }
 function storeServerForm() {
   openModal('سرور و توکن',
-    field('آدرس API', 'server', db.settings.storeApiBase || STORE_API_BASE, 'text') +
     field('توکن دسترسی', 'token', storeToken(), 'password') +
     '<div id="tokenVerifyOut"></div>' +
     '<p class="panel-hint">توکن شخصی خودت را اینجا وارد کن؛ با «بررسی توکن» می‌بینی برای کدام فروشگاه صادر شده. توکن را از پشتیبانی یا مدیر بگیر.</p>' +
@@ -1845,10 +1843,6 @@ async function storeVerifyToken() {
 }
 async function storeSaveServer() {
   const f = formData();
-  let server = (f.server || '').trim().replace(/\/+$/, '');
-  if (server && !/^https?:\/\//i.test(server)) server = 'https://' + server;
-  if (!/^https:\/\//i.test(server) && !storeIsLocalServer(server)) { alert('آدرس باید با https:// شروع شود.'); return; }
-  db.settings.storeApiBase = server;
   db.settings.storeToken = (f.token || '').trim();
   saveDB();
   closeModal();
