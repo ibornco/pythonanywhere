@@ -9,6 +9,62 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reminder">
 <title>Reminder</title>
+<script>
+/* Diagnostics: keep the last runtime errors; the badge and list are visible only
+   while a master token is set, so the manager can catch subtle failures. */
+(function(){
+  const KEY='reminder_diag_errors';
+  let list=[];
+  try{list=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){list=[]}
+  if(!Array.isArray(list))list=[];
+  const stamp=()=>{const d=new Date();return d.toLocaleString()};
+  const fmt=(msg,src,line,extra)=>{
+    let text=String(msg==null?'Error':msg);
+    if(extra&&extra.stack)text+='\n'+String(extra.stack).split('\n').slice(0,3).join('\n');
+    if(src)text+=' ['+String(src).split('/').pop()+(line?':'+line:'')+']';
+    return stamp()+' — '+text;
+  };
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list.slice(0,20)))}catch(e){}};
+  const push=(text)=>{list.unshift({text:String(text).slice(0,600)});list=list.slice(0,20);save();update()};
+  window.onerror=function(m,s,l,c,err){push(fmt(m,s,l,err));return false};
+  window.addEventListener('unhandledrejection',e=>{
+    push(fmt((e.reason&&(e.reason.message||e.reason))||'unhandled promise rejection'));
+  });
+  if(window.console&&console.error){const orig=console.error.bind(console);
+    console.error=function(){try{push(fmt(Array.prototype.map.call(arguments,a=>{
+      try{return typeof a==='string'?a:JSON.stringify(a)}catch(e){return String(a)}}).join(' ')))}catch(e){}
+      orig.apply(null,arguments)}}
+  function isMaster(){try{return typeof db!=='undefined'&&!!db.settings&&(!!db.settings.isMaster||!!String(db.settings.masterToken||'').trim())}catch(e){return false}}
+  function update(){
+    try{
+      const old=document.getElementById('diagBadge');
+      if(!isMaster()){if(old)old.remove();return}
+      let b=document.getElementById('diagBadge');
+      if(!b){b=document.createElement('button');b.id='diagBadge';b.type='button';
+        b.title='Recent errors';
+        b.style.cssText='position:fixed;top:12px;left:12px;z-index:120;width:30px;height:30px;border-radius:50%;'+
+          'border:1px solid #7a3a17;background:linear-gradient(180deg,#f29a5e,#d96f35);color:#2a1206;'+
+          'font:800 12px/1 -apple-system,Arial;padding:0;cursor:pointer;box-shadow:0 0 14px rgba(239,143,79,.45)';
+        b.textContent='!';
+        b.onclick=function(){showErrors()};
+        (document.body||document.documentElement).appendChild(b)}
+      b.textContent=String(list.length);
+    }catch(e){}
+  }
+  function showErrors(){
+    if(typeof openModal!=='function')return;
+    const items=list.map(x=>'<div class="data-card"><div class="main"><small style="white-space:normal;word-break:break-word">'+esc(x.text||x)+'</small></div></div>').join('');
+    openModal('Recent errors ('+list.length+')',
+      (items||'<div class="empty-state">No errors captured.</div>')+
+      '<p class="setting-note">This panel is visible only with the manager key. It keeps the last 20 runtime errors from this device.</p>'+
+      '<div class="btn-row"><button class="btn ghost" onclick="clearDiagErrors()">Clear</button></div>');
+  }
+  window.clearDiagErrors=function(){list=[];save();update();closeModal()};
+  window.showErrors=showErrors;
+  setInterval(update,3000);
+  window.addEventListener('load',update);
+})();
+</script>
 <!-- Legacy Persian RTL stylesheet kept for reference; disabled via media query. -->
 <style media="not all">
 :root{
@@ -3149,7 +3205,11 @@ syncNotifications();
     ['Copy key','کپی کلید'],
     ['Request approved.','درخواست تایید شد.'],
     ['Request rejected.','درخواست رد شد.'],
-    ['No activity on the server yet.','هنوز فعالیتی روی سرور ثبت نشده است.']
+    ['No activity on the server yet.','هنوز فعالیتی روی سرور ثبت نشده است.'],
+    ['Recent errors','خطاهای اخیر'],
+    ['No errors captured.','خطایی ثبت نشده است.'],
+    ['This panel is visible only with the manager key. It keeps the last 20 runtime errors from this device.','این پنل فقط با کلید مدیر دیده می‌شود و ۲۰ خطای اخیر همین دستگاه را نگه می‌دارد.'],
+    ['Clear','پاک کردن']
   ];
   const reversePairs=Object.entries(translations).map(([faStr,enStr])=>[enStr,faStr]).concat(extras).sort((a,b)=>b[0].length-a[0].length);
   const isFa=()=>((typeof db!=='undefined'&&db.settings&&db.settings.language)==='fa');
@@ -3225,7 +3285,7 @@ syncNotifications();
       '</div>'+
       '<p class="panel-hint">'+L('The product catalog is shared. Expiry batches, inventory, price checks, and transfers belong to this store. Personal reminders, tasks, and goals stay on this device.','محصولات بین همه فروشگاه‌ها مشترک است؛ سری‌های انقضا، فیره و اضافه، مغایرت قیمت و ترانسفر مال هر فروشگاه جدا هستند. اطلاعات شخصی (یادآورها، کارهای شخصی و اهداف) روی همین دستگاه می‌ماند.')+'</p>'+
       '<div class="btn-row"><button class="btn" onclick="storeBootstrap()">'+L('Sync now','همگام‌سازی الان')+'</button></div>'+
-      '<div class="btn-row">'+(db.settings.isMaster?'<button class="btn" onclick="openMasterOverview()">'+L('Read-only store overview','نمای فروشگاه‌ها')+'</button><button class="btn secondary" onclick="openTokenAdmin()">'+L('Manage access','مدیریت توکن‌ها')+'</button>':'')+
+      '<div class="btn-row">'+(db.settings.isMaster?'<button class="btn" onclick="openMasterOverview()">'+L('Read-only store overview','نمای فروشگاه‌ها')+'</button><button class="btn secondary" onclick="openTokenAdmin()">'+L('Manage access','مدیریت توکن‌ها')+'</button><button class="btn ghost" onclick="showErrors()">'+L('Recent errors','خطاهای اخیر')+'</button>':'')+
       '<button class="btn secondary" onclick="storeServerForm()">'+L('Account access','سرور و توکن')+'</button></div>');
   };
   storeServerForm=function(){openModal(L('Account access','سرور و توکن'),
