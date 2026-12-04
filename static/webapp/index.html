@@ -343,15 +343,15 @@ body{background:#05090a}
 }
 /* نور محیطی متحرک: فقط transform/opacity (روی GPU) — بدون فیلتر، بدون reflow */
 .app-glow{position:absolute;inset:-14%;z-index:0;pointer-events:none;overflow:visible}
-.app-glow i{position:absolute;border-radius:50%;opacity:.6;will-change:transform}
-.app-glow .g1{width:72%;height:46%;top:-14%;right:-20%;
-  background:radial-gradient(closest-side,#2f6a4570,transparent 72%);
-  animation:glowDrift1 13s ease-in-out infinite alternate}
-.app-glow .g2{width:62%;height:42%;bottom:-16%;left:-18%;
-  background:radial-gradient(closest-side,#1b545670,transparent 72%);
-  animation:glowDrift2 17s ease-in-out infinite alternate}
-@keyframes glowDrift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-10%,11%,0) scale(1.2)}}
-@keyframes glowDrift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(11%,-10%,0) scale(1.14)}}
+.app-glow i{position:absolute;border-radius:50%;opacity:.8;will-change:transform}
+.app-glow .g1{width:78%;height:52%;top:-16%;right:-22%;
+  background:radial-gradient(closest-side,#2f6a4580,transparent 74%);
+  animation:glowDrift1 9s ease-in-out infinite alternate}
+.app-glow .g2{width:66%;height:46%;bottom:-18%;left:-20%;
+  background:radial-gradient(closest-side,#1b545680,transparent 74%);
+  animation:glowDrift2 12s ease-in-out infinite alternate}
+@keyframes glowDrift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-12%,13%,0) scale(1.26)}}
+@keyframes glowDrift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(13%,-12%,0) scale(1.2)}}
 body.light .app-glow .g1{background:radial-gradient(closest-side,#cfe9d4,transparent 72%)}
 body.light .app-glow .g2{background:radial-gradient(closest-side,#d5e9ef,transparent 72%)}
 @media (prefers-reduced-motion:reduce){.app-glow i{animation:none}}
