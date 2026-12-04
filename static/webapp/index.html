@@ -1409,7 +1409,7 @@ function storeErrorText(e) {
   const msg = (e && e.message) || 'نامشخص';
   const map = {
     not_found: 'مورد موردنظر روی سرور پیدا نشد.',
-    unauthorized: 'توکن دسترسی اشتباه است یا تنظیم نشده. آن را در «وضعیت فروشگاه» بررسی کنید.',
+    unauthorized: 'سرور توکن را نپذیرفت. چک کن: فایل store_api.py نسخه 3.0.8 روی سرور باشد؛ در WSGI مقدار REMINDER_API_TOKENS دقیقاً همین رشته باشد (بدون کوتیشن، فاصله یا خط اضافه)؛ توکن لغو نشده باشد. وضعیت سرور: /api/v1/health',
     store_not_found: 'فروشگاهِ این توکن روی سرور پیدا نشد. کد فروشگاه یا توکن را بررسی کنید.',
     store_required: 'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',
     timeout: 'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',
@@ -1819,8 +1819,8 @@ function storeServerForm() {
     field('آدرس API', 'server', db.settings.storeApiBase || STORE_API_BASE, 'text') +
     field('توکن دسترسی', 'token', storeToken(), 'password') +
     '<div id="tokenVerifyOut"></div>' +
-    '<p class="panel-hint">آدرس باید با https:// شروع شود. هر نفر توکن شخصی خودش را اینجا وارد می‌کند؛ توکن در هر درخواست به‌صورت <b>Authorization: Bearer</b> ارسال می‌شود. با «بررسی توکن» می‌بینی این توکن برای کدام فروشگاه صادر شده.</p>' +
-    '<div class="btn-row"><button class="btn" onclick="storeSaveServer()">ذخیره</button><button class="btn secondary" onclick="storeVerifyToken()">بررسی توکن</button><button class="btn secondary" onclick="openTokenAdmin()">مدیریت توکن‌ها</button></div>'
+    '<p class="panel-hint">توکن شخصی خودت را اینجا وارد کن؛ با «بررسی توکن» می‌بینی برای کدام فروشگاه صادر شده. توکن را از پشتیبانی یا مدیر بگیر.</p>' +
+    '<div class="btn-row"><button class="btn" onclick="storeSaveServer()">ذخیره</button><button class="btn secondary" onclick="storeVerifyToken()">بررسی توکن</button>' + (db.settings.isMaster ? '<button class="btn secondary" onclick="openTokenAdmin()">مدیریت توکن‌ها</button>' : '') + '</div>'
   );
 }
 async function storeVerifyToken() {

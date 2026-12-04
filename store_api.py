@@ -54,7 +54,9 @@ def health():
     try:
         with connect() as c:
             c.execute('SELECT 1').fetchone()
-        return jsonify(ok=True, service='reminder-store-api', version=API_VERSION)
+            personal = c.execute('SELECT COUNT(*) n FROM api_tokens WHERE active=1').fetchone()['n']
+        return jsonify(ok=True, service='reminder-store-api', version=API_VERSION,
+                       auth={'master_configured': bool(master_tokens()), 'personal_tokens': personal})
     except Exception:
         return jsonify(ok=False, error='database_unavailable'), 503
 
