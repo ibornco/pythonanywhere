@@ -1831,6 +1831,7 @@ async function storeVerifyToken() {
     const info = await storeHttp('GET', '/whoami', null, null, raw);
     let msg;
     if (info.kind === 'master') msg = 'این توکن، توکن مدیر است.';
+    else if (info.kind === 'open') msg = 'سرور هنوز هیچ توکنی را نمی‌شناسد.';
     else if (info.kind === 'personal' && info.store) msg = 'این توکن برای فروشگاه <b>' + esc(info.store.name || info.store.code) + '</b> (' + esc(info.store.code) + ') صادر شده' + (info.label ? ' — ' + esc(info.label) : '') + '.';
     else msg = 'توکن معتبر است.';
     db.settings.isMaster = info.kind === 'master';
@@ -1854,6 +1855,7 @@ async function storeSaveServer() {
     try {
       const info = await storeHttp('GET', '/whoami', null, null, db.settings.storeToken);
       if (info.kind === 'master') { msg = 'توکن مدیر ذخیره شد.'; db.settings.isMaster = true; }
+      else if (info.kind === 'open') { msg = 'توکن ذخیره شد.'; }
       else if (info.kind === 'personal' && info.store) {
         msg = 'توکن ذخیره شد؛ یوزرنیم «' + (info.label || 'بدون نام') + '» برای فروشگاه «' + (info.store.name || info.store.code) + '».';
         db.settings.tokenLabel = info.label || '';

@@ -689,6 +689,12 @@ def whoami():
                        store=({'code': store['code'], 'name': store['name']} if store else None))
     if bearer and bearer in master_tokens():
         return jsonify(kind='master')
+    masters = master_tokens()
+    with connect() as c:
+        locked = c.execute('SELECT 1 FROM api_tokens WHERE active=1 LIMIT 1').fetchone()
+    if not masters and not locked:
+        # Open mode: nothing is registered yet, so no token can be identified.
+        return jsonify(kind='open')
     return jsonify(error='unauthorized'), 401
 
 
