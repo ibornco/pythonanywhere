@@ -1,0 +1,2231 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reminder">
+<title>Reminder</title>
+<style>
+:root{
+ --bg:#0b100f;--panel:#19231f;--panel2:#23322a;
+ --mint:#c5f4a9;--green:#83bd83;--text:#edf3ed;
+ --muted:#8c9b91;--line:#35483c;
+ --red:#f07878;--orange:#efb15f;--blue:#91b7ef;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#080d0c;color:var(--text);font-family:Tahoma,Arial}
+button{font:inherit;cursor:pointer}
+.app{
+ max-width:460px;min-height:100dvh;margin:auto;position:relative;
+ padding-bottom:105px;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 90% 0%,#294735 0,transparent 36%),
+ radial-gradient(ellipse at 0% 48%,#1a302b 0,transparent 36%),
+ linear-gradient(160deg,#111b18,#0a1110 70%,#101917);
+}
+.header{
+ padding:23px 21px 17px;display:flex;
+ align-items:center;justify-content:space-between;
+}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--mint)}
+.sub{font-size:10px;color:var(--muted);margin-top:6px}
+.content{padding:0 18px}
+.page{display:none;animation:pageIn .3s ease}
+.page.active{display:block}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h2{font-size:21px;margin:12px 0 6px}
+.desc{font-size:11px;color:var(--muted);line-height:1.9;margin-bottom:19px}
+.section-title{
+ display:flex;align-items:center;justify-content:space-between;
+ font-size:14px;font-weight:bold;margin:22px 3px 12px;
+}
+.section-title small{font-size:10px;color:var(--muted);font-weight:normal}
+.hero{
+ position:relative;overflow:hidden;padding:21px;border-radius:24px;
+ background:linear-gradient(145deg,#405e45,#20392a 58%,#14231a);
+ border:1px solid #668466;
+ box-shadow:9px 12px 25px #030806,inset 2px 2px 4px #ffffff32,inset -3px -5px 8px #0008;
+ margin-bottom:17px;
+}
+.hero:after{
+ content:"";position:absolute;width:160px;height:160px;border-radius:50%;
+ background:#c5f8a0;filter:blur(75px);opacity:.14;left:-65px;top:-90px;
+}
+.hero small{color:#c3d6c0}
+.hero strong{display:block;font-size:26px;color:var(--mint);margin:12px 0 7px}
+.hero p{font-size:11px;color:#b7c6b8;margin:0;line-height:1.9}
+.card{
+ border:1px solid var(--line);border-radius:20px;
+ background:linear-gradient(145deg,#293831,#151f1c);
+ box-shadow:6px 8px 16px #030807,inset 1px 1px 3px #ffffff13;
+}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{padding:15px;min-height:105px}
+.stat .symbol{font-size:21px;margin-bottom:10px}
+.stat strong{font-size:22px;display:block;color:var(--mint)}
+.stat small{font-size:10px;color:var(--muted);display:block;margin-top:6px}
+.rowcard{
+ padding:14px;border-radius:17px;margin-bottom:10px;
+ background:linear-gradient(145deg,#222f2b,#151e1d);
+ border:1px solid #35453d;
+ box-shadow:5px 6px 13px #030706,inset 1px 1px 2px #ffffff12;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.rowcard b{font-size:12px}
+.muted{font-size:10px;color:var(--muted);margin-top:5px}
+.pill{font-size:10px;color:var(--mint);background:#294031;padding:7px 10px;border-radius:9px}
+.back{border:0;background:none;color:var(--mint);padding:7px 0 12px;font-size:12px}
+
+/* PROFILE */
+.profile-cover{
+ border-radius:24px;padding:20px;
+ background:linear-gradient(145deg,#405e45,#20382a,#15231b);
+ border:1px solid #698568;
+ box-shadow:8px 11px 22px #030706,inset 1px 1px 3px #ffffff2c;
+}
+.profile-top{display:flex;align-items:center;gap:14px}
+.profile-photo{
+ width:70px;height:70px;border-radius:23px;
+ display:grid;place-items:center;font-size:30px;
+ background:linear-gradient(145deg,#789b73,#314b36);
+ border:2px solid #a6cb9d;
+ box-shadow:5px 6px 13px #030806,inset 1px 1px 5px #ffffff55;
+}
+.profile-name{font-size:17px;font-weight:bold}
+.profile-role{font-size:10px;color:#c1d2bf;margin-top:7px}
+.verified{font-size:9px;color:var(--mint);margin-top:7px}
+.profile-info{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.info-cell{background:#10201880;border:1px solid #ffffff17;padding:12px;border-radius:13px}
+.info-cell small{display:block;font-size:9px;color:#a9b9a8;margin-bottom:7px}
+.info-cell b{font-size:11px}
+.profile-list{padding:3px 13px}
+.profile-action{cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff10}
+.profile-action:last-child{border:0}
+.profile-action .ico{
+ width:37px;height:37px;border-radius:12px;background:#293b2e;
+ display:grid;place-items:center;color:var(--mint);font-size:17px;
+}
+.profile-action b{font-size:11px}
+.profile-action small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.profile-action .end{margin-right:auto;color:#91a097}
+
+/* PERSONAL */
+.personal-banner{
+ border-radius:24px;padding:19px;position:relative;overflow:hidden;
+ background:linear-gradient(125deg,#344563,#222c45 55%,#172035);
+ border:1px solid #586a91;
+ box-shadow:8px 11px 20px #03070d,inset 1px 1px 4px #ffffff20;
+}
+.personal-banner:after{
+ content:"";position:absolute;width:130px;height:130px;
+ background:#8eaaff;filter:blur(70px);opacity:.23;left:-30px;top:-45px;
+}
+.personal-banner small{color:#b5c7f3}
+.personal-banner strong{display:block;font-size:23px;margin:12px 0;color:#d3e1ff}
+.personal-banner p{font-size:10px;color:#b4bfd6;margin:0}
+.personal-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.personal-card{
+ cursor:pointer;position:relative;overflow:hidden;padding:16px;border-radius:20px;
+ background:linear-gradient(145deg,#2e3d5b,#19263d);
+ border:1px solid #465a7c;
+ box-shadow:6px 8px 17px #03070d,inset 1px 1px 3px #ffffff1b;
+ min-height:125px;transition:.25s;animation:floatIn .6s both;
+}
+.personal-card:nth-child(2){animation-delay:.08s}
+.personal-card:nth-child(3){animation-delay:.16s}
+.personal-card:nth-child(4){animation-delay:.24s}
+@keyframes floatIn{
+ from{opacity:0;transform:translateY(20px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.personal-card:active{transform:scale(.96)}
+.personal-card .ico{font-size:27px;margin-bottom:14px}
+.personal-card b{font-size:12px;display:block}
+.personal-card small{display:block;font-size:9px;color:#a9b9d3;margin-top:7px}
+.progress{height:7px;border-radius:10px;background:#ffffff18;overflow:hidden;margin-top:12px}
+.progress span{
+ display:block;height:100%;width:68%;border-radius:10px;
+ background:linear-gradient(90deg,#86aaff,#d1e0ff);
+ box-shadow:0 0 10px #a6c4ff77;
+}
+.timeline{padding:14px}
+.timeline-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff10}
+.timeline-item:last-child{border:0}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:#9ebcff;box-shadow:0 0 10px #9ebcff77;margin-top:4px;flex-shrink:0}
+.timeline-item b{font-size:11px}
+.timeline-item small{display:block;font-size:9px;color:#98a9c2;margin-top:5px}
+
+/* STORE */
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.store-card{
+ position:relative;overflow:hidden;padding:16px;border-radius:21px;
+ min-height:137px;background:linear-gradient(145deg,#2c3b33,#17221c);
+ border:1px solid #405747;
+ box-shadow:7px 9px 17px #030706,inset 1px 1px 3px #ffffff18;
+ transition:.2s;
+}
+.store-card:active{transform:scale(.97)}
+.store-card .ico{
+ width:43px;height:43px;border-radius:15px;
+ display:grid;place-items:center;font-size:21px;
+ background:linear-gradient(145deg,#506d50,#243c29);
+ box-shadow:4px 5px 9px #030806,inset 1px 1px 3px #ffffff35;
+ margin-bottom:15px;
+}
+.store-card b{font-size:12px;display:block}
+.store-card small{font-size:9px;color:#98a89b;display:block;margin-top:7px;line-height:1.7}
+.store-card .arrow{position:absolute;left:13px;top:17px;color:#a7c49f}
+.store-alert{
+ padding:15px;border-radius:18px;background:linear-gradient(145deg,#3c2d20,#241c17);
+ border:1px solid #765433;display:flex;align-items:center;justify-content:space-between;margin-top:17px;
+}
+.store-alert b{font-size:11px}
+.store-alert small{display:block;color:#b8a18a;font-size:9px;margin-top:5px}
+.store-alert strong{font-size:20px;color:var(--orange)}
+
+/* SETTINGS */
+.setting-group{
+ padding:4px 14px;border-radius:20px;
+ background:linear-gradient(145deg,#222e2a,#151e1c);
+ border:1px solid #35463d;
+ box-shadow:6px 8px 15px #030706,inset 1px 1px 2px #ffffff12;
+ margin-bottom:14px;
+}
+.setting-row{cursor:pointer;min-height:62px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff10}
+.setting-row:last-child{border:0}
+.setting-icon{
+ width:36px;height:36px;border-radius:12px;background:#2b3c31;
+ display:grid;place-items:center;color:var(--mint);font-size:16px;
+}
+.setting-text b{font-size:11px}
+.setting-text small{display:block;font-size:9px;color:var(--muted);margin-top:5px}
+.setting-end{margin-right:auto;color:#8e9c94;font-size:12px}
+.locked{
+ display:flex;align-items:center;gap:6px;
+ background:#293e2d;border:1px solid #5c7e58;
+ border-radius:10px;padding:7px 9px;color:#c4f5a9;font-size:9px;
+}
+.setting-note{font-size:10px;color:#8e9d92;line-height:2;padding:5px 3px}
+
+/* CALENDAR */
+.calendar{
+ border:1px solid #3a4943;border-radius:22px;padding:14px;
+ background:linear-gradient(145deg,#202c29,#141c1e);
+ box-shadow:7px 10px 20px #030708,inset 1px 1px 3px #ffffff13;
+}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.month-title{font-size:15px;font-weight:bold}
+.month-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.month-btn{
+ width:34px;height:34px;border:1px solid #46564c;border-radius:12px;
+ color:var(--mint);background:linear-gradient(145deg,#344438,#1b2720);
+ box-shadow:3px 4px 8px #050806,inset 1px 1px 2px #ffffff25;
+}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.weekdays div{text-align:center;color:#84948b;font-size:10px;padding:8px 0}
+.day{
+ height:41px;border-radius:11px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:4px;
+ border:1px solid transparent;background:#1b2525;color:#dce5de;font-size:11px;
+ font-family:inherit;cursor:pointer;padding:0;
+}
+.day.empty{background:transparent}
+.day.normal{background:#203a2a;border-color:#35553c}
+.day.warning{background:#493a22;border-color:#84612c}
+.day.critical{background:#4b2928;border-color:#85403e}
+.day.expired{background:#48252e;border-color:#783442}
+.day.selected{outline:2px solid var(--mint);outline-offset:1px;box-shadow:0 0 13px #baf39b55}
+.dot{width:5px;height:5px;border-radius:50%;background:#a8e993}
+.warning .dot{background:#f2b65c}
+.critical .dot,.expired .dot{background:#ff7774}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:15px 2px 3px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:9px;color:#a1ada5}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.detail-box{
+ margin-top:15px;padding:15px;border-radius:19px;
+ background:linear-gradient(145deg,#293630,#17211d);
+ border:1px solid #435b48;box-shadow:5px 7px 15px #030706;
+}
+.detail-title{font-size:13px;font-weight:bold;margin-bottom:12px}
+.lot{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #ffffff12}
+.lot b{font-size:11px}
+.lot small{display:block;color:#91a098;font-size:9px;margin-top:5px}
+.qty{font-size:12px;color:var(--mint);font-weight:bold}
+.empty-state{text-align:center;color:#8b9992;font-size:11px;padding:18px 5px;line-height:1.8}
+
+/* BOTTOM NAV */
+.main-nav{
+ position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(460px,100%);
+ padding:11px 10px max(15px,env(safe-area-inset-bottom));
+ display:flex;align-items:center;justify-content:space-around;
+ background:linear-gradient(180deg,#26332e,#101819);
+ border:1px solid #4b6051;border-bottom:0;border-radius:24px 24px 0 0;
+ box-shadow:0 -9px 28px #000b,inset 0 2px 4px #ffffff1c;
+}
+.nav-btn{
+ flex:1;min-width:0;border:0;background:transparent;color:#82918a;
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ padding:8px 2px;border-radius:16px;transition:.22s;
+}
+.nav-btn svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;fill:none}
+.nav-btn span{font-size:9px}
+.nav-btn.active{
+ color:#c8f5ac;background:linear-gradient(145deg,#3b5740,#1a2b20);
+ transform:translateY(-4px);
+ box-shadow:0 6px 12px #030705,inset 1px 1px 3px #ffffff40,inset -2px -3px 5px #0007;
+}
+.nav-btn.active svg{filter:drop-shadow(0 0 5px #bdf39f88)}
+@media(max-width:360px){.day{height:37px}.content{padding:0 14px}}
+
+/* Native preview polish: keep the supplied visual system intact. */
+.btn{
+ border:1px solid #6b896b;border-radius:15px;padding:13px 16px;
+ color:#eaf5e6;font-weight:bold;font-size:12px;
+ background:linear-gradient(145deg,#405e45,#20392a 62%,#14231a);
+ box-shadow:5px 7px 14px #030806,inset 1px 1px 3px #ffffff30,inset -2px -3px 5px #0007;
+ transition:transform .18s,filter .18s;
+}
+.btn:active{transform:scale(.98);filter:brightness(1.12)}
+button:focus-visible,[onclick]:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* FUNCTIONAL UI */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn.small{padding:8px 11px;font-size:10px;border-radius:11px}
+.btn.ghost{background:#202d27;border-color:#45584b;color:#dce9dd;box-shadow:none}
+.data-list{display:grid;gap:9px;margin-top:12px}
+.data-card{padding:13px;border-radius:16px;background:linear-gradient(145deg,#222f2b,#151e1d);border:1px solid #35453d;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.data-card .main{min-width:0;flex:1}.data-card b{font-size:12px}.data-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.7}
+.data-card.lot-card{flex-wrap:wrap}
+.data-card.lot-card .main{flex:1 1 150px}
+.lot-actions{display:flex;gap:6px;width:100%;margin-top:9px;flex-wrap:wrap}
+.lot-actions .icon-btn{flex:1;min-width:70px;justify-content:center;text-align:center}
+.actions{display:flex;gap:5px;flex-shrink:0}.icon-btn{border:1px solid #43564a;background:#1b2922;color:#d9ebd9;border-radius:9px;padding:7px 9px;font-size:11px}.icon-btn.danger{color:#ffaaaa;border-color:#704444}
+.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:#b9c8bc}.field input,.field select,.field textarea{width:100%;border:1px solid #405447;border-radius:12px;padding:12px;background:#101916;color:#edf3ed;font:12px Tahoma,Arial;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mint)}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:14px}.modal-backdrop.show{display:flex}.modal{width:min(100%,460px);max-height:88dvh;overflow:auto;background:linear-gradient(145deg,#26372e,#111a16);border:1px solid #58705d;border-radius:23px;padding:18px;box-shadow:0 18px 60px #000b;animation:pageIn .2s ease}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head b{font-size:15px}.modal-close{border:0;background:#34483a;color:#fff;border-radius:10px;padding:7px 10px;font-size:16px}.empty-state{padding:18px;text-align:center;color:#8f9e94;font-size:11px;line-height:2;border:1px dashed #3c5044;border-radius:15px}.kpi-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:9px 0;border-bottom:1px solid #ffffff12}.kpi-line:last-child{border:0}.tag{font-size:9px;border-radius:8px;padding:5px 8px;background:#294031;color:var(--mint)}
+.tag-warn{background:#493a22;color:#ffbe6b;border:1px solid #84612c}
+.tag-ok{background:#2d4a2d;color:#8ef07a;border:1px solid #5c7e58}
+.tag-danger{background:#4b2928;color:#ffaaaa;border:1px solid #85403e}
+.tag-info{background:#2f4a63;color:#a9d4ff;border:1px solid #557a96}
+body.light{--bg:#f1f5f1;--panel:#fff;--panel2:#e8eee9;--text:#1b2920;--muted:#647269;--line:#d4dfd6;background:#edf2ed;color:#1b2920}body.light .app{background:linear-gradient(160deg,#f5faf5,#e7efe8 70%,#f4f7f4)}body.light .card,body.light .rowcard,body.light .setting-group,body.light .data-card{background:linear-gradient(145deg,#fff,#edf3ee);border-color:#d5e0d7;box-shadow:3px 5px 12px #9aab9d35}body.light .data-card b,body.light .rowcard b{color:#1b2920}body.light .field input,body.light .field select,body.light .field textarea{background:#fff;color:#17231b;border-color:#c7d5ca}
+/* ================= ارتقای ظاهری 3.0.1: عمق، لعاب و رنگ ================= */
+body{background:#05090a}
+.app{
+ background:
+  radial-gradient(58% 36% at 88% -6%,#2f6a4566 0,transparent 62%),
+  radial-gradient(52% 34% at -8% 34%,#1b545666 0,transparent 62%),
+  radial-gradient(48% 30% at 108% 88%,#3d2a5e55 0,transparent 62%),
+  linear-gradient(168deg,#101c18 0,#080e0d 58%,#0c1613 100%);
+}
+.hero{
+ background:
+  linear-gradient(122deg,#ffffff26 0,#ffffff00 42%),
+  linear-gradient(148deg,#39614a 0,#1d3a2c 55%,#12241a 100%);
+ border-color:#79a87a;
+ box-shadow:10px 14px 30px -12px #000,inset 0 1px 0 #ffffff5c,inset 0 -12px 24px -18px #000;
+}
+.hero strong{text-shadow:0 0 24px #b8ffa680,0 1px 0 #ffffff26}
+.card,.rowcard,.data-card,.setting-group{
+ background:
+  linear-gradient(180deg,#ffffff14 0,#ffffff00 24%),
+  linear-gradient(152deg,#25352e 0,#141d1a 100%);
+ border-color:#3d5548;
+ box-shadow:inset 0 1px 0 #ffffff1f,0 14px 28px -20px #000,0 3px 9px -7px #000;
+}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff26,0 20px 32px -20px #000,0 0 24px -14px #a8ff8c66}}
+.stat .symbol{filter:drop-shadow(0 4px 8px #000a)}
+.stat:nth-child(1) strong{color:#d8ffc0}
+.stat:nth-child(2) strong{color:#bfe6ff}
+.store-card{
+ background:
+  linear-gradient(180deg,#ffffff17 0,#ffffff00 26%),
+  linear-gradient(150deg,#2b3d33 0,#16211c 100%);
+ border-color:#425b4a;
+}
+.store-card .ico{
+ background:linear-gradient(160deg,#ffffff4a 0,#ffffff00 40%),linear-gradient(150deg,#587a58,#253f2b);
+ border:1px solid #ffffff33;
+}
+.store-alert{
+ background:linear-gradient(180deg,#ffffff1a 0,#ffffff00 40%),linear-gradient(145deg,#4a3826,#241c16);
+ border-color:#8a6438;
+ box-shadow:inset 0 1px 0 #ffffff2b,0 10px 22px -16px #000;
+}
+.personal-banner{
+ background:linear-gradient(122deg,#ffffff26 0,#ffffff00 45%),linear-gradient(132deg,#3a4c6e,#222c45 58%,#172035);
+ border-color:#6980ad;
+ box-shadow:9px 13px 26px -16px #000,inset 0 1px 0 #ffffff40;
+}
+.personal-card{
+ background:linear-gradient(180deg,#ffffff1a 0,#ffffff00 26%),linear-gradient(150deg,#33456a,#19263d);
+ border-color:#556c97;
+}
+.profile-cover{
+ background:linear-gradient(122deg,#ffffff26 0,#ffffff00 45%),linear-gradient(148deg,#39614a,#1d3829 58%,#13231a);
+ border-color:#7aa87b;
+}
+.btn{
+ position:relative;overflow:hidden;border-radius:16px;border:1px solid #9dc99a;
+ color:#f3fcf1;letter-spacing:.2px;
+ background:
+  linear-gradient(180deg,#ffffff4d 0%,#ffffff0d 36%,#ffffff00 58%),
+  linear-gradient(160deg,#5f9463 0%,#356440 42%,#1d3c28 74%,#152a1e 100%);
+ box-shadow:
+  inset 0 1px 0 #ffffff8c,
+  inset 0 -3px 6px #06170ecc,
+  0 1px 0 #0b2415,
+  0 11px 20px -9px #000000e6,
+  0 0 26px -10px #9df18380;
+ transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;
+}
+.btn:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,#ffffff3d 0,#ffffff00 34%);pointer-events:none}
+.btn:active{transform:translateY(3px) scale(.995);filter:brightness(1.07);box-shadow:inset 0 2px 9px #04120acc,0 2px 6px #000c,0 0 18px -12px #9df18399}
+.btn.secondary{
+ border-color:#84b0ab;color:#eafcff;
+ background:
+  linear-gradient(180deg,#ffffff33 0,#ffffff00 46%),
+  linear-gradient(160deg,#42717a 0,#274a54 55%,#16313a 100%);
+ box-shadow:inset 0 1px 0 #ffffff75,inset 0 -3px 6px #04181ccc,0 11px 20px -9px #000e,0 0 24px -10px #7fe6ff66;
+}
+.btn.ghost,.btn[onclick*="closeModal"]{
+ background:linear-gradient(180deg,#ffffff1a 0,#ffffff00 55%),#1c2721;
+ border-color:#44594c;color:#e2ece3;
+ box-shadow:inset 0 1px 0 #ffffff26,0 8px 16px -12px #000d;
+}
+.icon-btn{
+ border-radius:11px;border:1px solid #5f8168;
+ background:linear-gradient(180deg,#ffffff36 0,#ffffff00 52%),linear-gradient(160deg,#40614a,#1e3427);
+ box-shadow:inset 0 1px 0 #ffffff63,0 4px 10px -6px #000e;
+ transition:transform .14s ease,filter .14s ease;
+}
+.icon-btn:active{transform:translateY(2px);filter:brightness(1.12)}
+.icon-btn.danger{
+ border-color:#95605f;color:#ffd0d0;
+ background:linear-gradient(180deg,#ffffff2e 0,#ffffff00 52%),linear-gradient(160deg,#6b3a3d,#3b1f23);
+ box-shadow:inset 0 1px 0 #ffffff3d,0 4px 10px -6px #1a0000;
+}
+.field input,.field select,.field textarea{
+ background:linear-gradient(180deg,#0a1310,#101b17);border-color:#3f5f4d;
+ box-shadow:inset 0 2px 8px #000000a6,inset 0 -1px 0 #ffffff10;
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#a8e88f;
+ box-shadow:inset 0 2px 8px #0009,0 0 0 3px #a8e88f26,0 0 20px -6px #a8e88f66;
+}
+.field input.date-field{
+ cursor:pointer;padding-left:40px;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8e88f' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>");
+ background-repeat:no-repeat;background-position:left 12px center;background-size:18px 18px;
+}
+.main-nav{
+ background:linear-gradient(180deg,#2c3d35,#0f1819);
+ border-color:#54705c;
+ box-shadow:0 -12px 34px -12px #000,inset 0 1px 0 #ffffff2b;
+}
+.nav-btn.active{
+ color:#e2ffd1;
+ background:linear-gradient(180deg,#ffffff3a 0,#ffffff00 58%),linear-gradient(160deg,#436f4b,#1a3023);
+ box-shadow:inset 0 1px 0 #ffffff78,0 8px 16px -6px #000,0 0 30px -10px #a8ff8c99;
+}
+.date-chip{display:inline-flex;align-items:center;gap:5px;font-size:9px;color:#cfe9c6;background:#20362a;border:1px solid #3f5f48;border-radius:8px;padding:3px 7px;margin-top:6px}
+body.light .date-chip{color:#2c4a34;background:#e8f2e9;border-color:#c9dccd}
+
+/* ---------- آیکون‌های خطی Lucide (ISC) ---------- */
+.ico-svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inline-ico{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-inline-end:6px}
+.profile-photo{color:#eaffdd}
+.profile-photo .ico-svg{width:33px;height:33px}
+.verified .ico-svg{width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-inline-end:4px}
+.profile-action .ico .ico-svg{width:18px;height:18px}
+.setting-icon .ico-svg{width:18px;height:18px}
+.locked .ico-svg{width:13px;height:13px}
+.store-card .ico{color:#dcffc6}
+.store-card .ico .ico-svg{width:23px;height:23px}
+.store-card .card-arrow{position:absolute;left:13px;top:17px;width:15px;height:15px;color:#a7c49f}
+.store-alert b .inline-ico{width:14px;height:14px;color:var(--orange)}
+.personal-banner .banner-ico{width:19px;height:19px;display:inline-block;vertical-align:-2px;margin-inline-start:6px;color:#dbe7ff}
+.personal-card .ico{
+ width:47px;height:47px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;color:#d5e4ff;
+ background:linear-gradient(160deg,#ffffff38 0,#ffffff00 45%),linear-gradient(150deg,#41547c,#22304d);
+ border:1px solid #6d82ad;box-shadow:inset 0 1px 0 #ffffff5c,0 6px 12px -8px #000;
+}
+.personal-card .ico .ico-svg{width:24px;height:24px}
+.stat .symbol{
+ width:41px;height:41px;border-radius:13px;display:grid;place-items:center;margin-bottom:11px;color:var(--mint);
+ background:linear-gradient(160deg,#ffffff30 0,#ffffff00 45%),linear-gradient(150deg,#3d5c44,#1e3325);
+ border:1px solid #5f7f65;box-shadow:inset 0 1px 0 #ffffff4a,0 5px 10px -7px #000;font-size:0;
+}
+.stat .symbol .ico-svg{width:20px;height:20px}
+.sym-alerts{color:#ffcf96;background:linear-gradient(160deg,#ffffff30 0,#ffffff00 45%),linear-gradient(150deg,#5c452a,#2e2116);border-color:#8a6438}
+.sym-prices{color:#a9d4ff;background:linear-gradient(160deg,#ffffff30 0,#ffffff00 45%),linear-gradient(150deg,#2f4a63,#182733);border-color:#557a96}
+.sym-lots{color:#d9c2ff;background:linear-gradient(160deg,#ffffff30 0,#ffffff00 45%),linear-gradient(150deg,#463a63,#241c33);border-color:#77639c}
+.sym-progress{color:#a9d4ff;background:linear-gradient(160deg,#ffffff30 0,#ffffff00 45%),linear-gradient(150deg,#2f4a63,#182733);border-color:#557a96}
+body.light .stat .symbol{background:linear-gradient(160deg,#fff,#d9ecdc);border-color:#b6d6bd;color:#2f7a45;box-shadow:inset 0 1px 0 #fff,0 5px 10px -8px #23402b66}
+body.light .sym-alerts{background:linear-gradient(160deg,#fff,#f7e3c6);border-color:#e2c193;color:#9a641d}
+body.light .sym-prices,body.light .sym-progress{background:linear-gradient(160deg,#fff,#d9e8f7);border-color:#b5cfe6;color:#2a628f}
+body.light .sym-lots{background:linear-gradient(160deg,#fff,#e6dcf7);border-color:#c9b7e6;color:#5b3f8f}
+body.light .personal-card .ico{background:linear-gradient(160deg,#fff,#dbe5f7);border-color:#b9c9e6;color:#2f4f8f;box-shadow:inset 0 1px 0 #fff,0 5px 10px -8px #2b3f6b66}
+body.light .store-card .ico{color:#245c34}
+body.light .store-card .card-arrow{color:#4d7c5a}
+body.light .profile-photo{color:#1e5a30}
+body.light .personal-banner .banner-ico{color:#3b5a96}
+
+/* ---------- حساب فروشگاه (PythonAnywhere) ---------- */
+.store-account{display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;margin:14px 0 4px;
+ background:linear-gradient(160deg,#ffffff14,#ffffff05),linear-gradient(150deg,#22352c,#131f1a);
+ border:1px solid #3d5b48;box-shadow:inset 0 1px 0 #ffffff22,0 8px 18px -12px #000}
+.store-account .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#c9f2b3;
+ background:linear-gradient(160deg,#ffffff2e,#ffffff00 45%),linear-gradient(150deg,#3b6247,#1c3224);
+ border:1px solid #5f8568;flex:0 0 auto}
+.store-account .ico .ico-svg{width:19px;height:19px}
+.store-account-text{flex:1;min-width:0}
+.store-account-text b{font-size:12px;display:block}
+.store-account-text small{font-size:9px;color:#a9b9d3;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store-account .pill{flex:0 0 auto}
+.store-account.online .ico{color:#bdf3a1}
+.store-account.offline .ico{color:#ffcf96}
+body.light .store-account{background:linear-gradient(160deg,#fff,#e9f3ea);border-color:#c4dcc9;box-shadow:inset 0 1px 0 #fff,0 8px 18px -14px #23402b66}
+body.light .store-account .ico{background:linear-gradient(160deg,#fff,#d9ecdc);border-color:#b6d6bd;color:#2f7a45}
+body.light .store-account-text small{color:#5c7563}
+.sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8aa;margin-inline-end:5px;vertical-align:1px}
+.sync-dot.on{background:#8ef07a;box-shadow:0 0 6px #8ef07a}
+.sync-dot.warn{background:#ffbe6b;box-shadow:0 0 6px #ffbe6b}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.account-cell{background:#ffffff0a;border:1px solid #ffffff14;border-radius:12px;padding:10px}
+.account-cell small{display:block;font-size:9px;color:#9fb0c9}
+.account-cell b{display:block;font-size:11px;margin-top:5px}
+body.light .account-cell{background:#f6faf6;border-color:#d7e6da}
+body.light .account-cell small{color:#67806e}
+.panel-hint{font-size:9px;color:#9fb0c9;line-height:1.8;margin-top:8px}
+body.light .panel-hint{color:#5c7563}
+.toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%) translateY(10px);z-index:80;max-width:86%;padding:10px 14px;border-radius:12px;background:#22352c;border:1px solid #4d7258;color:#dff5d5;font-size:10px;line-height:1.6;box-shadow:0 10px 24px -12px #000;opacity:0;pointer-events:none;transition:.22s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{background:#3a2320;border-color:#7a4034;color:#ffd9cf}
+body.light .toast{background:#eef7ef;border-color:#bcd8c2;color:#23402b}
+
+.check-list{display:flex;flex-direction:column;gap:7px;max-height:180px;overflow:auto;padding:4px}
+.check-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.check-row input{width:16px;height:16px;accent-color:#7fd06a}
+
+.perm-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:4px;background:#5a6b60}
+.perm-dot.on{background:#8ef07a;box-shadow:0 0 6px #8ef07a}
+
+/* ---------- انتخابگر تاریخ غلتان ---------- */
+.picker-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;padding:14px;background:#000c;backdrop-filter:blur(3px)}
+.picker-backdrop.show{display:flex}
+.picker{width:min(100%,460px);border-radius:26px;padding:16px 16px 12px;background:linear-gradient(160deg,#2c4135,#111a16);border:1px solid #62806a;box-shadow:0 -10px 46px #000e,inset 0 1px 0 #ffffff26;animation:pageIn .22s ease}
+.picker-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:bold;margin-bottom:8px}
+.picker-preview{font-size:11px;font-weight:normal;color:#d8f7c6;background:#21362a;border:1px solid #456b4d;border-radius:9px;padding:5px 9px}
+.picker-cols{position:relative;display:flex;gap:6px;justify-content:center;padding:8px 0;touch-action:pan-y}
+.picker-col{flex:1;height:170px;overflow-y:auto;scroll-snap-type:y mandatory;padding:68px 0;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
+.picker-col::-webkit-scrollbar{display:none}
+.picker-item{height:34px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:14px;color:#93a79b;transition:color .15s ease,transform .15s ease}
+.picker-item.on{color:#dcffc6;font-weight:bold;transform:scale(1.12);text-shadow:0 0 16px #b6ff9a80}
+.picker-fade{position:absolute;inset:0;pointer-events:none;border-radius:14px;background:linear-gradient(180deg,#111a16f5 0,transparent 36%,transparent 64%,#111a16f5 100%)}
+.picker-band{position:absolute;left:0;right:0;top:calc(50% - 17px);height:34px;pointer-events:none;border-radius:11px;border-top:1px solid #a8e88f55;border-bottom:1px solid #a8e88f55;background:linear-gradient(90deg,#a8e88f0d,#a8e88f24,#a8e88f0d);box-shadow:0 0 18px -4px #a8e88f40 inset}
+.picker-note{text-align:center;font-size:9px;color:#8ba094;margin:6px 0 2px}
+body.light .picker{background:linear-gradient(160deg,#ffffff,#e9f1ea);border-color:#c3d6c8}
+body.light .picker-fade{background:linear-gradient(180deg,#f6faf6ee 0,transparent 36%,transparent 64%,#f6faf6ee 100%)}
+body.light .picker-item{color:#7d9186}
+body.light .picker-item.on{color:#1f5b31;text-shadow:none}
+body.light .picker-preview{background:#e6f2e8;border-color:#c6dcca;color:#255c35}
+body.light .date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f7a45' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+body.light .app{background:radial-gradient(60% 36% at 88% -6%,#cfe9d4 0,transparent 62%),radial-gradient(52% 34% at -8% 40%,#d5e9ef 0,transparent 62%),linear-gradient(168deg,#f8fcf8,#eaf1ea 70%,#f3f8f3)}
+body.light .btn{background:linear-gradient(180deg,#ffffffcc 0,#ffffff00 52%),linear-gradient(160deg,#96cf9f,#5f9f6e 55%,#437d57);border-color:#7fbb8d;color:#0e2518}
+body.light .btn.secondary{background:linear-gradient(180deg,#ffffffd9 0,#ffffff00 52%),linear-gradient(160deg,#9fd3dd,#5f9aa5 60%,#417b87);border-color:#7fb3bd;color:#0b2430}
+body.light .icon-btn{background:linear-gradient(180deg,#ffffffd9 0,#ffffff00 52%),linear-gradient(160deg,#a9d3b3,#79ad86);border-color:#84b891;color:#12301b}
+body.light .icon-btn.danger{background:linear-gradient(180deg,#ffffffd9 0,#ffffff00 52%),linear-gradient(160deg,#e7a9a9,#c17a7a);border-color:#c98a8a;color:#3d0d0d}
+body.light{--text:#13261a;--muted:#5b7363;--line:#c6d8cb;--mint:#2f7a45;--green:#4b8f5b;color:#13261a}
+body.light .brand span{color:#2f7a45}
+body.light .sub{color:#5b7363}
+body.light .hero{background:linear-gradient(122deg,#ffffffcc 0,#ffffff00 45%),linear-gradient(148deg,#e3f2e6,#cbe4d1 55%,#bcd9c3);border-color:#a9c9b1;box-shadow:0 14px 26px -18px #24412c66,inset 0 1px 0 #fff}
+body.light .hero small{color:#4e6d58}
+body.light .hero strong{color:#1d5a2e;text-shadow:none}
+body.light .hero p{color:#4c6553}
+body.light .card,body.light .rowcard,body.light .data-card,body.light .setting-group,body.light .calendar,body.light .detail-box{background:linear-gradient(180deg,#ffffffd9 0,#eef6ef 100%);border-color:#cbded0;box-shadow:inset 0 1px 0 #fff,0 10px 22px -18px #24412c66}
+body.light .data-card small{color:#5b7363}
+body.light .store-card{background:linear-gradient(180deg,#ffffffcc 0,#e7f2e9 100%);border-color:#c3d9c8;box-shadow:inset 0 1px 0 #fff,0 10px 20px -18px #24412c66}
+body.light .store-card .ico{background:linear-gradient(160deg,#fff,#cfe6d3);border:1px solid #fff;box-shadow:0 4px 9px -5px #2c4a3673,inset 0 1px 0 #fff;color:#245c34}
+body.light .store-card small{color:#55705e}
+body.light .store-card .arrow{color:#4d7c5a}
+body.light .store-alert{background:linear-gradient(145deg,#fff4e4,#f6e7d2);border-color:#e0c39b;box-shadow:inset 0 1px 0 #fff,0 8px 18px -16px #7a5a2e66}
+body.light .store-alert small{color:#8a6b45}
+body.light .personal-banner{background:linear-gradient(125deg,#e6edff,#d5dff7 55%,#c9d5f2);border-color:#b2c3e6;box-shadow:0 12px 22px -18px #2b3f6b66,inset 0 1px 0 #fff}
+body.light .personal-banner small{color:#4b5f86}
+body.light .personal-banner strong{color:#233a63}
+body.light .personal-banner p{color:#4d5f80}
+body.light .personal-card{background:linear-gradient(180deg,#ffffffcc 0,#e4ebf9 100%);border-color:#bccbe8;box-shadow:inset 0 1px 0 #fff,0 10px 20px -18px #2b3f6b66}
+body.light .personal-card small{color:#56698c}
+body.light .progress{background:#233a6314}
+body.light .timeline-item{border-color:#e0e9e2}
+body.light .timeline-item small{color:#5b7363}
+body.light .profile-cover{background:linear-gradient(145deg,#e2f1e4,#c8e1ce 58%,#b9d7c1);border-color:#a2c5a9;box-shadow:0 12px 22px -18px #24412c66,inset 0 1px 0 #fff}
+body.light .profile-name{color:#173b23}
+body.light .profile-role{color:#41604b}
+body.light .verified{color:#2f7a45}
+body.light .info-cell{background:#ffffffb3;border-color:#cfdfd2}
+body.light .info-cell small{color:#5a7361}
+body.light .profile-action{border-color:#e0e9e2}
+body.light .profile-action .ico{background:#e2f0e5;color:#2f7a45}
+body.light .profile-action .end{color:#5d7765}
+body.light .setting-row{border-color:#e0e9e2}
+body.light .setting-icon{background:#e2f0e5;color:#2f7a45}
+body.light .setting-end{color:#5d7765}
+body.light .setting-note{color:#5b7363}
+body.light .locked{background:#e2f3e3;border-color:#a9cfaf;color:#1e6a36}
+body.light .modal{background:linear-gradient(145deg,#ffffff,#eef6ef);border-color:#c8dbcc;box-shadow:0 18px 60px #24412c33}
+body.light .modal-close{background:#e1eee3;color:#173b23}
+body.light .field label{color:#446050}
+body.light .field input,body.light .field select,body.light .field textarea{background:#fff;color:#14261a;border-color:#c6d8cb;box-shadow:inset 0 2px 6px #24412c14}
+body.light .field input:focus,body.light .field select:focus,body.light .field textarea:focus{border-color:#2f7a45;box-shadow:0 0 0 3px #2f7a4526}
+body.light .main-nav{background:linear-gradient(180deg,#f9fdf9,#dce9df);border-color:#c2d6c7;box-shadow:0 -12px 30px -14px #23402b55,inset 0 1px 0 #fff}
+body.light .nav-btn{color:#58735f}
+body.light .nav-btn.active{color:#14532d;background:linear-gradient(180deg,#ffffff 0,#cfe7d4 100%);box-shadow:0 6px 12px -6px #23402b66,inset 0 1px 0 #fff,0 0 22px -10px #2f7a4566}
+body.light .nav-btn.active svg{filter:drop-shadow(0 0 4px #2f7a4540)}
+body.light .month-btn{background:linear-gradient(145deg,#fff,#dcebe0);border-color:#c2d6c8;color:#2f7a45;box-shadow:0 3px 7px -4px #23402b55,inset 0 1px 0 #fff}
+body.light .weekdays div{color:#6a8172}
+body.light .day{background:#eef5ef;color:#203526}
+body.light .day.normal{background:#d9efdc;border-color:#b6d9bd}
+body.light .day.warning{background:#f9e8cd;border-color:#e4c393}
+body.light .day.critical{background:#f7d9d6;border-color:#e3aaa6}
+body.light .day.expired{background:#f3d5de;border-color:#dfa5b4}
+body.light .legend-item{color:#5b7363}
+body.light .back{color:#2f7a45}
+body.light .pill,body.light .tag{background:#dcefdc;color:#1e6a36}
+body.light .stat strong{color:#2f7a45}
+body.light .empty-state{color:#5b7363}
+body.light .btn.ghost,body.light .btn[onclick*="closeModal()"]{background:linear-gradient(180deg,#ffffff,#e6f0e8);border-color:#bcd2c2;color:#1c3324;box-shadow:inset 0 1px 0 #fff,0 8px 16px -12px #23402b55}
+
+/* ---------- آیکون وضعیت اتصال سرور (گوشه) ---------- */
+.net-status{position:fixed;top:16px;right:16px;z-index:110;display:flex;align-items:center;gap:8px;
+ padding:7px 12px;border-radius:14px;font-size:10px;font-weight:bold;color:#dce9dd;
+ background:linear-gradient(180deg,#ffffff1a,#ffffff08),linear-gradient(160deg,#1c2721,#111a16);
+ border:1px solid #44594c;box-shadow:inset 0 1px 0 #ffffff26,0 8px 16px -12px #000d;
+ backdrop-filter:blur(4px)}
+.net-status .dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 6px currentColor}
+.net-status.on .dot{background:#8ef07a;box-shadow:0 0 8px #8ef07a}
+.net-status.warn .dot{background:#ffbe6b;box-shadow:0 0 8px #ffbe6b}
+.net-status.off .dot{background:#ffaaaa;box-shadow:0 0 8px #ffaaaa}
+.net-status.hidden{display:none}
+.net-badge{position:fixed;top:16px;right:90px;z-index:115;width:26px;height:26px;border-radius:13px;display:none;align-items:center;justify-content:center;font-size:9px;font-weight:bold;color:#fff;background:#ffaaaa;box-shadow:0 4px 10px -2px #000;cursor:pointer}
+.net-badge.show{display:flex}
+
+/* ---------- فرم انقضا: تاریخ مهم‌تر ---------- */
+.lot-date-emph{display:flex;align-items:center;gap:10px;margin-top:4px}
+.lot-date-emph .date-chip{font-size:11px;padding:6px 10px}
+.seg{display:flex;gap:8px;margin:12px 0}
+.seg-btn{flex:1;padding:11px;border-radius:12px;border:1px solid #46564c;background:#1b2720;color:#cfdcd4;font:inherit;font-size:12px;font-weight:bold;cursor:pointer}
+.seg-btn.active{background:linear-gradient(180deg,#c9f7b6,#7fd06a);color:#10240f;border-color:#8ed57e}
+body.light .seg-btn{background:#eef5ef;color:#203526;border-color:#c6d8cb}
+body.light .seg-btn.active{background:linear-gradient(180deg,#ffffff,#cfe7d4);color:#14532d;border-color:#bcd2c2}
+.lot-note{font-size:9px;color:var(--muted);margin-top:6px;line-height:1.7}
+
+/* ---------- انتخابگر چیپی برند و نوع کالا ---------- */
+.chip-field{display:grid;gap:9px;margin:13px 0}
+.chip-field>label{font-size:11px;color:#b9c8bc;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip-field>label small{font-size:9px;color:var(--muted);font-weight:normal;text-align:left;line-height:1.6}
+.chip-scroll{display:flex;flex-wrap:wrap;gap:7px;max-height:142px;overflow-y:auto;padding:2px;scrollbar-width:none;overscroll-behavior:contain}
+.chip-scroll::-webkit-scrollbar{display:none}
+.chip{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid #3d5548;border-radius:999px;padding:8px 13px;font-size:11px;color:#cfdcd4;white-space:nowrap;
+ background:linear-gradient(180deg,#ffffff14 0,#ffffff00 55%),linear-gradient(160deg,#25352e,#16211c);
+ box-shadow:inset 0 1px 0 #ffffff1f,0 6px 14px -12px #000;
+ transition:transform .15s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease}
+.chip:active{transform:scale(.95)}
+.chip .dot-mark{width:6px;height:6px;border-radius:50%;background:#5d7a63;flex:0 0 auto;transition:background .2s ease}
+.chip.on{border-color:#a8e98f;color:#0f2616;font-weight:bold;animation:chipPop .22s ease;
+ background:linear-gradient(180deg,#f2ffe6,#b4ee9a 52%,#86d670);
+ box-shadow:inset 0 1px 0 #ffffffdd,0 8px 18px -12px #7fd06a,0 0 24px -12px #a8e98f}
+.chip.on .dot-mark{background:#14502c;box-shadow:0 0 6px #14502c66}
+@keyframes chipPop{from{transform:scale(.88)}to{transform:scale(1)}}
+.chip.add{border-style:dashed;border-color:#5f8570;color:#c9f2b3;background:transparent;box-shadow:none}
+.chip.add .ico-svg{width:13px;height:13px;stroke-width:2.2}
+.chip-input{display:flex;align-items:center;gap:6px;animation:pageIn .2s ease}
+.chip-input input{flex:1;min-width:0;border:1px solid #47644f;border-radius:12px;padding:10px 12px;background:#0d1714;color:#edf3ed;font:12px Tahoma,Arial;outline:none;box-shadow:inset 0 2px 8px #000000a6}
+.chip-input input:focus{border-color:#a8e88f;box-shadow:inset 0 2px 8px #0009,0 0 0 3px #a8e88f26}
+.chip-input button{border:1px solid #9dc99a;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:bold;color:#0f2616;
+ background:linear-gradient(180deg,#efffe4,#a8e98f 55%,#7fd06a);
+ box-shadow:inset 0 1px 0 #ffffffcc,0 8px 16px -12px #7fd06a}
+.chip-input .chip-cancel{border-color:#4a5f52;color:#cfdcd4;background:#1a2620;box-shadow:none;padding:10px 11px;font-size:14px;line-height:1}
+/* فیلترهای چیپی بانک محصولات */
+.filter-row{display:grid;gap:6px;margin:11px 0}
+.filter-label{font-size:10px;color:var(--muted);padding-inline-start:3px}
+.chip-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:none;overscroll-behavior-x:contain}
+.chip-bar::-webkit-scrollbar{display:none}
+.chip-bar .chip{flex:0 0 auto}
+body.light .chip{background:linear-gradient(180deg,#ffffffd9,#eef6ef);border-color:#c9dccd;color:#2c4a34;box-shadow:inset 0 1px 0 #fff,0 6px 12px -12px #23402b66}
+body.light .chip.on{background:linear-gradient(180deg,#ffffff,#b6e8a2 60%,#7fd06a);border-color:#8ed57e;color:#0d2b15;box-shadow:inset 0 1px 0 #fff,0 8px 16px -12px #2f7a45}
+body.light .chip.add{border-color:#9ec3a7;color:#1e6a36;background:#f2faf3}
+body.light .chip-input input{background:#fff;color:#14261a;border-color:#c6d8cb;box-shadow:inset 0 2px 6px #24412c14}
+body.light .chip-input .chip-cancel{background:#eef5ef;color:#2c4a34;border-color:#c9dccd}
+body.light .chip-field>label{color:#446050}
+.chip-manage-row{margin-top:4px}
+.chip-manage{display:inline-flex;align-items:center;gap:6px;border:1px dashed #4a5f52;border-radius:10px;padding:7px 11px;font-size:10px;color:#9fb4a6;background:transparent}
+.chip-manage .ico-svg{width:12px;height:12px}
+body.light .chip-manage{border-color:#a9cfaf;color:#2c4a34;background:#f2faf3}
+/* برچسب‌های کوچک برند/نوع در کارت محصول */
+.mini-tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.mini-tag{font-size:9px;padding:3px 8px;border-radius:8px;background:#2a3f31;color:#c9f2b3;border:1px solid #456b4d;line-height:1.5}
+.mini-tag.info{background:#2a3a4a;color:#bcd9f5;border-color:#4a6580}
+body.light .mini-tag{background:#e2f3e3;color:#1e6a36;border-color:#a9cfaf}
+body.light .mini-tag.info{background:#e3eefa;color:#2a5f8f;border-color:#b5cfe6}
+
+/* ---------- کارت مشترک دروازه توکن ---------- */
+.token-gate{
+ position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;
+ padding:22px;background:radial-gradient(ellipse at 80% 0%,#294735 0,transparent 42%),#080d0c;
+}
+.token-gate.show{display:flex}
+.token-gate .setup-card{text-align:center}
+.token-gate .setup-card .btn{width:100%}
+.setup-card{
+ width:100%;max-width:400px;border:1px solid #3f5647;border-radius:24px;padding:24px;
+ background:linear-gradient(160deg,#1c2b22,#0f1713);
+ box-shadow:0 24px 70px -20px #000,inset 0 1px 0 #ffffff14;
+}
+.setup-logo{
+ width:62px;height:62px;border-radius:19px;display:grid;place-items:center;margin-bottom:14px;
+ background:linear-gradient(145deg,#4a6d52,#1d3324);border:1px solid #6b896b;
+ box-shadow:inset 1px 1px 4px #ffffff30,0 8px 20px -10px #000;
+}
+.setup-logo .ico-svg{width:30px;height:30px;color:var(--mint)}
+.setup-card h2{margin:0 0 6px;font-size:20px}
+.setup-card p{font-size:11px;line-height:1.9;color:#a8b8ad;margin:0 0 15px}
+.setup-card .btn{width:100%;margin-top:9px}
+.setup-error{color:#ff9a9a;font-size:11px;min-height:18px;margin-top:8px;line-height:1.7}
+.setup-note{font-size:9px;color:#83948a;line-height:1.9;margin-top:12px}
+.setup-note b{color:#c5f4a9}
+body.light .token-gate{background:radial-gradient(ellipse at 80% 0%,#d8ecda 0,transparent 42%),#eef6ef}
+body.light .setup-card{background:linear-gradient(160deg,#ffffff,#e9f3ea);border-color:#c8dbcc;box-shadow:0 24px 70px -24px #24412c55,inset 0 1px 0 #fff}
+body.light .setup-card p{color:#4d6655}
+body.light .setup-note{color:#5b7363}
+body.light .setup-logo{background:linear-gradient(145deg,#e7f4e8,#c6dfc9);border-color:#a9cfaf}
+body.light .setup-logo .ico-svg{color:#1f6a37}
+body.light .token-gate{background:radial-gradient(ellipse at 80% 0%,#d8ecda 0,transparent 42%),#eef6ef}
+body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9f3ea);border-color:#c8dbcc}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol>
+  <symbol id="i-notebook-tabs" viewBox="0 0 24 24"><path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <rect width="16" height="20" x="4" y="2" rx="2" /> <path d="M15 2v20" /> <path d="M15 7h5" /> <path d="M15 12h5" /> <path d="M15 17h5" /></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol>
+  <symbol id="i-circle-user-round" viewBox="0 0 24 24"><path d="M17.925 20.056a6 6 0 0 0-11.851.001" /> <circle cx="12" cy="11" r="4" /> <circle cx="12" cy="12" r="10" /></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol>
+  <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+  <symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol>
+  <symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /> <path d="M12 9v4l2 2" /> <path d="M5 3 2 6" /> <path d="m22 6-3-3" /> <path d="M6.38 18.7 4 21" /> <path d="M17.64 18.67 20 21" /></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" /></symbol>
+  <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+  <symbol id="i-package-plus" viewBox="0 0 24 24"><path d="M12 22V12" /> <path d="M16 17h6" /> <path d="M19 14v6" /> <path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955" /> <path d="M3.29 7 12 12l8.71-5" /> <path d="m7.5 4.27 8.997 5.148" /></symbol>
+  <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /></symbol>
+  <symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+  <symbol id="i-package-check" viewBox="0 0 24 24"><path d="M12 22V12" /> <path d="m16 17 2 2 4-4" /> <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" /> <path d="M3.29 7 12 12l8.71-5" /> <path d="m7.5 4.27 8.997 5.148" /></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+  <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol>
+  <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+  <symbol id="i-shopping-basket" viewBox="0 0 24 24"><path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" /></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+  <symbol id="i-arrow-up-left" viewBox="0 0 24 24"><path d="M7 17V7h10" /> <path d="M17 17 7 7" /></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol>
+</svg>
+<div class="app">
+
+<header class="header">
+ <div>
+  <div class="brand">REMINDER<span>.</span></div>
+  <div class="sub">مدیریت هوشمند کارهای روزانه</div>
+ </div>
+ <div class="header-avatar"><svg class="ico-svg"><use href="#i-sparkles"/></svg></div>
+ <div class="net-badge" id="notifBadge" onclick="storeOpenNotifications()">۰</div>
+</header>
+
+<!-- وضعیت اتصال سرور (گوشه) -->
+<div class="net-status" id="netStatus"><div class="dot off"></div><span id="netText">آفلاین</span></div>
+
+<!-- دروازه توکن: تا ثبت توکن شخصی، برنامه در انتظار می‌ماند -->
+<div class="token-gate" id="tokenGate">
+ <div class="setup-card">
+  <div class="setup-logo"><svg class="ico-svg"><use href="#i-shield-check"/></svg></div>
+  <h2>نیازمند توکن دسترسی</h2>
+  <p>برای دیدن و ثبت اطلاعات فروشگاه، توکن شخصی خودت را وارد کن. برای دریافت توکن به پشتیبانی پیام بده.</p>
+  <a class="btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none" href="https://t.me/iborn"><svg class="ico-svg" style="width:16px;height:16px" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.9 4.4 19 19.2c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7.6 13.4 3.2 12c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.4z"/></svg>دریافت توکن از پشتیبانی</a>
+  <button class="btn secondary" onclick="storeServerForm()">ثبت توکن</button>
+  <div class="setup-note">بدون توکن، برنامه در انتظار می‌ماند و هیچ داده‌ای از فروشگاه نمایش داده یا ثبت نمیشود.</div>
+ </div>
+</div>
+
+<main class="content">
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <h2>پروفایل من</h2>
+ <div class="desc">اطلاعات حساب و وضعیت فعالیت شما</div>
+ <div class="profile-cover">
+  <div class="profile-top">
+   <div class="profile-photo"><svg class="ico-svg"><use href="#i-user-round"/></svg></div>
+   <div>
+    <div class="profile-name">مدیریت فروشگاه</div>
+    <div class="profile-role">فضای کاری فروشگاه</div>
+    <div class="verified"><svg class="ico-svg"><use href="#i-circle-check"/></svg>فروشگاه متصل به سرور</div>
+   </div>
+  </div>
+  <div class="profile-info">
+   <div class="info-cell"><small>شناسه کاربری</small><b>RM-1024</b></div>
+   <div class="info-cell"><small>نوع فضا</small><b>فروشگاه</b></div>
+   <div class="info-cell"><small>وضعیت</small><b style="color:#c5f4a9">متصل</b></div>
+   <div class="info-cell"><small>آخرین فعالیت</small><b>امروز</b></div>
+  </div>
+ </div>
+ <div class="section-title">اطلاعات و حساب</div>
+ <div class="card profile-list">
+  <div class="profile-action" data-action="profile-info"><div class="ico"><svg class="ico-svg"><use href="#i-user-round"/></svg></div><div><b>اطلاعات شخصی</b><small>نام و مشخصات حساب</small></div><span class="end">‹</span></div>
+  <div class="profile-action" data-action="security"><div class="ico"><svg class="ico-svg"><use href="#i-shield-check"/></svg></div><div><b>امنیت حساب</b><small>مدیریت امنیت و دسترسی</small></div><span class="end">‹</span></div>
+  <div class="profile-action" data-action="activity"><div class="ico"><svg class="ico-svg"><use href="#i-history"/></svg></div><div><b>گزارش فعالیت‌ها</b><small>سوابق فعالیت در برنامه</small></div><span class="end">‹</span></div>
+  <div class="profile-action" data-action="work"><div class="ico"><svg class="ico-svg"><use href="#i-briefcase"/></svg></div><div><b>اطلاعات محل کار</b><small>مشخصات مجموعه</small></div><span class="end">‹</span></div>
+ </div>
+ <div class="section-title">درباره برنامه</div>
+ <div class="rowcard"><div><b>نسخه برنامه</b><div class="muted">Reminder Premium</div></div><span class="pill">3.0</span></div>
+</section>
+
+<!-- PERSONAL -->
+<section class="page" id="personal">
+ <h2>فضای شخصی</h2>
+ <div class="desc">برنامه‌ها، یادآورها و فعالیت‌های شخصی شما</div>
+ <div class="personal-banner">
+  <small>امروز برای خودت وقت بذار</small>
+  <strong>یک روز پربازده <svg class="ico-svg banner-ico"><use href="#i-sparkles"/></svg></strong>
+  <p>کارهای مهمت رو مرتب کن و با خیال راحت جلو برو.</p>
+ </div>
+ <div class="section-title">دسترسی سریع <small>فضای شخصی</small></div>
+ <div class="personal-actions">
+  <div class="personal-card" data-action="reminders"><div class="ico"><svg class="ico-svg"><use href="#i-bell-ring"/></svg></div><b>یادآورهای من</b><small>مدیریت یادآورهای شخصی</small></div>
+  <div class="personal-card" data-action="tasks"><div class="ico"><svg class="ico-svg"><use href="#i-list-checks"/></svg></div><b>کارهای روزانه</b><small>لیست کارهای امروز</small></div>
+  <div class="personal-card" data-action="goals"><div class="ico"><svg class="ico-svg"><use href="#i-target"/></svg></div><b>هدف‌های من</b><small>پیگیری هدف‌های شخصی</small></div>
+  <div class="personal-card" data-action="personal-calendar"><div class="ico"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><b>تقویم شخصی</b><small>برنامه روزهای آینده</small></div>
+ </div>
+ <div class="section-title">پیشرفت امروز</div>
+ <div class="card" style="padding:16px">
+  <div style="display:flex;justify-content:space-between;font-size:11px">
+   <b>انجام کارهای امروز</b><strong id="personalPercent" style="color:#b9d2ff">۰٪</strong>
+  </div>
+  <div class="progress"><span id="personalProgress" style="width:0%"></span></div>
+  <div class="muted" id="personalProgressText">۰ کار از ۰ کار انجام شده</div>
+ </div>
+ <div class="section-title">برنامه امروز</div>
+ <div class="card timeline" id="personalTimeline"><div class="empty-state">هنوز برنامه‌ای ثبت نشده است.</div></div>
+</section>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <h2>داشبورد</h2>
+ <div class="desc">خلاصه وضعیت امروز شما</div>
+ <div class="hero">
+  <small>خلاصه فعالیت امروز</small>
+  <strong>همه‌چیز تحت کنترله</strong>
+  <p>نمای کلی فعالیت‌های شخصی و وضعیت فروشگاه</p>
+ </div>
+ <div class="section-title">آمار فروشگاه <small>نمای کلی</small></div>
+ <div class="stat-grid">
+  <div class="card stat"><div class="symbol sym-products"><svg class="ico-svg"><use href="#i-package"/></svg></div><strong id="statProducts">۰</strong><small>محصول ثبت‌شده</small></div>
+  <div class="card stat"><div class="symbol sym-alerts"><svg class="ico-svg"><use href="#i-triangle-alert"/></svg></div><strong id="statAlerts" style="color:var(--orange)">۰</strong><small>محصول نیازمند بررسی</small></div>
+  <div class="card stat"><div class="symbol sym-prices"><svg class="ico-svg"><use href="#i-scale"/></svg></div><strong id="statPrices">۰</strong><small>مغایرت قیمت باز</small></div>
+  <div class="card stat"><div class="symbol sym-lots"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><strong id="statLots">۰</strong><small>سری انقضای ثبت‌شده</small></div>
+ </div>
+ <div class="section-title">آمار شخصی <small>نمای کلی</small></div>
+ <div class="stat-grid">
+  <div class="card stat"><div class="symbol sym-reminders"><svg class="ico-svg"><use href="#i-alarm-clock"/></svg></div><strong id="statReminders">۰</strong><small>یادآور فعال</small></div>
+  <div class="card stat"><div class="symbol sym-progress"><svg class="ico-svg"><use href="#i-percent"/></svg></div><strong id="statProgress">۰٪</strong><small>پیشرفت امروز</small></div>
+ </div>
+</section>
+
+<!-- STORE -->
+<section class="page" id="store">
+ <h2>مدیریت فروشگاه</h2>
+ <div class="desc">مرکز کنترل محصولات، انقضا و گزارش‌های فروشگاه</div>
+ <div class="store-account" id="storeAccountBar" onclick="storeAccountPanel()">
+  <div class="ico"><svg class="ico-svg"><use href="#i-circle-user-round"/></svg></div>
+  <div class="store-account-text"><b id="storeAccountTitle">مدیریت فروشگاه</b><small id="storeAccountSub">در حال اتصال به سرور…</small></div>
+  <span class="pill" id="storeAccountPill">همگام‌سازی</span>
+ </div>
+ <div class="section-title">مدیریت محصولات</div>
+ <div class="store-grid">
+  <div class="store-card" onclick="go('products')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-boxes"/></svg></div><b>بانک محصولات</b><small>محصولات پایه و اطلاعات کالاها</small></div>
+  <div class="store-card" onclick="go('newlot')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-package-plus"/></svg></div><b>ثبت انقضای جدید</b><small>ثبت سری جدید و تعداد محصول</small></div>
+  <div class="store-card" onclick="go('calendar')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><b>تقویم انقضا</b><small>مشاهده تاریخ‌های حساس و معتبر</small></div>
+  <div class="store-card" onclick="go('ledger')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-arrow-left-right"/></svg></div><b>فیره و اضافه</b><small>حساب مستقل هر محصول</small></div>
+  <div class="store-card" onclick="go('price')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-scale"/></svg></div><b>مغایرت قیمت</b><small>گزارش اختلاف قیمت قفسه و صندوق</small></div>
+  <div class="store-card" onclick="go('transfer')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-truck"/></svg></div><b>ترانسفر انبار</b><small>ورود و خروج کالا با شماره شعبه</small></div>
+  <div class="store-card" onclick="go('history')"><svg class="card-arrow"><use href="#i-arrow-up-left"/></svg><div class="ico"><svg class="ico-svg"><use href="#i-history"/></svg></div><b>تاریخچه</b><small>سوابق ثبت و تغییرات</small></div>
+ </div>
+ <div class="store-alert" id="storeAlert" style="display:none" onclick="openUrgentPanel()" role="button">
+  <div><b><svg class="ico-svg inline-ico"><use href="#i-triangle-alert"/></svg>نیازمند توجه فوری</b><small>محصولاتی که باید بررسی شوند</small></div>
+  <strong id="storeAlertCount">۰ مورد</strong>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <h2>تنظیمات</h2>
+ <div class="desc">شخصی‌سازی و کنترل برنامه Reminder</div>
+ <div class="section-title">عمومی</div>
+ <div class="setting-group">
+  <div class="setting-row" data-setting="theme"><div class="setting-icon"><svg class="ico-svg"><use href="#i-palette"/></svg></div><div class="setting-text"><b>ظاهر برنامه</b><small>تم تاریک و روشن</small></div><span class="setting-end" id="themeValue">تاریک ‹</span></div>
+  <div class="setting-row" data-setting="language"><div class="setting-icon"><svg class="ico-svg"><use href="#i-globe"/></svg></div><div class="setting-text"><b>زبان برنامه</b><small>زبان نمایش منوها</small></div><span class="setting-end">فارسی ‹</span></div>
+  <div class="setting-row" data-setting="calendar"><div class="setting-icon"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><div class="setting-text"><b>نوع تقویم</b><small>نمایش تاریخ‌ها</small></div><span class="setting-end">شمسی ‹</span></div>
+ </div>
+ <div class="section-title">اعلان‌ها و یادآورها</div>
+ <div class="setting-group">
+  <div class="setting-row" data-setting="notifications">
+   <div class="setting-icon"><svg class="ico-svg"><use href="#i-bell"/></svg></div>
+   <div class="setting-text"><b>اعلان‌های برنامه</b><small>زمان‌بندی محلی روی همین دستگاه</small></div>
+   <div class="locked"><svg class="ico-svg"><use href="#i-bell"/></svg> <span id="notifyState">—</span></div>
+  </div>
+  <div class="setting-row" data-setting="personal-notifications"><div class="setting-icon"><svg class="ico-svg"><use href="#i-alarm-clock"/></svg></div><div class="setting-text"><b>یادآوری‌های شخصی</b><small>اعلان در زمان تعیین‌شده</small></div><span class="setting-end" id="notifyPersonalState">—</span></div>
+  <div class="setting-row" data-setting="expiry-notifications"><div class="setting-icon"><svg class="ico-svg"><use href="#i-package-check"/></svg></div><div class="setting-text"><b>هشدار انقضا</b><small>هفت روز و یک روز پیش از انقضا</small></div><span class="setting-end" id="notifyExpiryState">—</span></div>
+ </div>
+ <div class="section-title">درباره و پشتیبانی</div>
+ <div class="setting-group">
+  <div class="setting-row" data-setting="store-account"><div class="setting-icon"><svg class="ico-svg"><use href="#i-store"/></svg></div><div class="setting-text"><b>اتصال فروشگاه</b><small>وضعیت همگام‌سازی با سرور</small></div><span class="setting-end" id="storeSettingState">— ‹</span></div>
+  <div class="setting-row" data-setting="help"><div class="setting-icon"><svg class="ico-svg"><use href="#i-circle-help"/></svg></div><div class="setting-text"><b>راهنما و پشتیبانی</b><small>کمک و آموزش استفاده</small></div><span class="setting-end">‹</span></div>
+  <div class="setting-row" data-setting="about"><div class="setting-icon"><svg class="ico-svg"><use href="#i-info"/></svg></div><div class="setting-text"><b>درباره Reminder</b><small>اطلاعات نسخه و برنامه</small></div><span class="setting-end">‹</span></div>
+  <div class="setting-row" data-setting="update"><div class="setting-icon"><svg class="ico-svg"><use href="#i-refresh-cw"/></svg></div><div class="setting-text"><b>به‌روزرسانی برنامه</b><small>بررسی و نصب آخرین نسخه منتشرشده</small></div><span class="setting-end">بررسی ‹</span></div>
+ </div>
+ <div class="setting-note">اعلان‌ها با اجازه‌ی شما و به‌صورت زمان‌بندی محلی روی همین گوشی کار می‌کنند؛ بدون اینترنت. روی هر ردیف بزنید تا وضعیت دقیق و دکمه‌ی آزمایش را ببینید.</div>
+</section>
+
+<!-- STORE SUBPAGES -->
+<section class="page" id="products">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>بانک محصولات</h2><div class="desc">ثبت و مدیریت محصولات پایه فروشگاه</div>
+ <div class="field"><label>جست‌وجوی محصول</label><input id="productSearch" placeholder="نام یا کد محصول..." oninput="renderAll()"></div>
+ <div class="filter-row"><div class="filter-label">فیلتر برند</div><div class="chip-bar" id="productBrandFilter"></div></div>
+ <div class="filter-row"><div class="filter-label">فیلتر نوع کالا</div><div class="chip-bar" id="productTypeFilter"></div></div>
+ <div class="btn-row"><button class="btn" onclick="openProductForm()"><svg class="ico-svg inline-ico"><use href="#i-plus"/></svg>افزودن محصول</button></div>
+ <div id="productsList" class="data-list"></div>
+</section>
+<section class="page" id="newlot">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>ثبت انقضای جدید</h2><div class="desc">ثبت یک یا چند تاریخ انقضا برای یک محصول</div>
+ <div class="card" style="padding:15px">
+  <div class="field"><label>محصول</label><select id="lotProduct"></select></div>
+  <div id="lotDatesContainer">
+   <div class="lot-date-emph">
+    <div class="field"><label>تاریخ انقضا ۱ (شمسی) · مهم</label><input class="lotDate date-field" placeholder="۱۴۰۵/۰۹/۱۵" readonly data-picker="date"></div>
+    <div class="date-chip" id="lotDateChip">امروز: <span id="lotToday"></span></div>
+   </div>
+  </div>
+  <button type="button" class="btn ghost small" onclick="addLotDateRow()">+ افزودن تاریخ انقضا دیگری</button>
+  <div class="lot-note">تاریخ انقضا را به دقت ثبت کنید؛ اعلان انقضا ۷ روز، ۱ روز و روز انقضا ارسال می‌شود.</div>
+  <div class="field"><label>تعداد (برای همه موارد)</label><input id="lotQty" type="number" min="1" placeholder="تعداد موجودی"></div>
+  <button class="btn" style="width:100%" onclick="saveLot()">ثبت سری‌های جدید</button>
+ </div>
+ <div class="section-title">سری‌های ثبت‌شده</div><div id="lotsList" class="data-list"></div>
+</section>
+<section class="page" id="calendar">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>تقویم انقضا</h2><div class="desc">رنگ روزها وضعیت انقضا را نشان می‌دهد؛ روی هر روز بزنید</div>
+ <div class="calendar">
+  <div class="cal-head">
+   <button type="button" class="month-btn" onclick="calendarShift(-1)">›</button>
+   <div><div class="month-title" id="calTitle">—</div><div class="month-sub" id="calSub"></div></div>
+   <button type="button" class="month-btn" onclick="calendarShift(1)">‹</button>
+  </div>
+  <div class="weekdays"><div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div></div>
+  <div class="days" id="calDays"></div>
+  <div class="legend">
+   <span class="legend-item"><i class="legend-dot" style="background:#8ef07a"></i>بیش از ۷ روز</span>
+   <span class="legend-item"><i class="legend-dot" style="background:#f2b65c"></i>تا ۷ روز</span>
+   <span class="legend-item"><i class="legend-dot" style="background:#ff7774"></i>امروز / منقضی</span>
+  </div>
+ </div>
+ <div class="detail-box">
+  <div class="detail-title" id="calDayTitle">یک روز را انتخاب کنید</div>
+  <div id="calendarLots" class="data-list"></div>
+ </div>
+</section>
+<section class="page" id="ledger">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>فیره و اضافه</h2><div class="desc">ثبت ورود و خروج و محاسبه مانده هر محصول</div>
+ <div class="card" style="padding:15px">
+  <div class="field"><label>محصول</label><select id="ledgerProduct"></select></div>
+  <div class="field"><label>نوع عملیات</label><select id="ledgerType"><option value="plus">اضافه</option><option value="minus">فیره</option></select></div>
+  <div class="field"><label>تعداد</label><input id="ledgerQty" type="number" min="1" placeholder="تعداد"></div>
+  <div class="field"><label>توضیحات</label><input id="ledgerNote" placeholder="اختیاری"></div>
+  <button class="btn" onclick="saveLedger()">ثبت عملیات</button>
+ </div>
+ <div class="section-title">مانده حساب محصولات</div><div id="ledgerList" class="data-list"></div>
+</section>
+<section class="page" id="price">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>مغایرت قیمت</h2><div class="desc">ثبت اختلاف قیمت قفسه و صندوق</div>
+ <div class="card" style="padding:15px">
+  <div class="field"><label>محصول</label><select id="priceProduct"></select></div>
+  <div class="field"><label>قیمت قفسه</label><input id="shelfPrice" type="number" min="0"></div>
+  <div class="field"><label>قیمت صندوق</label><input id="cashPrice" type="number" min="0"></div>
+  <div class="field"><label>توضیحات</label><input id="priceNote" placeholder="اختیاری"></div>
+  <button class="btn" onclick="savePrice()">ثبت مغایرت</button>
+ </div>
+ <div class="section-title">گزارش‌های مغایرت</div><div id="priceList" class="data-list"></div>
+</section>
+<section class="page" id="transfer">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>ترانسفر انبار</h2><div class="desc">ثبت ورود و خروج کالا با مشخصات شعبه</div>
+ <div class="seg">
+  <button type="button" class="seg-btn active" id="trTabIn" onclick="setTransferKind('in')">ترانسفر ورود</button>
+  <button type="button" class="seg-btn" id="trTabOut" onclick="setTransferKind('out')">ترانسفر خروج</button>
+ </div>
+ <input type="hidden" id="trKind" value="in">
+ <div class="card" style="padding:15px">
+  <div class="field"><label>تاریخ (شمسی)</label><input id="trDate" placeholder="۱۴۰۵/۰۹/۱۲" readonly data-picker="date" class="date-field"></div>
+  <div class="field"><label>جنس / کالا</label><select id="trProduct"></select><button type="button" class="btn small ghost" onclick="openProductForm()" style="margin-top:6px">＋ افزودن جنس جدید از محصولات</button></div>
+  <div class="field"><label>تعداد</label><input id="trQty" type="number" min="1" placeholder="تعداد"></div>
+  <div class="field"><label>شماره شعبه</label><input id="trBranch" placeholder="مثلاً شعبه ۱"></div>
+  <div class="field"><label>توضیحات</label><input id="trNote" placeholder="اختیاری"></div>
+  <button class="btn" id="trSubmitBtn" onclick="saveTransfer()">ثبت ترانسفر ورود</button>
+ </div>
+ <div class="section-title">لیست ترانسفرها</div><div id="transferList" class="data-list"></div>
+</section>
+<section class="page" id="history">
+ <button class="back" onclick="go('store')"><svg class="ico-svg inline-ico"><use href="#i-arrow-right"/></svg>بازگشت به فروشگاه</button>
+ <h2>تاریخچه فروشگاه</h2><div class="desc">سوابق ثبت، ویرایش و حذف اطلاعات</div>
+ <div id="historyList" class="data-list"></div>
+</section>
+
+</main>
+
+<!-- ترتیب دقیق از راست به چپ -->
+<nav class="main-nav">
+ <button class="nav-btn" onclick="go('profile',this)">
+  <svg viewBox="0 0 24 24"><use href="#i-circle-user-round"/></svg>
+  <span>پروفایل</span>
+ </button>
+ <button class="nav-btn" onclick="go('personal',this)">
+  <svg viewBox="0 0 24 24"><use href="#i-notebook-tabs"/></svg>
+  <span>شخصی</span>
+ </button>
+ <button class="nav-btn active" onclick="go('home',this)">
+  <svg viewBox="0 0 24 24"><use href="#i-house"/></svg>
+  <span>خانه</span>
+ </button>
+ <button class="nav-btn" onclick="go('store',this)">
+  <svg viewBox="0 0 24 24"><use href="#i-store"/></svg>
+  <span>فروشگاه</span>
+ </button>
+ <button class="nav-btn" onclick="go('settings',this)">
+  <svg viewBox="0 0 24 24"><use href="#i-settings"/></svg>
+  <span>تنظیمات</span>
+ </button>
+</nav>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><b id="modalTitle">فرم</b><button class="modal-close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="storeToast"></div>
+<div class="picker-backdrop" id="pickerBackdrop" onclick="if(event.target===this)closeDatePicker()"><div class="picker"><div id="pickerBody"></div></div></div>
+<script>
+const DB_KEY='reminder_webview_data_v1';
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const blankDB=()=>({products:[],lots:[],ledger:[],prices:[],transfers:[],reminders:[],tasks:[],goals:[],history:[],brands:[],productTypes:[],profile:{name:'مدیریت فروشگاه',workplace:'',phone:''},settings:{theme:'dark',storeCode:'',storeName:''}});
+let db=loadDB();
+function loadDB(){try{return {...blankDB(),...JSON.parse(localStorage.getItem(DB_KEY)||'{}')}}catch(e){return blankDB()}}
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db));renderAll();syncNotifications()}
+function log(action,detail){db.history.unshift({id:uid(),action,detail,date:new Date().toLocaleString('fa-IR')});db.history=db.history.slice(0,250)}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+const toFaDigits=s=>String(s??'').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+function normalizeDateInput(v){const s=enDigits(v).trim().replace(/[.\-]/g,'/');const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return '';const y=m[1],mo=String(Number(m[2])).padStart(2,'0'),d=String(Number(m[3])).padStart(2,'0');return parseAppDate(y+'/'+mo+'/'+d)?(y+'/'+mo+'/'+d):''}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById(id);if(!target)return;target.classList.add('active');document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));if(btn&&btn.classList.contains('nav-btn'))btn.classList.add('active');else{const index={profile:0,personal:1,home:2,store:3,settings:4,products:3,newlot:3,calendar:3,transfer:3,ledger:3,price:3,history:3}[id];document.querySelectorAll('.nav-btn')[index]?.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'});renderAll();updateNetStatusUI()}
+function goBack(){const pages=document.querySelectorAll('.page.active');const id=pages.length?pages[0].id:'home';const subpages=['products','newlot','calendar','ledger','price','history'];if(subpages.includes(id))go('store');else go('home');}
+function updateNetStatusUI(){const el=document.getElementById('netStatus');const txt=document.getElementById('netText');if(!el)return;const net=(typeof storeNet!=='undefined')?storeNet:null;const st=net&&net.state?net.state:'offline';el.classList.remove('hidden');el.classList.remove('on','warn','off');if(st==='online'){el.classList.add('on');txt.textContent='متصل · سرور';}else if(st==='syncing'){el.classList.add('warn');txt.textContent='در حال همگام‌سازی…';}else{el.classList.add('off');txt.textContent=net&&net.error?net.error:'آفلاین · فیلترشکن را بررسی کنید';}}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+function field(label,name,value='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function formData(){const o={};document.querySelectorAll('#modalBody [name]').forEach(x=>o[x.name]=x.value.trim());return o}
+/* ---------- برند و نوع کالا: فهرست قابل انتخاب + ثبت مورد جدید ---------- */
+function brandList(){const set=new Set();(db.brands||[]).forEach(v=>{const s=String(v||'').trim();if(s)set.add(s)});(db.products||[]).forEach(p=>{const s=String(p.brand||'').trim();if(s)set.add(s)});return Array.from(set).sort((a,b)=>a.localeCompare(b,'fa'))}
+function typeList(){const set=new Set();(db.productTypes||[]).forEach(v=>{const s=String(v||'').trim();if(s)set.add(s)});(db.products||[]).forEach(p=>{const s=String(p.product_type||'').trim();if(s)set.add(s)});return Array.from(set).sort((a,b)=>a.localeCompare(b,'fa'))}
+function lookupList(kind){return kind==='brands'?brandList():typeList()}
+function lookupLabel(kind){return kind==='brands'?'برند':'نوع کالا'}
+function lookupAddLabel(kind){return kind==='brands'?'برند جدید':'نوع کالای جدید'}
+/* چیپ‌های انتخاب: یک ضربه انتخاب می‌کند، ضربه‌ی دوباره انتخاب را برمی‌دارد. */
+function chipTiles(kind,current){const list=lookupList(kind);return list.map(v=>`<button type="button" class="chip${v===current?' on':''}" data-chip="${esc(v)}"><i class="dot-mark"></i>${esc(v)}</button>`).join('')+`<button type="button" class="chip add" data-chip-add="1"><svg class="ico-svg"><use href="#i-plus"/></svg>${lookupAddLabel(kind)}</button>`}
+function lookupField(label,name,value,kind){const n=lookupList(kind).length;const hint=n?fa(n)+' مورد · ضربه‌ی دوباره = حذف انتخاب':'هنوز موردی ثبت نشده';return `<div class="chip-field" data-kind="${kind}"><label>${label}<small>${hint}</small></label><div class="chip-scroll">${chipTiles(kind,value)}</div><div class="chip-manage-row"><button type="button" class="chip-manage" data-chip-manage="${kind}"><svg class="ico-svg"><use href="#i-settings"/></svg>ویرایش و حذف ${label}ها</button></div><input type="hidden" name="${name}" value="${esc(value)}"></div>`}
+function refillChipField(field){const kind=field.dataset.kind;const hidden=field.querySelector('input[type=hidden]');const scroll=field.querySelector('.chip-scroll');if(!hidden||!scroll)return;scroll.innerHTML=chipTiles(kind,hidden.value)}
+function openChipInput(btn){const field=btn.closest('.chip-field');if(!field)return;const open=field.querySelector('.chip-input');if(open){open.querySelector('input').focus();return}const kind=field.dataset.kind;const wrap=document.createElement('div');wrap.className='chip-input';wrap.innerHTML=`<input type="text" placeholder="نام ${lookupAddLabel(kind)}" enterkeyhint="done"><button type="button" data-chip-save="1">افزودن</button><button type="button" class="chip-cancel" data-chip-cancel="1">×</button>`;field.appendChild(wrap);const input=wrap.querySelector('input');const close=()=>wrap.remove();const commit=()=>{const v=input.value.trim();if(!v){close();return}if(!lookupList(kind).includes(v)){db[kind]=(db[kind]||[]).concat(v);saveDB()}const hidden=field.querySelector('input[type=hidden]');if(hidden)hidden.value=v;refillChipField(field);close()};wrap.querySelector('[data-chip-save]').addEventListener('click',commit);wrap.querySelector('[data-chip-cancel]').addEventListener('click',close);input.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();commit()}else if(ev.key==='Escape'){close()}});input.focus()}
+/* مدیریت برندها و انواع: ویرایش و حذف مقادیر */
+let lookupManageKind='';
+function lookupKeyOf(kind){return kind==='brands'?'brand':'product_type'}
+function lookupUsage(kind){const key=lookupKeyOf(kind);const m={};db.products.forEach(p=>{const v=String(p[key]||'').trim();if(v)m[v]=(m[v]||0)+1});return m}
+function lookupManage(kind){lookupManageKind=kind;const label=lookupLabel(kind);const list=lookupList(kind);const use=lookupUsage(kind);const rows=list.map(v=>`<div class="data-card" data-lookup-value="${esc(v)}"><div class="main"><b>${esc(v)}</b><small>${use[v]?fa(use[v])+' محصول از این مقدار استفاده می‌کند':'بدون استفاده'}</small></div><div style="display:flex;gap:6px"><button type="button" class="icon-btn" data-lookup-rename="1">ویرایش</button><button type="button" class="icon-btn danger" data-lookup-del="1">حذف</button></div></div>`).join('');openModal('مدیریت '+label+'ها',`<div data-lookup-kind="${kind}">${rows||empty('هنوز موردی ثبت نشده است.')}</div><p class="setting-note">ویرایش یک مقدار، آن را روی همه محصولات هم به‌روز می‌کند و حذف، مقدار را از محصولات پاک می‌کند. تغییرها در فرصت بعدی اینترنت به سرور هم فرستاده می‌شوند.</p>`)}
+function lookupBeginRename(btn){const kindWrap=btn.closest('[data-lookup-kind]');const row=btn.closest('[data-lookup-value]');if(!kindWrap||!row)return;const kind=kindWrap.dataset.lookupKind;const v=row.dataset.lookupValue;const main=row.querySelector('.main');main.innerHTML=`<div class="chip-input" style="flex:1"><input type="text" value="${esc(v)}" enterkeyhint="done"><button type="button" data-lookup-save="1">ذخیره</button><button type="button" class="chip-cancel" data-lookup-cancel="1">×</button></div>`;const input=main.querySelector('input');const commit=()=>lookupCommitRename(kind,v,input);const cancel=()=>lookupManage(kind);main.querySelector('[data-lookup-save]').addEventListener('click',commit);main.querySelector('[data-lookup-cancel]').addEventListener('click',cancel);input.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();commit()}else if(ev.key==='Escape'){cancel()}});input.focus();input.select()}
+function lookupCommitRename(kind,oldV,input){const v=input.value.trim();const key=lookupKeyOf(kind);if(v&&v!==oldV&&!lookupList(kind).includes(v)){const arr=db[kind]||[];const i=arr.indexOf(oldV);if(i>-1)arr[i]=v;else arr.push(v);const changed=[];db.products.forEach(p=>{if(String(p[key]||'').trim()===oldV){p[key]=v;changed.push(p)}});saveDB();renderAll();lookupSyncChanged(changed)}lookupManage(kind)}
+function lookupRemove(kind,v){const key=lookupKeyOf(kind);db[kind]=(db[kind]||[]).filter(x=>x!==v);const changed=[];db.products.forEach(p=>{if(String(p[key]||'').trim()===v){p[key]='';changed.push(p)}});saveDB();renderAll();lookupSyncChanged(changed);lookupManage(kind)}
+function lookupSyncChanged(changed){const list=changed.filter(p=>p.serverId);if(!list.length)return;(async()=>{for(const p of list){try{await storeApi('PATCH','/products/'+p.serverId,{name:p.name,barcode:p.code||'',category:p.note||'',brand:p.brand||'',product_type:p.product_type||''})}catch(e){}}storeBootstrap({silent:true})})()}
+/* نوار چیپ فیلترهای بانک محصولات */function renderChipFilter(id,list,allLabel){const el=document.getElementById(id);if(!el)return;const cur=el.dataset.value||'';const chips=`<button type="button" class="chip${cur?'':' on'}" data-filter-chip="">${allLabel}</button>`+list.map(v=>`<button type="button" class="chip${v===cur?' on':''}" data-filter-chip="${esc(v)}">${esc(v)}</button>`).join('');if(el.dataset.chips===chips)return;el.dataset.chips=chips;el.innerHTML=chips}
+function empty(msg){return `<div class="empty-state">${msg}</div>`}
+function productOptions(id){return db.products.length?db.products.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.name)}${p.brand?' | '+esc(p.brand):''}${p.product_type?' | '+esc(p.product_type):''}${p.code?' · '+esc(p.code):''}</option>`).join(''):'<option value="">ابتدا محصول ثبت کنید</option>'}
+function openProductForm(id){const p=db.products.find(x=>x.id===id)||{};openModal(id?'ویرایش محصول':'افزودن محصول',`${field('نام محصول','name',p.name||'')}${lookupField('برند','brand',p.brand||'','brands')}${lookupField('نوع کالا','product_type',p.product_type||'','productTypes')}${field('کد کالا / متریال','code',p.code||'')}${field('توضیحات','note',p.note||'')}<div class="btn-row"><button class="btn" onclick="saveProduct('${id||''}')">ذخیره محصول</button></div>`)}
+function saveProduct(id){const f=formData();if(!f.name){alert('نام محصول را وارد کنید.');return}if(db.products.some(p=>p.code&&p.code===f.code&&p.id!==id)){alert('این کد کالا قبلاً ثبت شده است.');return}if(id){Object.assign(db.products.find(p=>p.id===id),f);log('ویرایش محصول',f.name)}else{db.products.push({id:uid(),...f,created:Date.now()});log('ثبت محصول',f.name)}closeModal();saveDB()}
+function removeItem(type,id){if(type==='products'&&(db.lots.some(x=>x.productId===id)||db.ledger.some(x=>x.productId===id)||db.prices.some(x=>x.productId===id))){alert('این محصول سابقه انقضا، فیره/اضافه یا مغایرت دارد. برای حفظ سوابق، ابتدا سوابق وابسته را مدیریت کنید.');return}if(!confirm('از حذف این مورد مطمئن هستید؟'))return;const item=db[type].find(x=>x.id===id);db[type]=db[type].filter(x=>x.id!==id);if(item)log('حذف اطلاعات',item.name||item.action||item.productName||'رکورد');saveDB()}
+function renumberLotDates(){document.querySelectorAll('#lotDatesContainer .lotDate').forEach((inp,i)=>{const label=inp.closest('.field')?.querySelector('label');if(label)label.textContent='تاریخ انقضا '+fa(i+1)+' (شمسی) · مهم'})}
+function removeLotDateRow(btn){btn.closest('.lot-date-emph').remove();renumberLotDates()}
+function addLotDateRow(){const c=document.getElementById('lotDatesContainer');const n=c.querySelectorAll('.lotDate').length+1;const div=document.createElement('div');div.className='lot-date-emph';div.innerHTML=`<div class="field"><label>تاریخ انقضا ${fa(n)} (شمسی) · مهم</label><input class="lotDate date-field" placeholder="۱۴۰۵/۰۹/۱۵" readonly data-picker="date"></div><button type="button" class="btn danger small" onclick="removeLotDateRow(this)" style="margin-top:8px">حذف این تاریخ</button>`;c.appendChild(div);renumberLotDates()}
+function saveLot(){const product=db.products.find(p=>p.id===document.getElementById('lotProduct').value);const qty=Number(document.getElementById('lotQty').value);if(!product){alert('ابتدا یک محصول انتخاب یا ثبت کنید.');return}if(!Number.isInteger(qty)||qty<1){alert('تعداد باید عدد صحیح و بیشتر از صفر باشد.');return}const dates=Array.from(document.querySelectorAll('.lotDate')).map(i=>normalizeDateInput(i.value)).filter(Boolean);if(!dates.length){alert('حداقل یک تاریخ انقضا وارد کنید.');return}dates.forEach(date=>{db.lots.push({id:uid(),productId:product.id,productName:product.name,date:toFaDigits(date),qty})});log('ثبت سری انقضا',product.name+' · '+dates.length+' تاریخ');document.querySelectorAll('.lotDate').forEach(i=>i.value='');document.getElementById('lotQty').value='';saveDB();renderAll()}
+function saveLedger(){const product=db.products.find(p=>p.id===document.getElementById('ledgerProduct').value),type=document.getElementById('ledgerType').value,qty=Number(document.getElementById('ledgerQty').value),note=document.getElementById('ledgerNote').value.trim();if(!product||!Number.isInteger(qty)||qty<1){alert('محصول و تعداد معتبر وارد کنید.');return}db.ledger.push({id:uid(),productId:product.id,productName:product.name,type,qty,note,date:new Date().toLocaleString('fa-IR')});log(type==='plus'?'ثبت اضافه':'ثبت فیره',product.name+' · '+qty);document.getElementById('ledgerQty').value='';document.getElementById('ledgerNote').value='';saveDB()}
+function savePrice(){const p=db.products.find(x=>x.id===document.getElementById('priceProduct').value),s=Number(document.getElementById('shelfPrice').value),c=Number(document.getElementById('cashPrice').value),note=document.getElementById('priceNote').value.trim();if(!p||!Number.isFinite(s)||!Number.isFinite(c)||s<0||c<0||s===c){alert('محصول و دو قیمت متفاوت و معتبر وارد کنید.');return}db.prices.unshift({id:uid(),productId:p.id,productName:p.name,shelf:s,cash:c,diff:c-s,note,status:'باز',date:new Date().toLocaleString('fa-IR')});log('ثبت مغایرت قیمت',p.name+' · اختلاف '+(c-s));saveDB()}
+function renderProducts(){const q=(document.getElementById('productSearch')?.value||'').toLowerCase();renderChipFilter('productBrandFilter',brandList(),'همه برندها');renderChipFilter('productTypeFilter',typeList(),'همه انواع');const brandQ=(document.getElementById('productBrandFilter')?.dataset.value||'').toLowerCase();const typeQ=(document.getElementById('productTypeFilter')?.dataset.value||'').toLowerCase();const el=document.getElementById('productsList');if(!el)return;const items=db.products.filter(p=>(p.name+' '+p.code+' '+p.brand+' '+p.product_type).toLowerCase().includes(q)&&(!brandQ||(p.brand||'').toLowerCase().includes(brandQ))&&(!typeQ||(p.product_type||'').toLowerCase().includes(typeQ)));el.innerHTML=items.length?items.map(p=>`<div class="data-card"><div class="main"><b>${esc(p.name)}</b>${(p.brand||p.product_type)?`<div class="mini-tags">${p.brand?`<span class="mini-tag">${esc(p.brand)}</span>`:''}${p.product_type?`<span class="mini-tag info">${esc(p.product_type)}</span>`:''}</div>`:''}<small>کد: ${esc(p.code||'—')}${p.note?' · '+esc(p.note):''}</small></div><div class="actions"><button class="icon-btn" onclick="openProductForm('${p.id}')">ویرایش</button><button class="icon-btn danger" onclick="removeItem('products','${p.id}')">حذف</button></div></div>`).join(''):empty('محصولی ثبت نشده است. از دکمه افزودن محصول استفاده کنید.')}
+function renderLots(){const el=document.getElementById('lotsList');if(!el)return;el.innerHTML=db.lots.length?db.lots.slice().reverse().map(l=>`<div class="data-card"><div class="main"><b>${esc(l.productName)}</b><small>انقضا: ${esc(faDateLabel(l.date))} · تعداد: ${fa(l.qty)}</small></div><button class="icon-btn danger" onclick="removeItem('lots','${l.id}')">حذف</button></div>`).join(''):empty('هنوز سری انقضایی ثبت نشده است.');const sel=document.getElementById('lotProduct');if(sel)sel.innerHTML=productOptions(sel.value)}
+function renderLedger(){const el=document.getElementById('ledgerList');if(!el)return;const sums={};db.products.forEach(p=>sums[p.id]={p,plus:0,minus:0});db.ledger.forEach(x=>{if(sums[x.productId])sums[x.productId][x.type]+=x.qty});const rows=Object.values(sums);el.innerHTML=rows.length?rows.map(x=>`<div class="data-card"><div class="main"><b>${esc(x.p.name)}</b><small>اضافه: ${fa(x.plus)} · فیره: ${fa(x.minus)}</small></div><strong style="color:${x.plus-x.minus>=0?'var(--mint)':'var(--red)'}">${fa(x.plus-x.minus)}</strong></div>`).join(''):empty('برای نمایش دفتر، ابتدا محصول ثبت کنید.');const sel=document.getElementById('ledgerProduct');if(sel)sel.innerHTML=productOptions(sel.value)}
+function priceStatusKey(raw){const map={'در حال بررسی':'pending','تایید شده':'approved','رد شده':'rejected','باز':'open','بسته':'closed'};const v=String(raw||'open');return ['pending','approved','rejected','open','closed'].includes(v)?v:(map[v]||'open')}
+function renderPrices(){const el=document.getElementById('priceList');if(!el)return;const isMgr=true;el.innerHTML=db.prices.length?db.prices.map(x=>{const st=priceStatusKey(x.status);const stLabel={pending:'در حال بررسی',approved:'تایید شده',rejected:'رد شده',open:'باز',closed:'بسته'}[st]||st;const stClass={pending:'warn',approved:'ok',rejected:'danger',open:'info',closed:'info'}[st]||'info';const reviewedBy=x.reviewed_by?' · بازرسی: '+esc(x.reviewed_by_name||'مدیر') : '';const actions=isMgr&&st==='pending'&&x.serverId?`<button class="icon-btn" onclick="priceApprove('${x.serverId}')"><svg class="ico-svg inline-ico"><use href="#i-circle-check"/></svg>تایید</button><button class="icon-btn danger" onclick="priceReject('${x.serverId}')"><svg class="ico-svg inline-ico"><use href="#i-triangle-alert"/></svg>رد</button>`:`<button class="icon-btn" onclick="closePrice('${x.id}')">${st==='open'?'بستن':'باز کردن'}</button><button class="icon-btn danger" onclick="removeItem('prices','${x.id}')">حذف</button>`;return `<div class="data-card"><div class="main"><b>${esc(x.productName)}</b><small>قفسه: ${fa(x.shelf)} · صندوق: ${fa(x.cash)} · اختلاف: <b style="color:var(--orange)">${fa(x.diff)}</b><br>${esc(x.date)} ${x.note?'· '+esc(x.note):''}${reviewedBy}</small></div><div class="actions">${actions}</div><span class="tag tag-${stClass}">${stLabel}</span></div>`}).join(''):empty('گزارش مغایرتی ثبت نشده است.');const sel=document.getElementById('priceProduct');if(sel)sel.innerHTML=productOptions(sel.value)}
+function closePrice(id){const x=db.prices.find(x=>x.id===id);if(x){x.status=x.status==='باز'?'بسته':'باز';log('تغییر وضعیت مغایرت',x.productName);saveDB()}}
+function expStatus(dateStr){const d=new Date(enDigits(dateStr).replace(/[./]/g,'-'));const now=new Date();now.setHours(0,0,0,0);const diff=Math.round((d-now)/(1000*60*60*24));return diff<0?'expired':diff<=1?'critical':diff<=7?'warn':'ok'}
+function expStatusLabel(s){return{expired:{cls:'tag tag-danger',txt:'منقضی شده'},critical:{cls:'tag tag-warn',txt:'تا ۱ روز مانده'},warn:{cls:'tag tag-info',txt:'هشدار ۷ روزه'},ok:{cls:'tag tag-ok',txt:'صحت دارد'}}[s]||{cls:'tag tag-ok',txt:'صحت دارد'}}
+
+const calendarState={jy:0,jm:0,selected:''};
+function calendarEnsure(){if(!calendarState.jy){const t=todayJalali();calendarState.jy=t.jy;calendarState.jm=t.jm;}}
+function calendarShift(delta){calendarEnsure();let m=calendarState.jm+delta,y=calendarState.jy;if(m<1){m=12;y--}else if(m>12){m=1;y++}calendarState.jm=m;calendarState.jy=y;calendarState.selected='';renderCalendar();}
+function daysUntilJalali(jy,jm,jd){const g=parseAppDate(jy+'/'+jm+'/'+jd);if(!g)return null;const t=new Date(g.gy,g.gm-1,g.gd);const n=new Date();n.setHours(0,0,0,0);return Math.round((t.getTime()-n.getTime())/86400000);}
+function lotDaysLeft(l){const p=jalaliToParts(l.date);return p?daysUntilJalali(p.jy,p.jm,p.jd):null;}
+function expiryClass(lots){const diffs=lots.map(lotDaysLeft).filter(d=>d!==null);if(!diffs.length)return '';const min=Math.min.apply(null,diffs);if(min<0)return 'expired';if(min===0)return 'critical';if(min<=7)return 'warning';if(min<=30)return 'normal';return '';}
+function renderCalendar(){
+  calendarEnsure();
+  const daysEl=document.getElementById('calDays');if(!daysEl)return;
+  const jy=calendarState.jy,jm=calendarState.jm;
+  const first=parseAppDate(jy+'/'+jm+'/1');
+  const offset=first?((new Date(first.gy,first.gm-1,first.gd).getDay()+1)%7):0;
+  const len=jalaliMonthLength(jy,jm);
+  const map={};
+  db.lots.forEach(l=>{const p=jalaliToParts(l.date);if(!p)return;const k=p.jy+'/'+p.jm+'/'+p.jd;(map[k]=map[k]||[]).push(l);});
+  const today=todayJalali();
+  let html='';
+  for(let i=0;i<offset;i++)html+='<div class="day empty"></div>';
+  for(let d=1;d<=len;d++){
+    const key=jy+'/'+jm+'/'+d;
+    const lots=map[key]||[];
+    let cls='day';
+    if(lots.length){const s=expiryClass(lots);if(s)cls+=' '+s;}
+    if(today.jy===jy&&today.jm===jm&&today.jd===d)cls+=' selected';
+    if(calendarState.selected===key)cls+=' selected';
+    html+='<button type="button" class="'+cls.trim()+'" onclick="selectCalendarDay('+d+')"><span>'+fa(d)+'</span>'+(lots.length?'<i class="dot"></i>':'')+'</button>';
+  }
+  daysEl.innerHTML=html;
+  const title=document.getElementById('calTitle');if(title)title.textContent=JAL_MONTHS[jm-1]+' '+fa(jy);
+  const sub=document.getElementById('calSub');
+  if(sub){const n=db.lots.filter(l=>{const p=jalaliToParts(l.date);return p&&p.jy===jy&&p.jm===jm;}).length;sub.textContent=n?fa(n)+' سری در این ماه':'بدون سری در این ماه';}
+  renderCalendarDay();
+}
+function selectCalendarDay(d){calendarState.selected=calendarState.jy+'/'+calendarState.jm+'/'+d;renderCalendar();}
+function renderCalendarDay(){
+  const el=document.getElementById('calendarLots');if(!el)return;
+  const title=document.getElementById('calDayTitle');
+  if(!calendarState.selected){if(title)title.textContent='یک روز را انتخاب کنید';el.innerHTML=empty('برای دیدن اقلام هر روز، روی آن بزنید.');return;}
+  const key=calendarState.selected;
+  const lots=db.lots.filter(l=>{const p=jalaliToParts(l.date);return p&&(p.jy+'/'+p.jm+'/'+p.jd)===key;});
+  if(title)title.textContent=faDateLabel(key);
+  el.innerHTML=lots.length?lots.map(l=>lotActionsHtml(l,lotDaysLeft(l))).join(''):empty('در این روز سری انقضا ثبت نشده است.');
+}
+/* ردیف سری انقضا با عملیات اتمام، جمع‌آوری و تغییر تعداد */
+function lotActionsHtml(l,d){
+  const label=d===null?'—':d<0?'منقضی شده':d===0?'امروز منقضی می‌شود':fa(d)+' روز مانده';
+  const cls=d===null?'info':d<0?'danger':d<=3?'warn':'ok';
+  return '<div class="data-card lot-card" data-lot-row="'+esc(l.id)+'"><div class="main"><b>'+esc(l.productName)+'</b><small>انقضا: '+esc(faDateLabel(l.date))+' · تعداد: '+fa(l.qty)+'</small></div><span class="tag tag-'+cls+'">'+label+'</span><div class="lot-actions"><button type="button" class="icon-btn" onclick="lotFinish(\''+esc(l.id)+'\')">اتمام</button><button type="button" class="icon-btn" onclick="lotCollect(\''+esc(l.id)+'\')">جمع‌آوری</button><button type="button" class="icon-btn" onclick="lotChangeQty(\''+esc(l.id)+'\')">تغییر تعداد</button></div></div>';
+}
+function openUrgentPanel(){
+  const list=urgentLots();
+  openModal('نیازمند توجه فوری',
+    (list.length?list.map(l=>lotActionsHtml(l,lotDaysLeft(l))).join(''):empty('مورد بحرانی وجود ندارد.'))+
+    '<p class="setting-note">«اتمام» سری را می‌بندد و حذف می‌کند؛ «جمع‌آوری» سری را حذف و یک فیره به اندازه‌ی تعدادش ثبت می‌کند؛ «تغییر تعداد» شمارش واقعی قفسه را ثبت می‌کند. تغییرها بعد از اتصال به سرور هم آنجا اعمال می‌شوند.</p>');
+}
+async function lotFinish(id){
+  const l=db.lots.find(x=>x.id===id);if(!l)return;
+  db.lots=db.lots.filter(x=>x.id!==id);
+  log('اتمام سری انقضا',l.productName);
+  saveDB();renderAll();closeModal();
+  try{
+    if(l.serverBatchId)await storeApi('DELETE','/batches/'+l.serverBatchId);
+    await storeBootstrap({silent:true});
+    storeToast('سری «'+l.productName+'» تمام شد.');
+  }catch(e){storeToast(storeErrorText(e),true)}
+}
+async function lotCollect(id){
+  const l=db.lots.find(x=>x.id===id);if(!l)return;
+  const p=db.products.find(x=>x.id===l.productId);
+  db.lots=db.lots.filter(x=>x.id!==id);
+  if(l.qty>0)db.ledger.unshift({id:uid(),productId:l.productId,productName:l.productName,type:'minus',qty:l.qty,note:'جمع‌آوری سری منقضی',date:new Date().toLocaleString('fa-IR')});
+  log('جمع‌آوری سری انقضا',l.productName);
+  saveDB();renderAll();closeModal();
+  try{
+    if(l.serverBatchId)await storeApi('DELETE','/batches/'+l.serverBatchId);
+    if(p&&p.serverId&&l.qty>0)await storeApi('POST','/ledger',{product_id:p.serverId,kind:'out',quantity:l.qty,note:'جمع‌آوری سری منقضی',moved_on:jalaliToISO(todayJalaliString())});
+    await storeBootstrap({silent:true});
+    storeToast('سری جمع‌آوری شد و فیره‌اش ثبت شد.');
+  }catch(e){storeToast(storeErrorText(e),true)}
+}
+function lotChangeQty(id){
+  const l=db.lots.find(x=>x.id===id);if(!l)return;
+  const row=document.querySelector('[data-lot-row="'+CSS.escape(id)+'"]');if(!row||row.dataset.editing)return;
+  row.dataset.editing='1';
+  const main=row.querySelector('.main');
+  main.innerHTML='<div class="chip-input" style="flex:1"><input type="number" min="0" value="'+Number(l.qty||0)+'" enterkeyhint="done"><button type="button" data-qty-save="1">ثبت</button><button type="button" class="chip-cancel" data-qty-cancel="1">×</button></div>';
+  const input=main.querySelector('input');
+  const commit=()=>lotSetQty(id,input.value);
+  const cancel=()=>renderAll();
+  main.querySelector('[data-qty-save]').addEventListener('click',commit);
+  main.querySelector('[data-qty-cancel]').addEventListener('click',cancel);
+  input.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();commit()}else if(ev.key==='Escape'){cancel()}});
+  input.focus();input.select();
+}
+async function lotSetQty(id,val){
+  const l=db.lots.find(x=>x.id===id);if(!l)return;
+  const qty=Math.max(0,Math.floor(Number(val)||0));
+  l.qty=qty;
+  log('تغییر تعداد سری',l.productName);
+  saveDB();renderAll();closeModal();
+  try{
+    if(l.serverBatchId)await storeApi('POST','/batches/'+l.serverBatchId+'/check',{counted_quantity:qty});
+    await storeBootstrap({silent:true});
+    storeToast('تعداد «'+l.productName+'» به '+fa(qty)+' رسید.');
+  }catch(e){storeToast(storeErrorText(e),true)}
+}
+function urgentLots(){return db.lots.filter(l=>{const d=lotDaysLeft(l);return d!==null&&d<=7;}).sort((a,b)=>lotDaysLeft(a)-lotDaysLeft(b));}
+function renderStoreAlert(){const box=document.getElementById('storeAlert');if(!box)return;const n=urgentLots().length;box.style.display=n>0?'':'none';const c=document.getElementById('storeAlertCount');if(c)c.textContent=fa(n)+' مورد';}
+function renderHistory(){const el=document.getElementById('historyList');if(!el)return;el.innerHTML=db.history.length?db.history.map(x=>`<div class="data-card"><div class="main"><b>${esc(x.action)}</b><small>${esc(x.detail)} · ${esc(x.date)}</small></div></div>`).join(''):empty('هنوز فعالیتی ثبت نشده است.')}
+function addPersonal(type){const config={reminders:['یادآور جدید','عنوان یادآور','زمان (مثلاً ۱۸:۳۰)'],tasks:['کار جدید','عنوان کار','موعد (اختیاری)'],goals:['هدف جدید','عنوان هدف','توضیحات']}[type];const extraField=type==='tasks'?field(config[2],'extra','','text','readonly data-picker="date" class="date-field"'):field(config[2],'extra');const dateField=type==='reminders'?field('تاریخ (شمسی)','date',todayJalaliString(),'text','readonly data-picker="date" class="date-field"'):'';openModal(config[0],`${field(config[1],'title')}${extraField}${dateField}<div class="btn-row"><button class="btn" onclick="savePersonal('${type}')">ثبت</button></div>`)}
+function savePersonal(type){const f=formData();if(!f.title){alert('عنوان را وارد کنید.');return}db[type].push({id:uid(),title:f.title,extra:f.extra||'',date:f.date||'',done:false});log('ثبت '+({reminders:'یادآور',tasks:'کار روزانه',goals:'هدف'}[type]),f.title);closeModal();saveDB()}
+function toggleDone(type,id){const x=db[type].find(x=>x.id===id);if(x){x.done=!x.done;log(x.done?'تکمیل مورد':'بازگشایی مورد',x.title);saveDB()}}
+function personalSub(x){const dv=parseAppDate(x.date)?x.date:(parseAppDate(x.extra)?x.extra:'');if(dv){const extra=x.date?x.extra:'';return [faDateLabel(dv),extra].filter(Boolean).join(' · ')}return x.extra||x.date||'بدون جزئیات'}
+function openPersonal(type){const names={reminders:'یادآورهای من',tasks:'کارهای روزانه',goals:'هدف‌های من','personal-calendar':'تقویم شخصی'};if(type==='personal-calendar'){openModal('تقویم شخصی',`<p class="desc">برنامه‌های شخصی ثبت‌شده در این دستگاه</p>${[...db.reminders,...db.tasks].length?[...db.reminders,...db.tasks].map(x=>`<div class="data-card"><div class="main"><b>${esc(x.title)}</b><small>${esc(personalSub(x))}</small></div></div>`).join(''):empty('برنامه‌ای ثبت نشده است.')}`);return}const arr=db[type],add=type==='reminders'?'یادآور جدید':type==='tasks'?'کار جدید':'هدف جدید';openModal(names[type],`<div class="btn-row"><button class="btn" onclick="closeModal();addPersonal('${type}')">＋ ${add}</button></div><div class="data-list">${arr.length?arr.map(x=>`<div class="data-card"><div class="main"><b>${esc(x.title)}</b><small>${esc(personalSub(x))}</small></div><div class="actions"><button class="icon-btn" onclick="toggleDone('${type}','${x.id}');openPersonal('${type}')">${x.done?'بازگردانی':'انجام شد'}</button><button class="icon-btn danger" onclick="removePersonal('${type}','${x.id}')">حذف</button></div></div>`).join(''):empty('هنوز موردی ثبت نشده است.')}</div>`)}
+function removePersonal(type,id){if(!confirm('حذف شود؟'))return;const x=db[type].find(x=>x.id===id);db[type]=db[type].filter(x=>x.id!==id);if(x)log('حذف مورد شخصی',x.title);saveDB();openPersonal(type)}
+function renderPersonal(){const tasks=db.tasks,done=tasks.filter(x=>x.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;const p=document.getElementById('personalPercent'),bar=document.getElementById('personalProgress'),txt=document.getElementById('personalProgressText'),tl=document.getElementById('personalTimeline');if(p)p.textContent=fa(pct)+'٪';if(bar)bar.style.width=pct+'%';if(txt)txt.textContent=`${fa(done)} کار از ${fa(tasks.length)} کار انجام شده`;if(tl){const items=[...db.reminders,...db.tasks].slice(-8).reverse();tl.innerHTML=items.length?items.map(x=>`<div class="timeline-item"><i class="timeline-dot"></i><div><b>${esc(x.title)}</b><small>${esc(faDateLabel(x.date||x.extra||'بدون زمان'))} · ${x.done?'انجام شده':'در انتظار'}</small></div></div>`).join(''):empty('هنوز برنامه‌ای ثبت نشده است.') }}
+function renderHome(){const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=fa(v)};set('statProducts',db.products.length);set('statAlerts',urgentLots().length);set('statPrices',db.prices.filter(x=>x.status==='باز').length);set('statLots',db.lots.length);set('statReminders',db.reminders.filter(x=>!x.done).length);const n=db.tasks.length,d=db.tasks.filter(x=>x.done).length;set('statProgress',(n?Math.round(d/n*100):0)+'٪')}
+function renderProfile(){const el=document.querySelector('.profile-name');if(el)el.textContent=db.profile.name||'مدیریت فروشگاه';const work=document.querySelector('.profile-role');if(work)work.textContent=db.profile.workplace||'فضای کاری فروشگاه'}
+function transferGroup(title,items){if(!items.length)return '';return '<div class="section-title">'+title+' <small>'+fa(items.length)+' مورد</small></div>'+items.join('')}
+function loadTransfers(){const sel=document.getElementById('trProduct');if(sel)sel.innerHTML=productOptions(sel.value);const el=document.getElementById('transferList');if(!el)return;const rows=(db.transfers||[]).slice().reverse();const card=t=>`<div class="data-card"><div class="main"><b>${esc(t.productName||t.productId)}</b><small>تعداد: ${fa(t.qty)} · شعبه: ${esc(t.branchNo||'—')} · تاریخ: ${esc(faDateLabel(t.date||''))}${t.note?' · '+esc(t.note):''}</small></div><span class="tag tag-${t.kind==='in'?'ok':'info'}">${t.kind==='in'?'ورود':'خروج'}</span><div class="actions"><button class="icon-btn danger" onclick="deleteTransfer('${t.id}')">حذف</button></div></div>`;el.innerHTML=rows.length?transferGroup('ترانسفرهای ورود',rows.filter(t=>t.kind==='in').map(card))+transferGroup('ترانسفرهای خروج',rows.filter(t=>t.kind==='out').map(card)):empty('هیچ ترانسفری ثبت نشده است.')}
+function setTransferKind(kind){const k=kind==='out'?'out':'in';const input=document.getElementById('trKind');if(input)input.value=k;document.getElementById('trTabIn')?.classList.toggle('active',k==='in');document.getElementById('trTabOut')?.classList.toggle('active',k==='out');const btn=document.getElementById('trSubmitBtn');if(btn)btn.textContent=k==='in'?'ثبت ترانسفر ورود':'ثبت ترانسفر خروج'}
+function saveTransfer(){const productId=document.getElementById('trProduct').value;const product=db.products.find(p=>p.id===productId);const qty=Number(document.getElementById('trQty').value);const kind=document.getElementById('trKind').value;const branchNo=document.getElementById('trBranch').value.trim();const date=(document.getElementById('trDate').value||'').trim()||todayJalaliString();const note=document.getElementById('trNote').value.trim();if(!product){alert('جنس را از لیست محصولات انتخاب کنید.');return}if(!Number.isInteger(qty)||qty<1){alert('تعداد معتبر وارد کنید.');return}if(!branchNo){alert('شماره شعبه را وارد کنید.');return}const tr={id:uid(),productId,productName:product.name,kind,qty,branchNo,date,note};db.transfers=db.transfers||[];db.transfers.push(tr);log('ترانسفر '+ (kind==='in'?'ورود':'خروج'),product.name+' · '+qty+' · شعبه '+branchNo);document.getElementById('trDate').value='';document.getElementById('trQty').value='';document.getElementById('trBranch').value='';document.getElementById('trNote').value='';saveDB()}
+function deleteTransfer(id){if(!confirm('حذف این ترانسفر؟'))return;db.transfers=db.transfers||[];db.transfers=db.transfers.filter(t=>t.id!==id);saveDB();loadTransfers()}
+function renderAll(){applyTokenGate();renderProducts();renderLots();renderLedger();renderPrices();renderCalendar();renderStoreAlert();loadTransfers();renderHistory();renderPersonal();renderHome();renderProfile();renderNotifyState();const light=db.settings.theme==='light';document.body.classList.toggle('light',light);const t=document.getElementById('themeValue');if(t)t.textContent=light?'روشن ‹':'تاریک ‹'}
+/* دروازه توکن: تا وقتی توکنی ثبت نشده، فروشگاه قفل است */
+function applyTokenGate(){const g=document.getElementById('tokenGate');if(!g)return;g.classList.toggle('show',!storeToken())}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a){const act=a.dataset.action;if(['reminders','tasks','goals','personal-calendar'].includes(act))openPersonal(act);else profileAction(act);return}const setting=e.target.closest('[data-setting]');if(setting)settingAction(setting.dataset.setting)});
+/* چیپ‌های برند/نوع در فرم محصول و چیپ‌های فیلتر */
+document.addEventListener('click',e=>{
+ const manageBtn=e.target.closest('[data-chip-manage]');
+ if(manageBtn){lookupManage(manageBtn.dataset.chipManage);return}
+ const rn=e.target.closest('[data-lookup-rename]');
+ if(rn){lookupBeginRename(rn);return}
+ const del=e.target.closest('[data-lookup-del]');
+ if(del){if(del.dataset.armed){lookupRemove(del.closest('[data-lookup-kind]').dataset.lookupKind,del.closest('[data-lookup-value]').dataset.lookupValue)}else{del.dataset.armed='1';del.textContent='تأیید حذف؟';setTimeout(()=>{if(del.isConnected){del.dataset.armed='';del.textContent='حذف'}},2600)}return}
+ const chip=e.target.closest('[data-chip]');
+ if(chip){const field=chip.closest('.chip-field');const hidden=field&&field.querySelector('input[type=hidden]');if(hidden){hidden.value=hidden.value===chip.dataset.chip?'':chip.dataset.chip;refillChipField(field)}return}
+ const addChip=e.target.closest('[data-chip-add]');
+ if(addChip){openChipInput(addChip);return}
+ const fchip=e.target.closest('[data-filter-chip]');
+ if(fchip){fchip.parentElement.dataset.value=fchip.dataset.filterChip||'';renderProducts()}
+});
+function profileAction(act){if(act==='profile-info'){openModal('اطلاعات شخصی',`${field('نام','name',db.profile.name)}${field('شماره تماس','phone',db.profile.phone)}<div class="btn-row"><button class="btn" onclick="const f=formData();db.profile.name=f.name;db.profile.phone=f.phone;log('ویرایش پروفایل',f.name);closeModal();saveDB()">ذخیره</button></div>`)}else if(act==='work'){openModal('اطلاعات محل کار',`${field('نام مجموعه','workplace',db.profile.workplace)}<div class="btn-row"><button class="btn" onclick="db.profile.workplace=formData().workplace;log('ویرایش محل کار',db.profile.workplace);closeModal();saveDB()">ذخیره</button></div>`)}else if(act==='activity'){go('history')}else if(act==='security'){openModal('امنیت و حریم خصوصی',`<p class="desc">یادآورها، کارها و اهداف فقط در حافظه محلی همین دستگاه ذخیره می‌شوند؛ اطلاعات فروشگاه با سرور همگام می‌شود. برای جلوگیری از دسترسی دیگران، قفل صفحه گوشی را فعال نگه دارید.</p><button class="btn" onclick="exportBackup()">خروجی پشتیبان اطلاعات</button>`)}}
+function settingAction(s){if(s==='theme'){db.settings.theme=db.settings.theme==='light'?'dark':'light';log('تغییر ظاهر برنامه',db.settings.theme==='light'?'روشن':'تاریک');saveDB()}else if(s==='update'){if(window.AndroidUpdater&&AndroidUpdater.checkForUpdate){openModal('به‌روزرسانی برنامه','<p class="desc">در حال آماده‌سازی بررسی نسخه…</p>');AndroidUpdater.checkForUpdate()}else{openModal('به‌روزرسانی برنامه','<p class="desc">بررسی و نصب خودکار نسخه جدید فقط داخل نسخه اندروید فعال است.</p>')}}else if(s==='about')openModal('درباره Reminder','<p class="desc">Reminder · نسخه '+appVersion()+'<br>نسخه آفلاین با ذخیره‌سازی محلی<br>آیکون‌ها: Lucide (ISC)</p>');else if(s==='language')openModal('زبان برنامه','<p class="desc">در این نسخه فقط زبان فارسی فعال است.</p>');else if(s==='calendar')openModal('نوع تقویم','<p class="desc">تاریخ‌های این نسخه با قالب شمسی ثبت می‌شوند.</p>');else if(s==='notifications'||s==='personal-notifications'||s==='expiry-notifications')notificationPanel();else if(s==='help')openModal('راهنما','<p class="desc">برای شروع، ابتدا محصولات را در بانک محصولات ثبت کنید؛ سپس سری‌های انقضا، فیره و اضافه و مغایرت قیمت را اضافه کنید. اطلاعات روی همین دستگاه ذخیره می‌شوند.</p>')}
+function appVersion(){try{return (window.AndroidUpdater&&AndroidUpdater.getVersionName)?AndroidUpdater.getVersionName():'3.0.1'}catch(e){return '3.0.1'}}
+window.onReminderUpdateStatus=function(status,message){
+ const body=document.getElementById('modalBody');
+ if(!body)return;
+ if(status==='available'){
+  body.innerHTML=`<p class="desc">${esc(message)}</p><button class="btn" style="width:100%" onclick="AndroidUpdater.downloadAndInstall()"><svg class="ico-svg inline-ico"><use href="#i-download"/></svg>دانلود و نصب نسخه جدید</button><p class="setting-note">پس از دانلود، نصب‌کننده رسمی اندروید باز می‌شود.</p>`;
+ }else if(status==='permission'){
+  body.innerHTML=`<p class="desc">${esc(message)}</p><div class="btn-row"><button class="btn" onclick="AndroidUpdater.openInstallPermissionSettings()">تنظیمات اجازه نصب</button><button class="btn secondary" onclick="AndroidUpdater.continueInstall()">ادامه نصب</button></div><p class="setting-note">پس از دادن اجازه، به برنامه برگردید؛ نصب خودکار ادامه پیدا می‌کند.</p>`;
+ }else if(status==='checking'||status==='downloading'||status==='installing'){
+  body.innerHTML=`<p class="desc">${esc(message)}</p>`;
+ }else{
+  body.innerHTML=`<p class="desc">${esc(message)}</p><div class="btn-row"><button class="btn" onclick="closeModal()">باشه</button>${status==='error'?'<button class="btn secondary" onclick="AndroidUpdater.checkForUpdate()">تلاش دوباره</button>':''}</div>`;
+ }
+};
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reminder-backup.json';a.click();URL.revokeObjectURL(url)}
+/* ================= اعلان‌های محلی (AlarmManager) ================= */
+function enDigits(s){return String(s??'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}
+const jDiv=(a,b)=>Math.trunc(a/b),jMod=(a,b)=>a-Math.trunc(a/b)*b;
+const JAL_BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,2517];
+function jG2d(gy,gm,gd){let d=jDiv((gy+jDiv(gm-8,6)+100100)*1461,4)+jDiv(153*jMod(gm+9,12)+2,5)+gd-34840408;d=d-jDiv(jDiv(gy+100100+jDiv(gm-8,6),100)*3,4)+752;return d}
+function jD2g(jdn){let j=4*jdn+139361631;j=j+jDiv(jDiv(4*jdn+183187720,146097)*3,4)*4-3908;const i=jDiv(jMod(j,1461),4)*5+308;const gd=jDiv(jMod(i,153),5)+1;const gm=jMod(jDiv(i,153),12)+1;const gy=jDiv(j,1461)-100100+jDiv(8-gm,6);return{gy:gy,gm:gm,gd:gd}}
+function jalCal(jy){const bl=JAL_BREAKS.length,gy=jy+621;let jp=JAL_BREAKS[0],leapJ=-14,jump=0;if(jy<jp||jy>=JAL_BREAKS[bl-1])return null;for(let i=1;i<bl;i++){const jm=JAL_BREAKS[i];jump=jm-jp;if(jy<jm)break;jp=jm;leapJ+=jDiv(jump,33)*8+jDiv(jMod(jump,33),4)}let n=jy-jp;leapJ+=jDiv(n,33)*8+jDiv(jMod(n,33)+3,4);if(jMod(jump,33)===4&&jump-n===4)leapJ+=1;const leapG=jDiv(gy,4)-jDiv((jDiv(gy,100)+1)*3,4)-150;const march=20+leapJ-leapG;if(jump-n<6)n=n-jump+jDiv(jump+4,33)*33;let leap=jMod(jMod(n+1,33)-1,4);if(leap===-1)leap=4;return{gy:gy,march:march,leap:leap}}
+function jalaliToGregorian(jy,jm,jd){if(jm<1||jm>12||jd<1||jd>31)return null;const r=jalCal(jy);if(!r)return null;return jD2g(jG2d(r.gy,3,r.march)+(jm-1)*31-jDiv(jm,7)*(jm-7)+jd-1)}
+function parseAppDate(v){const s=enDigits(v).trim().replace(/[.\-]/g,'/');const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return null;const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]);if(mo<1||mo>12||d<1||d>31)return null;if(y>1700)return{gy:y,gm:mo,gd:d};return jalaliToGregorian(y,mo,d)}
+function parseAppTime(v){const m=enDigits(v).match(/(\d{1,2})\s*[:٫.]\s*(\d{1,2})/);if(!m)return null;const h=Number(m[1]),mi=Number(m[2]);if(h<0||h>23||mi<0||mi>59)return null;return{h:h,mi:mi}}
+function pad2(n){return String(n).padStart(2,'0')}
+function faDateTime(ms){try{return new Date(ms).toLocaleString('fa-IR-u-ca-persian',{dateStyle:'medium',timeStyle:'short'})}catch(e){try{return new Date(ms).toLocaleString('fa-IR')}catch(e2){return String(ms)}}}
+function atOrToday(g,t){const time=t||{h:9,mi:0};return new Date(g.gy,g.gm-1,g.gd,time.h,time.mi,0,0).getTime()}
+function keepFutureOrToday(ms,now){if(ms>now+1000)return ms;const a=new Date(ms),b=new Date(now);if(a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate())return now+60000;return 0}
+function buildNotificationItems(){
+  const out=[],now=Date.now();
+  const push=item=>{if(out.length<200)out.push(item)};
+  db.reminders.forEach(r=>{if(r.done)return;const g=parseAppDate(r.date)||parseAppDate(r.extra);if(!g)return;const t=parseAppTime(r.extra)||parseAppTime(r.time)||{h:9,mi:0};const at=keepFutureOrToday(atOrToday(g,t),now);if(!at)return;push({id:'reminder:'+r.id,at:at,channel:'reminders',title:'یادآور: '+r.title,body:'ساعت '+fa(pad2(t.h)+':'+pad2(t.mi))+(r.date?' · '+faDateLabel(r.date):'')})});
+  db.tasks.forEach(t=>{if(t.done)return;const g=parseAppDate(t.date)||parseAppDate(t.extra);if(!g)return;const tm=parseAppTime(t.extra)||{h:9,mi:0};const at=keepFutureOrToday(atOrToday(g,tm),now);if(!at)return;push({id:'task:'+t.id,at:at,channel:'reminders',title:'کار: '+t.title,body:faDateLabel(t.date||t.extra||'')})});
+  db.lots.forEach(l=>{const g=parseAppDate(l.date);if(!g)return;[7,1,0].forEach(days=>{const at=jG2dDate(g,days);if(at<=now+1000)return;const label=days===0?'امروز منقضی می‌شود':days===1?'فردا منقضی می‌شود':fa(days)+' روز تا انقضا';push({id:'lot:'+l.id+':'+days,at:at,channel:'expiry',title:'انقضای محصول',body:(l.productName||'محصول')+' · '+label+' · تعداد '+fa(l.qty)})})});
+  const openPrices=db.prices.filter(x=>x.status==='باز');
+  if(openPrices.length)push({id:'prices:daily',repeatDaily:true,hour:10,minute:0,channel:'prices',title:'مغایرت قیمت باز',body:fa(openPrices.length)+' مورد مغایرت قیمت هنوز باز است.'});
+  return out
+}
+function jG2dDate(g,daysBefore){return new Date(g.gy,g.gm-1,g.gd-daysBefore,9,0,0,0).getTime()}
+function renderNotifyState(){const s=document.getElementById('notifyState');if(!s)return;let st={};try{if(window.AndroidNotify&&AndroidNotify.getStatus)st=JSON.parse(AndroidNotify.getStatus())||{}}catch(e){}const on=st.notifications==='granted';s.textContent=on?'فعال':'غیرفعال';const p=document.getElementById('notifyPersonalState');if(p)p.textContent=on?'فعال':'نیازمند اجازه';const x=document.getElementById('notifyExpiryState');if(x)x.textContent=on?'فعال':'نیازمند اجازه'}
+function syncNotifications(){try{if(!(window.AndroidNotify&&AndroidNotify.syncSchedule))return;AndroidNotify.syncSchedule(JSON.stringify(buildNotificationItems()))}catch(e){console.warn('notification sync failed',e)}}
+function notificationPanel(){
+  const bridge=window.AndroidNotify;
+  if(!(bridge&&bridge.getStatus)){openModal('اعلان‌ها','<p class="desc">اعلان‌های یادآور فقط داخل نسخه اندروید فعال می‌شوند؛ در پیش‌نمایش مرورگر زمان‌بندی وجود ندارد.</p>');return}
+  let st={};try{st=JSON.parse(bridge.getStatus())||{}}catch(e){}
+  const granted=st.notifications==='granted',exact=st.exactAlarms!==false;
+  const items=buildNotificationItems();
+  const upcoming=items.filter(x=>x.at).sort((a,b)=>a.at-b.at).slice(0,3);
+  const cards=[];
+  cards.push('<div class="data-card"><div class="main"><b>اجازه نمایش اعلان</b><small>'+(granted?'فعال است':'غیرفعال — اعلان‌ها نمایش داده نمی‌شوند')+'</small></div>'+(granted?'':'<button class="icon-btn" onclick="AndroidNotify.requestPermission()">فعال‌سازی</button>')+'</div>');
+  cards.push('<div class="data-card"><div class="main"><b>اعلان دقیق (سرساعت)</b><small>'+(exact?'فعال است':'محدود شده توسط اندروید؛ ممکن است با تأخیر برسد')+'</small></div>'+(exact?'':'<button class="icon-btn" onclick="AndroidNotify.openExactAlarmSettings()">اجازه</button>')+'</div>');
+  cards.push('<div class="data-card"><div class="main"><b>زمان‌بندی فعال</b><small>'+(items.length?fa(items.length)+' مورد در صف اعلان':'موردی برای اعلان ثبت نشده است')+'</small></div></div>');
+  upcoming.forEach(x=>cards.push('<div class="data-card"><div class="main"><b>'+esc(x.title)+'</b><small>'+esc(x.body||'')+'<br>'+esc(faDateTime(x.at))+'</small></div></div>'));
+  const daily=items.find(x=>x.repeatDaily);
+  if(daily)cards.push('<div class="data-card"><div class="main"><b>یادآوری روزانه</b><small>هر روز ساعت ۱۰:۰۰ · '+esc(daily.body)+'</small></div></div>');
+  openModal('اعلان‌ها',cards.join('')+'<div class="btn-row"><button class="btn" onclick="AndroidNotify.showTestNotification()">ارسال اعلان آزمایشی</button></div><div class="btn-row"><button class="btn secondary" onclick="syncNotifications();notificationPanel()">همگام‌سازی مجدد</button><button class="btn secondary" onclick="AndroidNotify.openNotificationSettings()">تنظیمات اعلان</button></div><p class="setting-note">اعلان‌ها روی همین دستگاه و بدون اینترنت زمان‌بندی می‌شوند. بستن برنامه یا ری‌استارت گوشی زمان‌بندی را از بین نمی‌برد.</p>')
+}
+window.onReminderNotifyPermission=function(){syncNotifications();const b=document.getElementById('modalBackdrop');if(b&&b.classList.contains('show'))notificationPanel()};
+
+/* ================= انتخابگر تاریخ غلتان (شمسی) ================= */
+const JAL_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const PICKER_ITEM_H=34;
+function isJalaliLeap(jy){const r=jalCal(jy);return !!r&&r.leap===0}
+function jalaliMonthLength(jy,jm){if(jm<=6)return 31;if(jm<=11)return 30;return isJalaliLeap(jy)?30:29}
+function d2j(jdn){const gy=jD2g(jdn).gy;let jy=gy-621;const r=jalCal(jy);if(!r)return null;const first=jG2d(gy,3,r.march);let k=jdn-first;if(k>=0){if(k<=185)return{jy:jy,jm:1+jDiv(k,31),jd:jMod(k,31)+1};k-=186}else{jy-=1;k+=179;if(r.leap===1)k+=1}return{jy:jy,jm:7+jDiv(k,30),jd:jMod(k,30)+1}}
+function todayJalali(){const d=new Date();return d2j(jG2d(d.getFullYear(),d.getMonth()+1,d.getDate()))||{jy:1405,jm:9,jd:1}}
+function jalaliToParts(v){const s=enDigits(v||'').trim().replace(/[.\-]/g,'/');const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return null;const y=Number(m[1]),mo=Number(m[2]),da=Number(m[3]);if(y>1700){return d2j(jG2d(y,mo,da))}if(mo<1||mo>12||da<1||da>31)return null;return{jy:y,jm:mo,jd:Math.min(da,jalaliMonthLength(y,mo))}}
+function todayJalaliString(){const t=todayJalali();return toFaDigits(t.jy+'/'+pad2(t.jm)+'/'+pad2(t.jd))}
+function faDateLabel(v){const p=jalaliToParts(v);if(!p)return v;return fa(p.jd)+' '+JAL_MONTHS[p.jm-1]+' '+fa(p.jy)}
+const pickerState={mode:'date',jy:0,jm:0,jd:0,onConfirm:null,years:[],days:[]};
+function openDatePicker(opts){const base=jalaliToParts(opts.value)||todayJalali();pickerState.mode=opts.mode==='month'?'month':'date';pickerState.jy=base.jy;pickerState.jm=base.jm;pickerState.jd=Math.min(base.jd,jalaliMonthLength(base.jy,base.jm));pickerState.onConfirm=opts.onConfirm||null;renderPicker();document.getElementById('pickerBackdrop').classList.add('show')}
+function closeDatePicker(){document.getElementById('pickerBackdrop').classList.remove('show')}
+function pickerItemHtml(kind,v,selected){const label=kind==='month'?JAL_MONTHS[v-1]:fa(v);return '<div class="picker-item'+(v===selected?' on':'')+'" data-v="'+v+'">'+label+'</div>'}
+function renderPicker(){
+  const st=pickerState,t=todayJalali();
+  st.years=[];for(let y=t.jy-2;y<=t.jy+8;y++)st.years.push(y);
+  st.days=[];for(let d=1;d<=jalaliMonthLength(st.jy,st.jm);d++)st.days.push(d);
+  const months=[1,2,3,4,5,6,7,8,9,10,11,12];
+  document.getElementById('pickerBody').innerHTML=
+   '<div class="picker-title"><b>انتخاب تاریخ شمسی</b><span class="picker-preview" id="pickerPreview"></span></div>'+
+   '<div class="picker-cols">'+
+    '<div class="picker-col" data-kind="year">'+st.years.map(y=>pickerItemHtml('year',y,st.jy)).join('')+'</div>'+
+    '<div class="picker-col" data-kind="month">'+months.map(m=>pickerItemHtml('month',m,st.jm)).join('')+'</div>'+
+    (st.mode==='date'?'<div class="picker-col" data-kind="day">'+st.days.map(d=>pickerItemHtml('day',d,st.jd)).join('')+'</div>':'')+
+    '<div class="picker-fade"></div><div class="picker-band"></div>'+
+   '</div>'+
+   '<div class="picker-note">ستون‌ها را بالا و پایین بکشید</div>'+
+   '<div class="btn-row"><button class="btn" onclick="confirmDatePicker()">تأیید تاریخ</button><button class="btn secondary" onclick="pickerToday()">امروز</button><button class="btn ghost" onclick="closeDatePicker()">انصراف</button></div>';
+  updatePickerPreview();
+  document.querySelectorAll('#pickerBody .picker-col').forEach(col=>col.addEventListener('scroll',()=>onPickerScroll(col),{passive:true}));
+  requestAnimationFrame(()=>{scrollPickerTo('year',st.years.indexOf(st.jy));scrollPickerTo('month',st.jm-1);if(st.mode==='date')scrollPickerTo('day',st.jd-1)})
+}
+function scrollPickerTo(kind,index){const col=document.querySelector('#pickerBody .picker-col[data-kind="'+kind+'"]');if(!col||index<0)return;col.scrollTop=index*PICKER_ITEM_H;highlightPicker(col,index)}
+function highlightPicker(col,index){for(let i=0;i<col.children.length;i++)col.children[i].classList.toggle('on',i===index)}
+function onPickerScroll(col){
+  if(!col||!col.children.length)return;
+  const kind=col.dataset.kind,index=Math.max(0,Math.min(col.children.length-1,Math.round(col.scrollTop/PICKER_ITEM_H)));
+  const value=Number(col.children[index].dataset.v);
+  if(kind==='year'){if(pickerState.jy!==value){pickerState.jy=value;syncPickerDayColumn()}}
+  else if(kind==='month'){if(pickerState.jm!==value){pickerState.jm=value;syncPickerDayColumn()}}
+  else pickerState.jd=value;
+  highlightPicker(col,index);
+  updatePickerPreview()
+}
+function syncPickerDayColumn(){
+  const dayCol=document.querySelector('#pickerBody .picker-col[data-kind="day"]');if(!dayCol)return;
+  const len=jalaliMonthLength(pickerState.jy,pickerState.jm);
+  if(pickerState.jd>len)pickerState.jd=len;
+  const days=[];for(let d=1;d<=len;d++)days.push(d);
+  dayCol.innerHTML=days.map(d=>pickerItemHtml('day',d,pickerState.jd)).join('');
+  dayCol.scrollTop=(pickerState.jd-1)*PICKER_ITEM_H;
+  highlightPicker(dayCol,pickerState.jd-1)
+}
+function updatePickerPreview(){const el=document.getElementById('pickerPreview');if(!el)return;const st=pickerState;if(st.mode==='date')el.textContent=faDateLabel(toFaDigits(st.jy+'/'+pad2(st.jm)+'/'+pad2(st.jd)));else el.textContent=JAL_MONTHS[st.jm-1]+' '+fa(st.jy)}
+function pickerToday(){const t=todayJalali();pickerState.jy=t.jy;pickerState.jm=t.jm;pickerState.jd=t.jd;renderPicker()}
+function confirmDatePicker(){const st=pickerState;const value=st.mode==='date'?toFaDigits(st.jy+'/'+pad2(st.jm)+'/'+pad2(st.jd)):toFaDigits(st.jy+'/'+pad2(st.jm));const cb=st.onConfirm;closeDatePicker();if(cb)cb(value)}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-picker]');if(!el)return;e.preventDefault();openDatePicker({value:el.value,mode:el.dataset.picker,onConfirm:v=>{el.value=v}})})
+document.getElementById('productSearch')?.addEventListener('input',renderProducts);
+const lt=document.getElementById('lotToday');if(lt)lt.textContent=todayJalaliString();
+updateNetStatusUI();
+
+</script>
+
+<script>
+/* ================= همگام‌سازی فروشگاه (PythonAnywhere) ================= */
+const STORE_API_BASE = 'https://iborn.pythonanywhere.com/api/v1';
+const DEFAULT_STORE_CODE = 'iborn';
+const STORE_PROFILE = { display_name: 'مدیریت فروشگاه', username: 'store' };
+
+let storeProfile = STORE_PROFILE;
+let storePending = {};
+let storeNet = { state: 'offline', error: '', lastSync: 0 };
+let storeToastTimer = null;
+
+function storeBase() {
+  return (db.settings.storeApiBase || STORE_API_BASE).replace(/\/+$/, '');
+}
+function storeToken() {
+  const s = db.settings || {};
+  return String(s.storeToken || '').trim();
+}
+function storeCodeValue() {
+  return String(db.settings.storeCode || DEFAULT_STORE_CODE).trim().toLowerCase();
+}
+function storeNameValue() {
+  return String(db.settings.storeName || '').trim();
+}
+function storeUrl(path) {
+  return /^https?:\/\//i.test(path) ? path : storeBase() + path;
+}
+function storeErrorText(e) {
+  if (e && e.status === 451) return 'سرور از شبکه‌ی شما مسدود است (خطای ۴۵۱). فیلترشکن را روشن کنید.';
+  const msg = (e && e.message) || 'نامشخص';
+  const map = {
+    not_found: 'مورد موردنظر روی سرور پیدا نشد.',
+    unauthorized: 'توکن دسترسی اشتباه است یا تنظیم نشده. آن را در «وضعیت فروشگاه» بررسی کنید.',
+    store_not_found: 'فروشگاهِ این توکن روی سرور پیدا نشد. کد فروشگاه یا توکن را بررسی کنید.',
+    store_required: 'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',
+    timeout: 'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',
+    network_error: 'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.',
+    https_required: 'آدرس سرور باید با https:// شروع شود.',
+    invalid_prices: 'قیمت قفسه و صندوق باید پر شوند و با هم برابر نباشند.',
+    invalid_movement: 'نوع و تعداد عملیات انبار معتبر نیست.',
+    invalid_batch: 'تعداد یا تاریخ سری معتبر نیست.',
+    Failed_to_fetch: 'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.',
+    'Failed to fetch': 'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.'
+  };
+  return map[msg] || ('خطا: ' + msg);
+}
+function storeToast(msg, isError) {
+  const el = document.getElementById('storeToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('error', !!isError);
+  el.classList.add('show');
+  clearTimeout(storeToastTimer);
+  storeToastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+}
+function storeHttp(method, path, body, idem, tokenOverride) {
+  const url = storeUrl(path);
+  const activeToken = (tokenOverride != null ? tokenOverride : storeToken());
+  if (window.AndroidStore && AndroidStore.request) {
+    return new Promise((resolve, reject) => {
+      const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      const timer = setTimeout(() => {
+        delete storePending[id];
+        reject(new Error('timeout'));
+      }, 32000);
+      storePending[id] = { resolve, reject, timer };
+      try {
+        AndroidStore.request(id, method, url, body ? JSON.stringify(body) : null, activeToken, storeCodeValue(), storeNameValue() ? encodeURIComponent(storeNameValue()) : '');
+      } catch (e) {
+        clearTimeout(timer);
+        delete storePending[id];
+        reject(e);
+      }
+    });
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 26000);
+  const headers = { Accept: 'application/json' };
+  if (activeToken) headers.Authorization = 'Bearer ' + activeToken;
+  headers['X-Store-Code'] = storeCodeValue();
+  if (storeNameValue()) headers['X-Store-Name'] = encodeURIComponent(storeNameValue());
+  if (body) headers['Content-Type'] = 'application/json';
+  if (idem) headers['X-Idempotency-Key'] = idem;
+  return fetch(url, {
+    method: method,
+    headers: headers,
+    body: body ? JSON.stringify(body) : undefined,
+    signal: ctrl.signal
+  }).then(async res => {
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) {}
+    if (!res.ok) {
+      const err = new Error((data && data.error) || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }).catch(err => {
+    if (err && err.name === 'AbortError') throw new Error('timeout');
+    throw err;
+  }).finally(() => clearTimeout(timer));
+}
+window.onStoreResponse = function (id, status, payload) {
+  const p = storePending[id];
+  if (!p) return;
+  clearTimeout(p.timer);
+  delete storePending[id];
+  let data = null;
+  try { data = payload ? JSON.parse(payload) : null; } catch (e) {}
+  if (status >= 200 && status < 300) { p.resolve(data); return; }
+  const err = new Error((data && data.error) || (status ? ('HTTP ' + status) : 'network_error'));
+  err.status = status;
+  err.data = data;
+  p.reject(err);
+};
+function storeApi(method, path, body) {
+  const idem = method === 'GET' ? null :
+    ('op-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9));
+  return storeHttp(method, path, body, idem);
+}
+function storeMarkOffline() {
+  storePending = {};
+  storeNet = { state: 'offline', error: '', lastSync: 0 };
+  applyStoreUI();
+  updateNetStatusUI();
+}
+function storeIsLocalServer(server) {
+  return /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(server);
+}
+
+/* ---------- تبدیل تاریخ ---------- */
+function isoToJalali(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return '';
+  const p = d2j(jG2d(Number(m[1]), Number(m[2]), Number(m[3])));
+  return p ? toFaDigits(p.jy + '/' + pad2(p.jm) + '/' + pad2(p.jd)) : '';
+}
+function jalaliToISO(v) {
+  const g = parseAppDate(v);
+  return g ? (g.gy + '-' + pad2(g.gm) + '-' + pad2(g.gd)) : '';
+}
+function isoAddDays(n) {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+/* ---------- همگام‌سازی ---------- */
+/* رکوردهایی که فقط روی این دستگاه ساخته شده‌اند و هنوز به سرور نرفته‌اند. */
+function storeLocalOnly(list) {
+  return (list || []).filter(x => x && x.serverId == null && x.serverBatchId == null);
+}
+/* وقتی محصول محلی روی سرور ساخته شد، شناسه‌ی سرور را به آن و به ارجاع‌هایش می‌دهیم
+   تا بعد از همگام‌سازی، نسخه‌ی تکراری در برنامه ساخته نشود. */
+function storeAdoptProduct(product, serverId) {
+  if (!product || serverId == null) return product;
+  const oldId = product.id;
+  product.id = 's' + serverId;
+  product.serverId = serverId;
+  const rename = arr => (arr || []).forEach(x => { if (x && x.productId === oldId) x.productId = product.id; });
+  rename(db.lots);
+  rename(db.ledger);
+  rename(db.prices);
+  rename(db.transfers);
+  return product;
+}
+/* محصولات فقط-محلی به کاتالوگ مشترک سرور فرستاده می‌شوند تا در همه
+   فروشگاه‌ها یکسان دیده شوند. سرور خودش تکراری نمی‌سازد. */
+async function storePushLocalProducts(){
+  const locals = storeLocalOnly(db.products);
+  if (!locals.length) return false;
+  let pushed = false;
+  for (const p of locals) {
+    try {
+      const r = await storeApi('POST', '/products', {
+        name: p.name, barcode: p.code || '', category: p.note || '',
+        brand: p.brand || '', product_type: p.product_type || ''
+      });
+      storeAdoptProduct(p, r && r.id);
+      pushed = true;
+    } catch (e) { break; }
+  }
+  if (pushed) { saveDB(); renderAll(); }
+  return pushed;
+}
+function storeMerge(data) {
+  const prevByServer = {};
+  (db.products || []).forEach(p => { if (p.serverId != null) prevByServer[String(p.serverId)] = p; });
+  const products = [], lots = [], ledger = [], prices = [], transfers = [], seen = {};
+  (data.products || []).forEach(r => {
+    const pid = 's' + r.id;
+    if (!seen[pid]) {
+      seen[pid] = 1;
+      const old = prevByServer[String(r.id)] || {};
+      products.push({
+        id: pid, serverId: r.id, name: r.name, code: r.barcode || '',
+        brand: old.brand || '', product_type: old.product_type || '',
+        note: r.category || old.note || '',
+        created: Date.parse(r.created_at) || old.created || Date.now()
+      });
+    }
+    if (r.batch_id) {
+      lots.push({
+        id: 'sb' + r.batch_id, serverBatchId: r.batch_id, productId: pid,
+        productName: r.name, date: isoToJalali(r.expiry_date), qty: r.quantity,
+        checked: r.checked_quantity
+      });
+    }
+  });
+  (data.ledger || []).forEach(r => ledger.push({
+    id: 'sl' + r.id, serverId: r.id, productId: 's' + r.product_id,
+    productName: r.product_name, type: r.kind === 'in' ? 'plus' : 'minus',
+    qty: r.quantity, note: r.note || '', date: isoToJalali(r.moved_on)
+  }));
+  (data.prices || []).forEach(r => prices.push({
+    id: 'sp' + r.id, serverId: r.id, productId: 's' + r.product_id,
+    productName: r.product_name, shelf: r.shelf_price, cash: r.cash_price,
+    diff: r.cash_price - r.shelf_price, note: r.note || '',
+    status: {pending:'در حال بررسی',approved:'تایید شده',rejected:'رد شده',open:'باز',closed:'بسته'}[r.status] || r.status,
+    date: isoToJalali(r.checked_on), reviewed_by: r.reviewed_by, reviewed_by_name: r.reviewed_by_name || ''
+  }));
+  (data.transfers || []).forEach(r => transfers.push({
+    id: 'st' + r.id, serverId: r.id, productId: 's' + r.product_id,
+    productName: r.product_name, kind: r.kind, qty: r.quantity,
+    branchNo: r.branch_no || '', date: isoToJalali(r.transfer_date),
+    note: r.note || ''
+  }));
+  /* رکوردهای محلی و سینک‌نشده حفظ می‌شوند. اگر نسخه‌ی سروری با همان کد/نام وجود
+     داشته باشد، نسخه‌ی محلی تکراری شمرده می‌شود و فقط فیلدهای اضافی‌اش منتقل می‌شود. */
+  const productKey = p => String(p.code || '').trim().toLowerCase() + '|' + String(p.name || '').trim().toLowerCase();
+  const serverByKey = {};
+  products.forEach(p => { serverByKey[productKey(p)] = p; });
+  const idRemap = {};
+  storeLocalOnly(db.products).forEach(p => {
+    const twin = serverByKey[productKey(p)];
+    if (!twin) { products.push(p); return; }
+    if (!twin.brand && p.brand) twin.brand = p.brand;
+    if (!twin.product_type && p.product_type) twin.product_type = p.product_type;
+    if (!twin.note && p.note) twin.note = p.note;
+    idRemap[p.id] = twin.id;
+  });
+  const remapItem = x => { if (x && idRemap[x.productId]) x.productId = idRemap[x.productId]; return x; };
+  storeLocalOnly(db.lots).forEach(l => lots.push(remapItem(l)));
+  storeLocalOnly(db.ledger).forEach(l => ledger.push(remapItem(l)));
+  storeLocalOnly(db.prices).forEach(x => prices.push(remapItem(x)));
+  storeLocalOnly(db.transfers).forEach(t => transfers.push(remapItem(t)));
+  db.products = products;
+  db.lots = lots;
+  db.ledger = ledger;
+  db.prices = prices;
+  db.transfers = transfers;
+}
+async function storeMigrateLocal() {
+  if (localStorage.getItem('store_migrated_v1')) return false;
+  if (!confirm('اطلاعات فروشگاه این دستگاه به سرور منتقل شود؟ این کار فقط یک‌بار انجام می‌شود.')) return false;
+  const idMap = {};
+  try {
+    for (const p of db.products) {
+      const r = await storeApi('POST', '/products', {
+        name: p.name, barcode: p.code || '', category: p.note || '',
+        brand: p.brand || '', product_type: p.product_type || ''
+      });
+      idMap[p.id] = r.id;
+    }
+    for (const l of db.lots) {
+      const pid = idMap[l.productId];
+      const iso = jalaliToISO(l.date);
+      if (!pid || !iso) continue;
+      await storeApi('POST', '/products/' + pid + '/batches', { quantity: l.qty, expiry_date: iso });
+    }
+    for (const m of db.ledger) {
+      const pid = idMap[m.productId];
+      if (!pid) continue;
+      await storeApi('POST', '/ledger', {
+        product_id: pid, kind: m.type === 'plus' ? 'in' : 'out',
+        quantity: m.qty, note: m.note || '', moved_on: isoAddDays(0)
+      });
+    }
+    for (const x of db.prices) {
+      const pid = idMap[x.productId];
+      if (!pid || x.shelf === x.cash) continue;
+      await storeApi('POST', '/prices', {
+        product_id: pid, shelf_price: x.shelf, cash_price: x.cash,
+        note: x.note || '', checked_on: isoAddDays(0)
+      });
+    }
+    for (const t of (db.transfers || [])) {
+      const pid = idMap[t.productId];
+      if (!pid) continue;
+      await storeApi('POST', '/transfers', {
+        product_id: pid, kind: t.kind, quantity: t.qty,
+        branch_no: t.branchNo || '', transfer_date: jalaliToISO(t.date) || t.date
+      });
+    }
+    localStorage.setItem('store_migrated_v1', '1');
+    /* همه‌ی رکوردها روی سرور ساخته شدند؛ نسخه‌های محلی را پاک می‌کنیم تا در
+       همگام‌سازی بعدی به‌صورت تکراری نمایش داده نشوند. */
+    db.products = []; db.lots = []; db.ledger = []; db.prices = []; db.transfers = [];
+    saveDB();
+    storeToast('اطلاعات محلی به سرور منتقل شد.');
+    return true;
+  } catch (e) {
+    storeToast(storeErrorText(e), true);
+    return false;
+  }
+}
+async function storeBootstrap(opts) {
+  opts = opts || {};
+  storeNet.state = 'syncing';
+  applyStoreUI();
+  updateNetStatusUI();
+  try {
+    let data = await storeApi('GET', '/bootstrap');
+    if (!(data.products || []).length && db.products.length && !localStorage.getItem('store_migrated_v1')) {
+      const moved = await storeMigrateLocal();
+      if (moved) data = await storeApi('GET', '/bootstrap');
+    }
+    if (data.store) {
+      db.settings.storeCode = data.store.code || db.settings.storeCode;
+      db.settings.storeName = data.store.name || db.settings.storeName;
+      storeProfile = { display_name: data.store.name || 'مدیریت فروشگاه', username: data.store.code };
+    }
+    if (data.profile) db.profile.name = data.profile.display_name || db.profile.name;
+    storeMerge(data);
+    /* کاتالوگ مشترک است: محصولاتی که فقط روی همین دستگاه بودند، به سرور
+       فرستاده می‌شوند تا در همه فروشگاه‌ها دیده شوند. */
+    if (await storePushLocalProducts()) {
+      data = await storeApi('GET', '/bootstrap');
+      storeMerge(data);
+    }
+    storeNet.state = 'online';
+    storeNet.error = '';
+    storeNet.lastSync = Date.now();
+    updateNetStatusUI();
+    db.store = { profile: data.profile, store: data.store, lastSync: storeNet.lastSync };
+    saveDB();
+    if (data.store && data.store.created && !opts.silent) storeToast('فروشگاه جدید ساخته شد و آماده استفاده است.');
+    else if (!opts.silent) storeToast('همگام‌سازی انجام شد.');
+    return true;
+  } catch (e) {
+    storeNet.state = 'offline';
+    storeNet.error = storeErrorText(e);
+    applyStoreUI();
+    updateNetStatusUI();
+    if (!opts.silent) storeToast(storeNet.error, true);
+    return false;
+  }
+}
+async function storeStart() {
+  await storeBootstrap({ silent: true });
+  await storeFetchNotifications();
+}
+
+/* ---------- اعلان‌ها ---------- */
+let storeNotifCount = 0;
+async function storeFetchNotifications() {
+  try {
+    const data = await storeHttp('GET', '/notifications?limit=20');
+    const notifs = data.notifications || [];
+    storeNotifCount = notifs.filter(n => !n.read_at).length;
+    updateNetStatusUI();
+    const badge = document.getElementById('notifBadge');
+    if (badge) {
+      badge.textContent = fa(storeNotifCount);
+      badge.classList.toggle('show', storeNotifCount > 0);
+    }
+    return notifs;
+  } catch (e) {
+    return [];
+  }
+}
+async function storeMarkNotificationRead(nid) {
+  try { await storeHttp('PATCH', `/notifications/${nid}/read`); } catch (e) {}
+  await storeFetchNotifications();
+}
+async function storeOpenNotifications() {
+  storeShowNotificationsModal(await storeFetchNotifications());
+}
+function storeShowNotificationsModal(notifs) {
+  const rows = (notifs || []).map(n => {
+    const read = n.read_at ? '' : '<div class="perm-dot on"></div>';
+    return `<div class="data-card"><div class="main"><b>${esc(n.title)}</b><small>${esc(n.body || '')}<br>${read}</small></div>                <button class="icon-btn" onclick="storeMarkNotificationRead(${n.id})">${n.read_at ? 'خوانده شده' : 'خواندن'}</button></div>`;
+  }).join('');
+  openModal('اعلان‌ها', rows || '<div class="empty-state">هیچ اعلانی ثبت نشده است.</div>');
+}
+
+/* ---------- انتخاب/تغییر فروشگاه ---------- */
+function normalizeStoreCode(v) {
+  return String(v || '').trim().toLowerCase().replace(/\s+/g, '-');
+}
+/* ---------- نمایش وضعیت ---------- */
+function applyStoreUI() {
+  const bar = document.getElementById('storeAccountBar');
+  if (bar) {
+    const p = storeProfile || {};
+    const title = document.getElementById('storeAccountTitle');
+    const sub = document.getElementById('storeAccountSub');
+    const pill = document.getElementById('storeAccountPill');
+    bar.classList.toggle('online', storeNet.state === 'online');
+    bar.classList.toggle('offline', storeNet.state !== 'online');
+    if (title) title.textContent = db.settings.storeName || p.display_name || 'مدیریت فروشگاه';
+    let text = 'قطع ارتباط';
+    let dot = 'warn';
+    if (storeNet.state === 'syncing') { text = 'در حال همگام‌سازی…'; }
+    else if (storeNet.state === 'online') {
+      dot = 'on';
+      text = 'متصل · آخرین همگام‌سازی ' + (storeNet.lastSync ? faDateTime(storeNet.lastSync) : '—');
+    } else if (storeNet.error) { text = storeNet.error; }
+    if (sub) sub.innerHTML = '<span class="sync-dot ' + dot + '"></span>' + esc('کد ' + storeCodeValue() + ' · ' + text);
+    if (pill) pill.textContent = storeNet.state === 'online' ? 'متصل' : 'تلاش دوباره';
+  }
+  const ss = document.getElementById('storeSettingState');
+  if (ss) ss.textContent = (storeNet.state === 'online' ? 'متصل' : 'آفلاین') + ' ‹';
+}
+
+/* ---------- پنل وضعیت فروشگاه ---------- */
+function storeAccountPanel() {
+  const p = storeProfile || {};
+  const last = storeNet.lastSync ? faDateTime(storeNet.lastSync) : 'هنوز همگام‌سازی نشده';
+  const status = storeNet.state === 'online' ? 'متصل' : (storeNet.state === 'syncing' ? 'در حال همگام‌سازی' : 'قطع');
+  openModal('وضعیت فروشگاه',
+    '<div class="account-grid">' +
+      '<div class="account-cell"><small>فضای کاری</small><b>' + esc(db.settings.storeName || p.display_name || 'مدیریت فروشگاه') + '</b></div>' +
+      '<div class="account-cell"><small>کد فروشگاه</small><b dir="ltr">' + esc(storeCodeValue()) + '</b></div>' +
+      '<div class="account-cell"><small>وضعیت</small><b>' + status + '</b></div>' +
+      '<div class="account-cell"><small>آخرین همگام‌سازی</small><b>' + esc(last) + '</b></div>' +
+      '<div class="account-cell"><small>یوزرنیم (توکن)</small><b>' + esc(db.settings.tokenLabel || (db.settings.isMaster ? 'مدیر' : '—')) + '</b></div>' +
+      '<div class="account-cell"><small>آدرس سرور</small><b>' + esc(storeBase()) + '</b></div>' +
+      '<div class="account-cell"><small>توکن دسترسی</small><b>' + (storeToken() ? 'تنظیم شده' : 'تنظیم نشده') + '</b></div>' +
+    '</div>' +
+    '<p class="panel-hint">محصولات بین همه فروشگاه‌ها مشترک است؛ سری‌های انقضا، فیره و اضافه، مغایرت قیمت و ترانسفر مال هر فروشگاه جدا هستند. اطلاعات شخصی (یادآورها، کارهای شخصی و اهداف) روی همین دستگاه می‌ماند و رکوردهایی که آفلاین ثبت شده‌اند بعد از وصل شدن سرور باقی می‌مانند.</p>' +
+    '<div class="btn-row"><button class="btn" onclick="storeBootstrap()">همگام‌سازی الان</button></div>' +
+    '<div class="btn-row">' + (db.settings.isMaster ? '<button class="btn" onclick="openMasterOverview()">نمای فروشگاه‌ها</button>' : '') + '<button class="btn secondary" onclick="storeServerForm()">سرور و توکن</button></div>'
+  );
+}
+function storeServerForm() {
+  openModal('سرور و توکن',
+    field('آدرس API', 'server', db.settings.storeApiBase || STORE_API_BASE, 'text') +
+    field('توکن دسترسی', 'token', storeToken(), 'password') +
+    '<div id="tokenVerifyOut"></div>' +
+    '<p class="panel-hint">آدرس باید با https:// شروع شود. هر نفر توکن شخصی خودش را اینجا وارد می‌کند؛ توکن در هر درخواست به‌صورت <b>Authorization: Bearer</b> ارسال می‌شود. با «بررسی توکن» می‌بینی این توکن برای کدام فروشگاه صادر شده.</p>' +
+    '<div class="btn-row"><button class="btn" onclick="storeSaveServer()">ذخیره</button><button class="btn secondary" onclick="storeVerifyToken()">بررسی توکن</button><button class="btn secondary" onclick="openTokenAdmin()">مدیریت توکن‌ها</button></div>'
+  );
+}
+async function storeVerifyToken() {
+  const out = document.getElementById('tokenVerifyOut');
+  const input = document.querySelector('#modalBackdrop input[name="token"]');
+  const raw = ((input && input.value) || '').trim();
+  if (!raw) { if (out) out.innerHTML = '<p class="setting-note">اول توکن را وارد کن.</p>'; return; }
+  if (out) out.innerHTML = '<p class="setting-note">در حال بررسی توکن…</p>';
+  try {
+    const info = await storeHttp('GET', '/whoami', null, null, raw);
+    let msg;
+    if (info.kind === 'master') msg = 'این توکن، <b>توکن مدیر</b> است و به همه فروشگاهها دسترسی دارد.';
+    else if (info.kind === 'personal' && info.store) msg = 'این توکن برای فروشگاه <b>' + esc(info.store.name || info.store.code) + '</b> (' + esc(info.store.code) + ') صادر شده' + (info.label ? ' — ' + esc(info.label) : '') + '.';
+    else msg = 'توکن معتبر است.';
+    db.settings.isMaster = info.kind === 'master';
+    db.settings.tokenLabel = info.kind === 'personal' ? (info.label || '') : '';
+    saveDB();
+    if (out) out.innerHTML = '<p class="setting-note">' + msg + '</p>';
+  } catch (e) {
+    if (out) out.innerHTML = '<p class="setting-note">' + esc(storeErrorText(e)) + '</p>';
+  }
+}
+async function storeSaveServer() {
+  const f = formData();
+  let server = (f.server || '').trim().replace(/\/+$/, '');
+  if (server && !/^https?:\/\//i.test(server)) server = 'https://' + server;
+  if (!/^https:\/\//i.test(server) && !storeIsLocalServer(server)) { alert('آدرس باید با https:// شروع شود.'); return; }
+  db.settings.storeApiBase = server;
+  db.settings.storeToken = (f.token || '').trim();
+  saveDB();
+  closeModal();
+  applyTokenGate();
+  let msg = db.settings.storeToken ? 'توکن ذخیره شد؛ در حال اتصال…' : 'بدون توکن، فروشگاه قفل می‌ماند.';
+  db.settings.isMaster = false;
+  db.settings.tokenLabel = '';
+  if (db.settings.storeToken) {
+    try {
+      const info = await storeHttp('GET', '/whoami', null, null, db.settings.storeToken);
+      if (info.kind === 'master') { msg = 'توکن مدیر ذخیره شد؛ به همه فروشگاهها دسترسی داری.'; db.settings.isMaster = true; }
+      else if (info.kind === 'personal' && info.store) {
+        msg = 'توکن ذخیره شد؛ یوزرنیم «' + (info.label || 'بدون نام') + '» برای فروشگاه «' + (info.store.name || info.store.code) + '».';
+        db.settings.tokenLabel = info.label || '';
+      }
+    } catch (e) {}
+  }
+  saveDB();
+  storeToast(msg);
+  if (db.settings.storeToken) storeBootstrap({ silent: true });
+}
+
+/* ---------- نمای فروشگاه‌ها (فقط توکن مدیر) ---------- */
+async function openMasterOverview() {
+  openModal('نمای فروشگاه‌ها', '<p class="desc">در حال گرفتن فهرست فروشگاه‌ها…</p>');
+  try {
+    const data = await storeHttp('GET', '/stores/overview', null, null, storeToken());
+    const stores = data.stores || [];
+    const rows = stores.map(s => {
+      const admins = (s.admins || []).map(a => {
+        const used = a.last_used_at ? esc(String(a.last_used_at).slice(0, 16).replace('T', ' ')) : 'بدون استفاده';
+        return '<small>ادمین: ' + esc(a.label) + ' · آخرین استفاده: ' + used + '</small>';
+      }).join('') || '<small>ادمین فعالی ندارد</small>';
+      return '<div class="data-card lot-card"><div class="main"><b>' + esc(s.name || s.code) + '</b><small>کد ' + esc(s.code) + ' · ' + (s.admin_count ? fa(s.admin_count) + ' ادمین فعال' : 'بدون ادمین فعال') + '</small>' + admins + '</div></div>';
+    }).join('');
+    openModal('نمای فروشگاه‌ها (' + fa(stores.length) + ')',
+      (rows || empty('هنوز فروشگاهی ثبت نشده است.')) +
+      '<p class="setting-note">این فهرست فقط با توکن مدیر دیده میشود و فقط گزارش است؛ از همین‌جا به هیچ فروشگاهی وارد نمیشوی.</p>');
+  } catch (e) {
+    openModal('نمای فروشگاه‌ها', '<p class="desc">' + esc(storeErrorText(e)) + '</p><div class="btn-row"><button class="btn" onclick="closeModal()">باشه</button></div>');
+  }
+}
+
+/* ---------- مدیریت توکن‌ها (فقط با توکن مدیر) ---------- */
+function storeAdminApi(method, path, body) {
+  const idem = method === 'GET' ? null :
+    ('tk-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9));
+  return storeHttp(method, path, body, idem, String(db.settings.masterToken || '').trim());
+}
+async function openTokenAdmin() {
+  openModal('مدیریت توکن‌ها',
+    field('توکن مدیر', 'master', db.settings.masterToken || '', 'password') +
+    '<p class="panel-hint">توکن مدیر در فایل WSGI سرور در متغیر <b dir="ltr">REMINDER_API_TOKENS</b> تنظیم می‌شود. با آن می‌توانی برای هر نفر یک توکن شخصی صادر کنی و هر وقت خواستی لغوش کنی؛ صادق کردن اولین توکن، API را برای همه‌ی بدون‌توکن‌ها می‌بندد.</p>' +
+    '<div class="btn-row"><button class="btn" onclick="storeSaveMaster()">ذخیره و نمایش فهرست</button></div>' +
+    '<div id="tokenListWrap"></div>' +
+    '<div id="newTokResult"></div>'
+  );
+  if (String(db.settings.masterToken || '').trim()) await renderTokenList();
+}
+async function storeSaveMaster() {
+  db.settings.masterToken = (formData().master || '').trim();
+  saveDB();
+  closeModal();
+  await openTokenAdmin();
+  await renderTokenList();
+}
+async function renderTokenList() {
+  const wrap = document.getElementById('tokenListWrap'); if (!wrap) return;
+  let rows = '';
+  try {
+    const data = await storeAdminApi('GET', '/tokens');
+    rows = (data.tokens || []).map(t => {
+      const used = t.last_used_at ? ' · آخرین استفاده: ' + esc(String(t.last_used_at).slice(0, 16).replace('T', ' ')) : '';
+      return '<div class="data-card"><div class="main"><b>' + esc(t.label || 'بدون نام') + '</b><small>' + esc(t.store_code || 'همه فروشگاه‌ها') + ' · ' + (t.active ? 'فعال' : 'لغو شده') + used + '</small></div>' +
+        (t.active ? '<button class="icon-btn danger" onclick="storeRevokeToken(' + t.id + ')">لغو</button>' : '') + '</div>';
+    }).join('');
+  } catch (e) { rows = empty('فهرست خوانده نشد: ' + esc(storeErrorText(e))); }
+  let stores = [];
+  try { const sd = await storeAdminApi('GET', '/stores'); stores = sd.stores || []; } catch (e) {}
+  const storeOptions = '<option value="">— فروشگاهِ این توکن را انتخاب کن —</option>' +
+    stores.map(s => '<option value="' + esc(s.code) + '">' + esc(s.name || s.code) + ' (' + esc(s.code) + ')</option>').join('');
+  wrap.innerHTML =
+    '<div class="section-title">توکن‌های صادرشده</div>' + (rows || empty('هنوز توکنی صادر نشده است.')) +
+    '<div class="field"><label>یوزرنیم دارنده‌ی توکن</label><input id="newTokLabel" placeholder="مثلاً علی — شعبه مرکزی"></div>' +
+    '<div class="field"><label>فروشگاهِ این توکن (الزامی؛ دارنده فقط همین فروشگاه را می‌بیند)</label><select id="newTokStore">' + storeOptions + '</select></div>' +
+    '<div class="field"><label>یا کد یک فروشگاه تازه</label><input id="newTokStoreNew" dir="ltr" placeholder="مثلاً shop2600" autocomplete="off" spellcheck="false"></div>' +
+    '<div class="btn-row"><button class="btn" onclick="storeIssueToken()">صدور توکن جدید</button></div>';
+}
+async function storeIssueToken() {
+  const label = (document.getElementById('newTokLabel')?.value || '').trim();
+  const chosen = (document.getElementById('newTokStore')?.value || '').trim();
+  const fresh = normalizeStoreCode(document.getElementById('newTokStoreNew')?.value || '');
+  const store = fresh || chosen;
+  if (!store) { alert('فروشگاهِ این توکن را انتخاب کن.'); return; }
+  const out = document.getElementById('newTokResult'); if (!out) return;
+  try {
+    const r = await storeAdminApi('POST', '/tokens', { label: label, store_code: store });
+    await renderTokenList();
+    out.innerHTML = '<p class="setting-note">توکن جدید فقط همین یک‌بار نشان داده می‌شود؛ همان را به دارنده‌اش بده تا در «سرور و توکن» وارد کند. این توکن فقط برای فروشگاه <b dir="ltr">' + esc(store) + '</b> باز می‌شود:</p>' +
+      '<div class="data-card" dir="ltr"><b style="word-break:break-all">' + esc(r.token) + '</b></div>';
+  } catch (e) {
+    out.innerHTML = '<p class="setting-note">' + esc(storeErrorText(e)) + '</p>';
+  }
+}
+async function storeRevokeToken(id) {
+  try {
+    await storeAdminApi('DELETE', '/tokens/' + id);
+    const out = document.getElementById('newTokResult');
+    if (out) out.innerHTML = '';
+    await renderTokenList();
+    storeToast('توکن لغو شد؛ دارنده‌ی آن دیگر به سرور دسترسی ندارد.');
+  } catch (e) { storeToast(storeErrorText(e), true); }
+}
+
+/* ---------- اتصال عملیات موجود به سرور ---------- */
+
+const _baseSaveProduct = saveProduct;
+saveProduct = async function (id) {
+  const before = db.products.length;
+  _baseSaveProduct(id);
+  if (document.getElementById('modalBackdrop').classList.contains('show')) return;
+  const p = id ? db.products.find(x => x.id === id) : db.products[db.products.length - 1];
+  if (!p) return;
+  try {
+    if (p.serverId) {
+      await storeApi('PATCH', '/products/' + p.serverId,
+        { name: p.name, barcode: p.code || '', category: p.note || '', brand: p.brand || '', product_type: p.product_type || '' });
+    } else {
+      const created = await storeApi('POST', '/products',
+        { name: p.name, barcode: p.code || '', category: p.note || '', brand: p.brand || '', product_type: p.product_type || '' });
+      storeAdoptProduct(p, created && created.id);
+      saveDB();
+    }
+    await storeBootstrap({ silent: true });
+    storeToast('محصول در سرور ذخیره شد.');
+  } catch (e) {
+    if (!p.serverId && db.products.length > before) {
+      db.products = db.products.filter(x => x.id !== p.id);
+      saveDB();
+    }
+    storeToast(storeErrorText(e), true);
+  }
+};
+
+const _baseSaveLot = saveLot;
+saveLot = async function () {
+  const before = db.lots.length;
+  _baseSaveLot();
+  const added = db.lots.slice(before);
+  if (!added.length) return;
+  const product = db.products.find(p => p.id === added[0].productId);
+  if (!product) return;
+  try {
+    let pid = product.serverId;
+    if (!pid) {
+      const r = await storeApi('POST', '/products',
+        { name: product.name, barcode: product.code || '', category: product.note || '', brand: product.brand || '', product_type: product.product_type || '' });
+      pid = r.id;
+      storeAdoptProduct(product, pid);
+      saveDB();
+    }
+    for (const lot of added) {
+      await storeApi('POST', '/products/' + pid + '/batches',
+        { quantity: lot.qty, expiry_date: jalaliToISO(lot.date) });
+    }
+    const sentLots = added.map(a => a.id);
+    db.lots = db.lots.filter(x => !sentLots.includes(x.id));
+    saveDB();
+    await storeBootstrap({ silent: true });
+    storeToast(added.length > 1 ? 'تاریخ‌های انقضا در سرور ثبت شدند.' : 'سری انقضا در سرور ثبت شد.');
+  } catch (e) {
+    const ids = added.map(a => a.id);
+    db.lots = db.lots.filter(x => !ids.includes(x.id));
+    saveDB();
+    storeToast(storeErrorText(e), true);
+  }
+};
+
+const _baseSaveLedger = saveLedger;
+saveLedger = async function () {
+  const before = db.ledger.length;
+  _baseSaveLedger();
+  if (db.ledger.length === before) return;
+  const m = db.ledger[db.ledger.length - 1];
+  const p = db.products.find(x => x.id === m.productId);
+  if (!p || !p.serverId) {
+    storeToast('ابتدا محصول را در سرور ثبت کنید.', true);
+    return;
+  }
+  try {
+    await storeApi('POST', '/ledger', {
+      product_id: p.serverId, kind: m.type === 'plus' ? 'in' : 'out',
+      quantity: m.qty, note: m.note || '', moved_on: jalaliToISO(todayJalaliString())
+    });
+    db.ledger = db.ledger.filter(x => x.id !== m.id);
+    saveDB();
+    await storeBootstrap({ silent: true });
+    storeToast('عملیات انبار ثبت شد.');
+  } catch (e) {
+    db.ledger = db.ledger.filter(x => x.id !== m.id);
+    saveDB();
+    storeToast(storeErrorText(e), true);
+  }
+};
+
+const _baseSavePrice = savePrice;
+savePrice = async function () {
+  const before = db.prices.length;
+  _baseSavePrice();
+  if (db.prices.length === before) return;
+  const x = db.prices[0];
+  const p = db.products.find(y => y.id === x.productId);
+  if (!p || !p.serverId) {
+    storeToast('ابتدا محصول را در سرور ثبت کنید.', true);
+    return;
+  }
+  try {
+    await storeApi('POST', '/prices', {
+      product_id: p.serverId, shelf_price: x.shelf, cash_price: x.cash,
+      note: x.note || '', checked_on: jalaliToISO(todayJalaliString())
+    });
+    db.prices = db.prices.filter(y => y.id !== x.id);
+    saveDB();
+    await storeBootstrap({ silent: true });
+    storeToast('مغایرت قیمت ثبت شد.');
+  } catch (e) {
+    db.prices = db.prices.filter(y => y.id !== x.id);
+    saveDB();
+    storeToast(storeErrorText(e), true);
+  }
+};
+
+const _baseSaveTransfer = saveTransfer;
+saveTransfer = async function () {
+  const before = (db.transfers || []).length;
+  _baseSaveTransfer();
+  const rows = db.transfers || [];
+  if (rows.length === before) return;
+  const t = rows[rows.length - 1];
+  const p = db.products.find(x => x.id === t.productId);
+  if (!p) return;
+  try {
+    let pid = p.serverId;
+    if (!pid) {
+      const r = await storeApi('POST', '/products',
+        { name: p.name, barcode: p.code || '', category: p.note || '' });
+      pid = r.id;
+      storeAdoptProduct(p, pid);
+      saveDB();
+    }
+    await storeApi('POST', '/transfers', {
+      product_id: pid, kind: t.kind, quantity: t.qty,
+      branch_no: t.branchNo || '', transfer_date: jalaliToISO(t.date)
+    });
+    db.transfers = (db.transfers || []).filter(x => x.id !== t.id);
+    saveDB();
+    await storeBootstrap({ silent: true });
+    storeToast('ترانسفر در سرور ثبت شد.');
+  } catch (e) {
+    db.transfers = (db.transfers || []).filter(x => x.id !== t.id);
+    saveDB();
+    storeToast(storeErrorText(e), true);
+  }
+};
+
+const _baseDeleteTransfer = deleteTransfer;
+deleteTransfer = async function (id) {
+  const item = (db.transfers || []).find(x => x.id === id);
+  _baseDeleteTransfer(id);
+  if (!item || (db.transfers || []).some(x => x.id === id)) return; // cancelled
+  if (item.serverId) {
+    try {
+      await storeApi('DELETE', '/transfers/' + item.serverId);
+      await storeBootstrap({ silent: true });
+      storeToast('ترانسفر از سرور حذف شد.');
+    } catch (e) { storeToast(storeErrorText(e), true); }
+  }
+};
+
+async function priceApprove(cid) {
+  try {
+    await storeApi('PATCH', `/prices/${cid}/approve`);
+    await storeBootstrap({ silent: true });
+    const p = db.prices.find(x => x.serverId == cid);
+    if (p) log('تایید مغایرت قیمت', p.productName);
+    storeToast('مغایرت قیمت تایید شد.');
+  } catch (e) { storeToast(storeErrorText(e), true); }
+}
+async function priceReject(cid) {
+  try {
+    await storeApi('PATCH', `/prices/${cid}/reject`);
+    await storeBootstrap({ silent: true });
+    const p = db.prices.find(x => x.serverId == cid);
+    if (p) log('رد مغایرت قیمت', p.productName);
+    storeToast('مغایرت قیمت رد شد.');
+  } catch (e) { storeToast(storeErrorText(e), true); }
+}
+
+const _baseRemoveItem = removeItem;
+removeItem = async function (type, id) {
+  const item = (db[type] || []).find(x => x.id === id);
+  _baseRemoveItem(type, id);
+  if ((db[type] || []).some(x => x.id === id)) return; // cancelled
+  if (!item) return;
+  try {
+    if (type === 'products' && item.serverId) await storeApi('DELETE', '/products/' + item.serverId);
+    else if (type === 'lots' && item.serverBatchId) await storeApi('DELETE', '/batches/' + item.serverBatchId);
+    else if (type === 'ledger' && item.serverId) await storeApi('DELETE', '/ledger/' + item.serverId);
+    else if (type === 'prices' && item.serverId) await storeApi('DELETE', '/prices/' + item.serverId);
+    else return;
+    await storeBootstrap({ silent: true });
+    storeToast('از سرور حذف شد.');
+  } catch (e) {
+    storeToast(storeErrorText(e), true);
+    storeBootstrap({ silent: true });
+  }
+};
+
+const _baseClosePrice = closePrice;
+closePrice = async function (id) {
+  const x = db.prices.find(y => y.id === id);
+  if (!x) return;
+  if (!x.serverId) return _baseClosePrice(id);
+  try {
+    await storeApi('PATCH', '/prices/' + x.serverId, { status: priceStatusKey(x.status) === 'open' ? 'closed' : 'open' });
+    await storeBootstrap({ silent: true });
+  } catch (e) { storeToast(storeErrorText(e), true); }
+};
+
+const _baseOpenProductForm = openProductForm;
+openProductForm = function (id) {
+  _baseOpenProductForm(id);
+};
+
+const _baseRenderProducts = renderProducts;
+renderProducts = function () {
+  _baseRenderProducts();
+};
+const _baseRenderLots = renderLots;
+renderLots = function () {
+  _baseRenderLots();
+};
+const _baseRenderPrices = renderPrices;
+renderPrices = function () {
+  _baseRenderPrices();
+};
+const _baseRenderProfile = renderProfile;
+renderProfile = function () {
+  _baseRenderProfile();
+  const p = storeProfile || {};
+  const n = document.querySelector('.profile-name');
+  if (n) n.textContent = p.display_name || 'مدیریت فروشگاه';
+};
+const _baseRenderAll = renderAll;
+renderAll = function () {
+  _baseRenderAll();
+  applyStoreUI();
+};
+const _baseSettingAction = settingAction;
+settingAction = function (s) {
+  if (s === 'store-account') { storeAccountPanel(); return; }
+  _baseSettingAction(s);
+};
+
+/* ---------- شروع ---------- */
+(function storeInit() {
+  applyStoreUI();
+  /* با توکن شخصی، فروشگاه را خود سرور از روی توکن تشخیص می‌دهد؛ حتی اگر کد
+     فروشگاه قبلی چیز دیگری باشد، همگام‌سازی روی فروشگاهِ توکن می‌افتد. */
+  if (storeToken()) { storeStart(); return; }
+  /* بدون توکن نه اتصالی می‌زنیم و نه فرم کد فروشگاه باز می‌کنیم؛ دروازه‌ی
+     توکن روی صفحه است و بعد از ثبت توکن، سرور فروشگاه را تعیین می‌کند. */
+  applyTokenGate();
+})();
+renderAll();
+syncNotifications();
+
+</script>
+</body>
+</html>

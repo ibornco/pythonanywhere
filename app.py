@@ -119,6 +119,14 @@ def logout():
 def index():
     return render_template("index.html", username=session.get("username"))
 
+@app.route("/app")
+def web_app():
+    """The same store UI the Android WebView loads, served for iPhone browsers."""
+    response = send_from_directory(os.path.join(app.static_folder, "webapp"), "index.html")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.route("/service-worker.js")
 @login_required
 def service_worker():
