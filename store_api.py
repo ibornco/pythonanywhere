@@ -8,7 +8,7 @@ import hashlib, secrets
 import sqlite3, os, re
 
 store_api = Blueprint('store_api', __name__, url_prefix='/api/v1')
-API_VERSION = '3.0.8'
+API_VERSION = '3.0.9'
 CORS_HEADERS = 'Content-Type, Authorization, X-Idempotency-Key, X-Store-Code, X-Store-Name'
 DEFAULT_STORE_CODE = 'iborn'
 STORE_CODE_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
@@ -145,6 +145,21 @@ def init_store_db():
         CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at DESC);
         CREATE INDEX IF NOT EXISTS idx_notifications_unread ON notifications(user_id, read_at) WHERE read_at IS NULL;
         ''')
+        # Direct access requests (3.0.9): a person asks from the token gate with
+        # a username and store code; the manager approves, and the raw key is
+        # held only until the requester's app claims it.
+        c.executescript('''
+        CREATE TABLE IF NOT EXISTS access_requests(
+          id TEXT PRIMARY KEY, label TEXT NOT NULL DEFAULT '', store_code TEXT NOT NULL,
+          status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected','claimed')),
+          token_hash TEXT DEFAULT '', token_plain TEXT DEFAULT '',
+          created_at TEXT DEFAULT CURRENT_TIMESTAMP, decided_at TEXT);
+        CREATE INDEX IF NOT EXISTS idx_access_requests_status ON access_requests(status, created_at DESC);
+        ''')
+        # Audit rows record which access key (username) made the change (3.0.9).
+        au_cols = [row['name'] for row in c.execute('PRAGMA table_info(audit_log)').fetchall()]
+        if 'actor' not in au_cols:
+            c.execute("ALTER TABLE audit_log ADD COLUMN actor TEXT DEFAULT ''")
         # Multi-store support: every data row belongs to a store workspace.
         default_code = os.environ.get('REMINDER_DEFAULT_STORE_CODE', DEFAULT_STORE_CODE).strip().lower()
         if not STORE_CODE_RE.match(default_code):
@@ -338,6 +353,7 @@ def auth():
             bearer = bearer_token()
             personal = lookup_personal_token(bearer) if bearer else None
             if personal:
+                request.token_label = (personal['label'] or '').strip() or 'store'
                 if personal['store_id']:
                     request.store = resolve_store_by_id(personal['store_id'])
                     if not request.store:
@@ -357,6 +373,7 @@ def auth():
                 if bearer in masters:
                     request.store = resolve_store()
                     request.store_user = default_store_user()
+                    request.token_label = 'manager'
                     return fn(*args, **kwargs)
                 return jsonify(error='unauthorized'), 401
             with connect() as c:
@@ -367,6 +384,7 @@ def auth():
                 return jsonify(error='unauthorized'), 401
             request.store = resolve_store()
             request.store_user = default_store_user()
+            request.token_label = 'shared'
             return fn(*args, **kwargs)
         return wrapped
     return deco
@@ -390,7 +408,8 @@ def master_only():
 def tokens_list():
     with connect() as c:
         rows = c.execute('''SELECT t.id,t.label,t.active,t.created_at,t.last_used_at,s.code store_code
-          FROM api_tokens t LEFT JOIN stores s ON s.id=t.store_id ORDER BY t.id DESC''').fetchall()
+          FROM api_tokens t LEFT JOIN stores s ON s.id=t.store_id
+          WHERE t.active=1 ORDER BY t.id DESC''').fetchall()
     return jsonify(tokens=[dict(x) for x in rows])
 
 
@@ -454,9 +473,10 @@ def tokens_revoke(tid):
 
 
 def audit(c, user_id, action, detail=''):
+    actor = str(getattr(request, 'token_label', '') or '')
     try:
-        c.execute('INSERT INTO audit_log(store_id,user_id,action,detail) VALUES(?,?,?,?)',
-                  (store_id(), user_id, action, str(detail)[:500]))
+        c.execute('INSERT INTO audit_log(store_id,user_id,action,detail,actor) VALUES(?,?,?,?,?)',
+                  (store_id(), user_id, action, str(detail)[:500], actor[:80]))
     except Exception:
         current_app.logger.exception('Could not write audit log')
 
@@ -944,11 +964,114 @@ def history_get():
         limit = 150
     u = request.store_user
     with connect() as c:
-        rows = c.execute('''SELECT a.id,a.action,a.detail,a.created_at,u.display_name
+        rows = c.execute('''SELECT a.id,a.action,a.detail,a.created_at,a.actor,u.display_name
           FROM audit_log a LEFT JOIN users u ON u.id=a.user_id
           WHERE a.store_id=?
           ORDER BY a.id DESC LIMIT ?''', (store_id(), limit)).fetchall()
     return jsonify(history=[dict(x) for x in rows])
+
+
+def request_status_payload(row, include_token=False):
+    out = {'id': row['id'], 'label': row['label'], 'store_code': row['store_code'],
+           'status': row['status'], 'created_at': row['created_at'], 'decided_at': row['decided_at']}
+    # The raw key leaves the server exactly once, to the requester, after approval.
+    if include_token and row['status'] == 'approved' and row['token_plain']:
+        out['token'] = row['token_plain']
+    return out
+
+
+@store_api.post('/access-requests')
+def access_request_create():
+    """No token needed: this is the gate itself. It only queues a request."""
+    b = request.get_json(silent=True) or {}
+    label = str(b.get('label', '')).strip()[:80]
+    code = normalize_store_code(b.get('store_code', ''))
+    if not label:
+        return jsonify(error='label_required'), 400
+    if not code:
+        return jsonify(error='store_required'), 400
+    rid = secrets.token_urlsafe(16)
+    with connect() as c:
+        pending = c.execute("SELECT COUNT(*) n FROM access_requests WHERE status='pending'").fetchone()['n']
+        if pending >= 100:
+            return jsonify(error='too_many_requests'), 429
+        twin = c.execute("SELECT id FROM access_requests WHERE status='pending' AND lower(label)=lower(?) AND store_code=?",
+                         (label, code)).fetchone()
+        if twin:
+            return jsonify(ok=True, id=twin['id'], status='pending', duplicate=True), 200
+        c.execute('INSERT INTO access_requests(id,label,store_code) VALUES(?,?,?)', (rid, label, code))
+    return jsonify(ok=True, id=rid, status='pending'), 201
+
+
+@store_api.get('/access-requests')
+@master_only()
+def access_requests_list():
+    with connect() as c:
+        rows = c.execute('SELECT * FROM access_requests ORDER BY created_at DESC,id DESC LIMIT 200').fetchall()
+    return jsonify(requests=[request_status_payload(r) for r in rows])
+
+
+@store_api.get('/access-requests/<rid>')
+def access_request_get(rid):
+    """Polled by the requester while the gate is open."""
+    with connect() as c:
+        row = c.execute('SELECT * FROM access_requests WHERE id=?', (rid,)).fetchone()
+    if not row:
+        return jsonify(error='not_found'), 404
+    return jsonify(request_status_payload(row, include_token=True))
+
+
+@store_api.post('/access-requests/<rid>/claim')
+def access_request_claim(rid):
+    """The requester's app got the key; wipe the raw copy from the server."""
+    with connect() as c:
+        row = c.execute('SELECT status FROM access_requests WHERE id=?', (rid,)).fetchone()
+        if not row:
+            return jsonify(error='not_found'), 404
+        if row['status'] == 'approved':
+            c.execute("UPDATE access_requests SET status='claimed',token_plain='',decided_at=CURRENT_TIMESTAMP WHERE id=?",
+                      (rid,))
+    return jsonify(ok=True)
+
+
+@store_api.post('/access-requests/<rid>/approve')
+@master_only()
+def access_request_approve(rid):
+    raw = secrets.token_urlsafe(24)
+    with connect() as c:
+        row = c.execute('SELECT * FROM access_requests WHERE id=?', (rid,)).fetchone()
+        if not row:
+            return jsonify(error='not_found'), 404
+        if row['status'] != 'pending':
+            return jsonify(error='invalid_status'), 400
+        sid = c.execute('SELECT id FROM stores WHERE code=?', (row['store_code'],)).fetchone()
+        sid = sid['id'] if sid else c.execute('INSERT INTO stores(code,name) VALUES(?,?)',
+                                              (row['store_code'], row['store_code'])).lastrowid
+        c.execute('INSERT INTO api_tokens(label,token_hash,store_id) VALUES(?,?,?)',
+                  (row['label'], token_fingerprint(raw), sid))
+        c.execute("UPDATE access_requests SET status='approved',token_hash=?,token_plain=?,decided_at=CURRENT_TIMESTAMP WHERE id=?",
+                  (token_fingerprint(raw), raw, rid))
+        try:
+            c.execute('INSERT INTO audit_log(store_id,user_id,action,detail,actor) VALUES(?,?,?,?,?)',
+                      (sid, None, 'access_request_approve',
+                       'rid=%s label=%s store=%s' % (rid, row['label'], row['store_code']), 'manager'))
+        except Exception:
+            current_app.logger.exception('Could not write audit log')
+    return jsonify(ok=True, id=rid, label=row['label'], store_code=row['store_code'], token=raw), 201
+
+
+@store_api.post('/access-requests/<rid>/reject')
+@master_only()
+def access_request_reject(rid):
+    with connect() as c:
+        row = c.execute('SELECT status FROM access_requests WHERE id=?', (rid,)).fetchone()
+        if not row:
+            return jsonify(error='not_found'), 404
+        if row['status'] != 'pending':
+            return jsonify(error='invalid_status'), 400
+        c.execute("UPDATE access_requests SET status='rejected',token_plain='',decided_at=CURRENT_TIMESTAMP WHERE id=?",
+                  (rid,))
+    return jsonify(ok=True)
 
 
 def register_store_api(app):

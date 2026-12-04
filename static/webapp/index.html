@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reminder">
 <title>Reminder</title>
-<style>
+<!-- Legacy Persian RTL stylesheet kept for reference; disabled via media query. -->
+<style media="not all">
 :root{
  --bg:#0b100f;--panel:#19231f;--panel2:#23322a;
  --mint:#c5f4a9;--green:#83bd83;--text:#edf3ed;
@@ -748,6 +749,788 @@ body.light .setup-logo{background:linear-gradient(145deg,#e7f4e8,#c6dfc9);border
 body.light .setup-logo .ico-svg{color:#1f6a37}
 body.light .token-gate{background:radial-gradient(ellipse at 80% 0%,#d8ecda 0,transparent 42%),#eef6ef}
 body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9f3ea);border-color:#c8dbcc}
+
+/* Refreshed product UI: clear sections, lightweight surfaces, responsive workspace. */
+:root{--bg:#0b1210;--panel:#151f1a;--panel2:#1b2921;--mint:#b9ef9b;--green:#83bd83;--text:#edf4ee;--muted:#9aa99f;--line:#2b3d32;--red:#f07878;--orange:#efb15f;--blue:#91b7ef}
+body{background:#080d0b;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;direction:ltr}
+.app{width:min(100%,1440px);max-width:none;min-height:100dvh;margin:0 auto;padding:0 0 0 0;overflow:visible;display:grid;grid-template-columns:224px minmax(0,1fr);grid-template-rows:74px 1fr;background:#0c1310;box-shadow:0 0 70px #0005;direction:ltr}
+.app-glow{display:none}
+.header{grid-column:2;grid-row:1;position:sticky;top:0;z-index:25;min-height:74px;padding:13px 30px;background:#0e1712;border-bottom:1px solid #26362c;direction:ltr}
+.brand{font-size:18px;letter-spacing:-.03em;font-weight:800;color:#f0f6f1}
+.brand span{color:var(--mint)}
+.sub{font-size:11px;color:#91a298;margin-top:4px}
+.header-avatar{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:var(--mint);background:#1a2a20;border:1px solid #344b39}
+.header-avatar .ico-svg{width:19px;height:19px}
+.content{grid-column:2;grid-row:2;width:100%;max-width:1080px;justify-self:center;padding:20px 30px 36px;direction:ltr}
+.page{animation:pageIn .22s ease both}
+h2{font-size:27px;letter-spacing:-.035em;margin:6px 0 5px;font-weight:780}
+.desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:22px}
+.section-title{font-size:14px;letter-spacing:-.01em;margin:25px 2px 12px;color:#e5eee7}
+.section-title small{font-size:11px;color:var(--muted)}
+.hero{border:1px solid #3d6846;border-radius:21px;padding:22px;background:linear-gradient(120deg,#1c3826,#12251a 72%);box-shadow:0 14px 34px #0003;margin-bottom:18px}
+.hero:after{display:none}.hero small{font-size:11px;color:#c3d7c4}.hero strong{font-size:25px;color:#d4ffb6;margin:9px 0 5px}.hero p{font-size:13px;color:#b6c7ba}
+.card,.rowcard,.data-card,.setting-group,.calendar,.detail-box{background:#141e19;border:1px solid #2c3d33;box-shadow:0 8px 22px #0002;}
+.card{border-radius:18px}.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:16px;min-height:128px}.stat strong{font-size:25px;color:#d6fabb}.stat small{font-size:11px}.stat .symbol{margin-bottom:13px}
+.store-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.store-card{min-height:154px;padding:17px;border-radius:18px;background:#141e19;border:1px solid #2c3d33;box-shadow:0 8px 22px #0002}.store-card .ico{width:42px;height:42px;margin-bottom:17px;border-radius:13px;background:#203529;border:1px solid #38533c;box-shadow:none}.store-card b{font-size:13px}.store-card small{font-size:11px;line-height:1.5;color:#9aaa9f}.store-card .card-arrow{left:auto;right:14px;top:14px}
+.personal-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.personal-card{min-height:145px;border-radius:18px;background:#172331;border:1px solid #2c3e56;box-shadow:0 8px 22px #0002}.personal-card .ico{box-shadow:none}.profile-cover{background:linear-gradient(130deg,#1a3224,#132319);border:1px solid #355a3b;box-shadow:none}.profile-photo{box-shadow:none}.setting-group{border-radius:17px;padding:4px 16px}.setting-row{min-height:65px}.setting-icon{background:#203529;border-radius:11px}.profile-list{background:#141e19}.profile-action .end,.setting-end{margin-left:auto;margin-right:0}
+.data-list{gap:10px}.data-card{border-radius:14px;padding:14px}.data-card b{font-size:13px}.data-card small{font-size:11px;line-height:1.65}.lot-actions{margin-top:10px}.icon-btn{padding:8px 11px;border-radius:10px;background:#1d2d23;border-color:#3b5741;color:#e3f0e4}.btn{border-radius:12px;box-shadow:none;font-size:12px}.btn:after{display:none}.btn.ghost{background:#18241d;border-color:#33463a}.field input,.field select,.field textarea{border-radius:11px;background:#0e1712;border-color:#31463a;box-shadow:none;font-size:13px}.field label{font-size:12px}.modal{background:#121b16;border:1px solid #304638;border-radius:22px;box-shadow:0 20px 60px #0008}.modal-backdrop{align-items:center}.modal-close{background:#23372a}.main-nav{grid-column:1;grid-row:1/3;position:sticky;top:0;left:auto;transform:none;width:auto;height:100dvh;padding:22px 13px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;background:#101914;border:0;border-right:1px solid #26362c;border-radius:0;box-shadow:none;direction:ltr}
+.main-nav:before{content:"REMINDER";display:block;margin:8px 12px 30px;font-size:16px;font-weight:900;letter-spacing:.12em;color:#eaf2eb}
+.nav-btn{flex:0 0 auto;min-height:49px;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px;border-radius:12px;color:#95a59a;text-align:left}
+.nav-btn svg{width:20px;height:20px}.nav-btn span{font-size:12px;font-weight:650}.nav-btn.active{color:#e7ffdc;background:#203629;transform:none;box-shadow:inset 0 0 0 1px #35593d}.nav-btn.active svg{filter:none}
+.net-status{position:fixed;top:17px;right:max(20px,calc((100vw - 1440px)/2 + 25px));z-index:110;border-radius:999px;padding:7px 11px;background:#14221a;border-color:#304937;color:#cfe6cf;backdrop-filter:none}
+.net-badge{top:19px;right:max(190px,calc((100vw - 1440px)/2 + 195px));width:27px;height:27px}
+.back{color:var(--mint)}.main-nav .nav-btn:active{transform:scale(.98)}.store-account{border-radius:14px;background:#141f18;border-color:#2d4434;box-shadow:none}.store-alert{border-radius:15px}.calendar{border-radius:18px}.day{border-radius:10px}.day.selected{outline-offset:1px}.empty-state{border-radius:13px}.picker{background:#121b16;border-color:#304638}.picker-fade{background:linear-gradient(180deg,#121b16f5 0,transparent 36%,transparent 64%,#121b16f5 100%)}
+body.light{--bg:#f3f6f2;--panel:#fff;--panel2:#e9f0ea;--text:#18251c;--muted:#64756a;--line:#d8e3da;--mint:#337a47;color:#18251c;background:#e8eee9}
+body.light .app{background:#f3f6f2;box-shadow:none}body.light .header{background:#fff;border-color:#e2e9e2}body.light .brand{color:#17291c}body.light .sub{color:#66776b}body.light .main-nav{background:#fff;border-color:#e0e8e1}body.light .main-nav:before{color:#183522}body.light .content{color:#18251c}body.light .section-title{color:#24392a}body.light .hero{background:linear-gradient(120deg,#e0f0e1,#d0e8d3);border-color:#b7d3bb;box-shadow:0 12px 28px #24412c12}body.light .hero small,body.light .hero p{color:#49624e}body.light .hero strong{color:#18552d;text-shadow:none}body.light .card,body.light .rowcard,body.light .data-card,body.light .setting-group,body.light .calendar,body.light .detail-box,body.light .profile-list{background:#fff;border-color:#e0e8e1;box-shadow:0 7px 20px #24412c0c}body.light .stat strong{color:#226237}body.light .store-card{background:#fff;border-color:#e0e8e1;box-shadow:0 7px 20px #24412c0c}body.light .store-card small{color:#607267}body.light .store-card .ico,body.light .setting-icon,body.light .profile-action .ico{background:#e7f2e8;border-color:#d2e5d4;color:#337a47}body.light .personal-card{background:#fff;border-color:#dce5f0;box-shadow:0 7px 20px #263a5a0d}body.light .personal-card small{color:#63728a}body.light .profile-cover{background:linear-gradient(130deg,#e0f0e1,#cfe6d2);border-color:#bfd8c3}body.light .profile-name{color:#183522}body.light .profile-role,body.light .verified{color:#45664d}body.light .info-cell{background:#ffffffb8;border-color:#d3e2d5}body.light .profile-action,body.light .setting-row{border-color:#e5ece6}body.light .setting-text small,body.light .profile-action small{color:#697a6e}body.light .setting-end,body.light .profile-action .end{color:#617568}body.light .store-account{background:#fff;border-color:#dce7de;box-shadow:0 6px 16px #24412c0a}body.light .store-account-text small{color:#63756a}body.light .store-alert{background:#fff5e7;border-color:#ead6b8}body.light .store-alert small{color:#806b4f}body.light .field input,body.light .field select,body.light .field textarea{background:#fff;color:#18251c;border-color:#d5e1d7;box-shadow:none}body.light .field label{color:#52685a}body.light .btn{background:#327648;border-color:#327648;color:#fff;box-shadow:0 5px 12px #32764824}body.light .btn.secondary{background:#e5f0e7;border-color:#cde0d0;color:#235b34;box-shadow:none}body.light .btn.ghost{background:#f4f7f4;border-color:#dce6de;color:#33483a}body.light .icon-btn{background:#eff5f0;border-color:#d2e2d4;color:#2c5c37;box-shadow:none}body.light .icon-btn.danger{background:#fff0ee;border-color:#efd0ca;color:#9b3c34}body.light .main-nav .nav-btn{color:#607367}body.light .main-nav .nav-btn.active{background:#e7f2e8;color:#205b32;box-shadow:inset 0 0 0 1px #d4e6d6}body.light .main-nav .nav-btn.active svg{filter:none}body.light .main-nav{box-shadow:none}body.light .net-status{background:#fff;color:#315a39;border-color:#d8e5da;box-shadow:0 4px 12px #24412c10}body.light .modal{background:#fff;border-color:#dce7de}body.light .modal-close{background:#e8f1e9;color:#294431}body.light .picker{background:#fff;border-color:#d7e4da}body.light .picker-fade{background:linear-gradient(180deg,#ffffffee 0,transparent 36%,transparent 64%,#ffffffee 100%)}body.light .picker-item{color:#6b7e70}body.light .picker-item.on{color:#205b32;text-shadow:none}body.light .picker-preview{background:#e8f3e9;color:#255d35;border-color:#cfe1d2}body.light .empty-state{color:#697a6e}body.light .back{color:#327648}
+@media(max-width:980px){.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.personal-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body{background:#0b1210}.app{display:block;max-width:460px;min-height:100dvh;padding-bottom:92px;overflow:hidden;box-shadow:none;background:#0c1310}.header{position:relative;top:auto;min-height:76px;padding:17px 18px 13px;border-bottom:0;background:transparent}.content{display:block;padding:6px 16px 28px;max-width:none}.main-nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:0;top:auto;width:min(460px,100%);height:auto;padding:8px 7px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:row;align-items:center;justify-content:space-around;gap:2px;background:rgba(16,25,20,.97);border:1px solid #2a3c30;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 28px #0005;backdrop-filter:blur(18px)}.main-nav:before{display:none}.nav-btn{flex:1;min-width:0;min-height:52px;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:6px 1px;border-radius:12px}.nav-btn svg{width:20px;height:20px}.nav-btn span{font-size:9px;white-space:nowrap}.nav-btn.active{transform:translateY(-2px)}.net-status{top:12px;right:12px;padding:6px 9px;font-size:9px}.net-badge{top:13px;right:105px}.header-avatar{margin-left:auto;margin-right:92px;width:34px;height:34px}.hero{padding:18px}.hero strong{font-size:22px}.stat{min-height:116px;padding:14px}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.store-card{min-height:142px;padding:14px}.personal-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.modal-backdrop{align-items:flex-end;padding:10px}.modal{max-height:88dvh;border-radius:22px 22px 16px 16px}.token-gate{padding:18px}.app-glow{display:none}}
+@media(max-width:360px){.content{padding-left:13px;padding-right:13px}.nav-btn span{font-size:8px}.store-card{min-height:132px}.day{height:37px}}
+@media(prefers-reduced-motion:reduce){.page,.page.entering *,.app-glow i{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ================= Reminder — Aurora Glass (English LTR) ================= */
+:root{
+  --bg:#0b0e12;--ink:#eef3ef;--muted:#93a39a;
+  --lime:#c6f24e;--emerald:#17c07a;--violet:#8b7bff;--amber:#f2a83b;--red:#ff6b6b;--sky:#78beff;
+  /* legacy variable names still referenced by inline styles */
+  --mint:#c6f24e;--green:#17c07a;--text:#eef3ef;--orange:#f2a83b;
+  --surface:rgba(255,255,255,.09);--surface-2:rgba(255,255,255,.15);
+  --line:rgba(255,255,255,.18);--input:rgba(0,0,0,.35);--input-line:rgba(255,255,255,.14);
+  --ok-text:#7ff0bd;--warn-text:#ffd39a;--bad-text:#ffb1b1;--info-text:#a8d4ff;--violet-text:#c3baff;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 38px -18px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font-family:-apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+  display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[onclick]:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.app{position:relative;width:100%;max-width:430px;min-height:100dvh;background:var(--bg);
+  overflow:hidden;isolation:isolate;padding-bottom:118px}
+/* ---------- aurora background ---------- */
+.app-glow{position:absolute;inset:-22%;z-index:0;pointer-events:none}
+.app-glow i{position:absolute;border-radius:50%;will-change:transform}
+.app-glow .g1{width:80%;height:46%;top:-6%;right:-18%;
+  background:radial-gradient(closest-side,rgba(23,192,122,.30),transparent 72%);
+  animation:drift1 11s ease-in-out infinite alternate}
+.app-glow .g2{width:64%;height:40%;top:8%;left:-20%;
+  background:radial-gradient(closest-side,rgba(139,123,255,.24),transparent 72%);
+  animation:drift2 14s ease-in-out infinite alternate}
+.app-glow .g3{width:52%;height:34%;top:40%;right:-14%;
+  background:radial-gradient(closest-side,rgba(198,242,78,.13),transparent 74%);
+  animation:drift3 16s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-12%,12%,0) scale(1.28)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14%,-11%,0) scale(1.2)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-12%,-9%,0) scale(1.22)}}
+/* ---------- liquid glass surfaces ---------- */
+.card,.rowcard,.data-card,.stat,.store-card,.personal-card,.setting-group,
+.calendar,.detail-box,.profile-list,.store-account,.modal,.picker,.setup-card,.timeline{
+  position:relative;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 58%,rgba(255,255,255,.06)),
+    var(--surface);
+  border:1px solid rgba(255,255,255,.17);border-radius:22px;
+  backdrop-filter:blur(30px) saturate(180%) brightness(1.06);
+  -webkit-backdrop-filter:blur(30px) saturate(180%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 -1px 0 rgba(255,255,255,.05),
+    0 20px 46px -22px rgba(0,0,0,.6)}
+.card{border-radius:18px}
+/* ---------- header ---------- */
+.header{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:18px 16px 4px}
+.header>div:first-child{margin-right:auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.01em}
+.brand::before{content:"R";width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--lime),var(--emerald));color:#0b0e12;
+  font-size:16px;font-weight:900;box-shadow:0 0 26px -8px rgba(198,242,78,.6)}
+.brand span{color:var(--lime)}
+.sub{font-size:11px;color:var(--muted);margin-top:3px}
+.header-avatar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  color:var(--lime);background:var(--surface);border:1px solid var(--line)}
+.header-avatar .ico-svg{width:18px;height:18px}
+.net-badge{display:none;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;
+  border-radius:999px;font-size:10px;font-weight:800;color:#0b0e12;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--lime),var(--emerald))}
+.net-badge.show{display:flex}
+.net-status{position:relative;z-index:1;display:flex;align-items:center;gap:8px;width:fit-content;
+  margin:10px 16px 0;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:700;
+  color:var(--muted);background:var(--surface);border:1px solid var(--line)}
+.net-status .dot{width:8px;height:8px;border-radius:50%}
+.net-status.on .dot{background:var(--emerald);box-shadow:0 0 10px var(--emerald)}
+.net-status.warn .dot{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.net-status.off .dot{background:#5a6660}
+.net-status.hidden{display:none}
+/* ---------- content & pages ---------- */
+.content{position:relative;z-index:1;padding:10px 16px 30px}
+.page{display:none;animation:pageIn .4s cubic-bezier(.22,1.2,.36,1) both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.page.entering .card,.page.entering .data-card,.page.entering .stat,.page.entering .store-card,
+.page.entering .personal-card,.page.entering .setting-group,.page.entering .rowcard{
+  animation:rise .38s cubic-bezier(.22,1.2,.36,1) both}
+.page.entering .card:nth-child(2),.page.entering .data-card:nth-child(2),.page.entering .stat:nth-child(2),
+.page.entering .store-card:nth-child(2),.page.entering .personal-card:nth-child(2){animation-delay:.04s}
+.page.entering .card:nth-child(3),.page.entering .data-card:nth-child(3),.page.entering .stat:nth-child(3),
+.page.entering .store-card:nth-child(3),.page.entering .personal-card:nth-child(3){animation-delay:.08s}
+.page.entering .card:nth-child(4),.page.entering .data-card:nth-child(4),.page.entering .stat:nth-child(4),
+.page.entering .store-card:nth-child(4),.page.entering .personal-card:nth-child(4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+h2{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:10px 0 5px}
+.desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12px;font-weight:800;letter-spacing:.05em;margin:20px 2px 10px}
+.section-title small{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.muted{font-size:11px;color:var(--muted);margin-top:5px}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:18px;border-radius:22px;margin-bottom:6px;
+  background:linear-gradient(122deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 45%),
+    linear-gradient(135deg,rgba(23,192,122,.28),rgba(11,14,18,.4) 72%);
+  border:1px solid rgba(23,192,122,.35);box-shadow:var(--shadow)}
+.hero:after{display:none}
+.hero small{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.hero strong{display:block;font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--lime);margin:10px 0 6px}
+.hero p{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0}
+/* ---------- stats ---------- */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{padding:15px;min-height:108px}
+.stat strong{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat small{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.stat .symbol{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px;
+  color:var(--ok-text);background:rgba(23,192,122,.14)}
+.stat .symbol .ico-svg{width:17px;height:17px}
+.sym-alerts{background:rgba(242,168,59,.15)!important;color:var(--warn-text)!important}
+.sym-prices,.sym-progress{background:rgba(120,190,255,.15)!important;color:var(--info-text)!important}
+.sym-lots{background:rgba(139,123,255,.17)!important;color:var(--violet-text)!important}
+/* ---------- rows, hero cards ---------- */
+.rowcard{padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rowcard b{font-size:13px;font-weight:800}
+.pill{font-size:10px;font-weight:700;padding:5px 10px;border-radius:999px;flex:0 0 auto;
+  background:rgba(23,192,122,.16);color:var(--ok-text)}
+.back{border:0;background:none;color:var(--lime);padding:8px 0 10px;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px}
+/* ---------- store ---------- */
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.store-card{position:relative;padding:15px;min-height:130px}
+.store-card:active{transform:scale(.98)}
+.store-card b{font-size:12.5px;font-weight:800;display:block}
+.store-card small{display:block;font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6}
+.store-card .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;
+  color:var(--ok-text);background:rgba(23,192,122,.14)}
+.store-card .ico .ico-svg{width:20px;height:20px}
+.store-card .card-arrow{position:absolute;top:14px;right:14px;width:14px;height:14px;
+  fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(135deg)}
+.store-alert{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;
+  border-radius:18px;margin-top:16px;cursor:pointer;
+  background:rgba(242,168,59,.12);border:1px solid rgba(242,168,59,.35);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--shadow)}
+.store-alert b{font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}
+.store-alert small{display:block;color:var(--warn-text);font-size:10px;margin-top:4px}
+.store-alert strong{font-size:18px;font-weight:800;color:var(--amber);flex:0 0 auto}
+.store-alert .inline-ico{color:var(--amber)}
+.store-account{display:flex;align-items:center;gap:11px;padding:12px 13px;margin:4px 0 2px;cursor:pointer}
+.store-account .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  color:var(--warn-text);background:rgba(242,168,59,.14)}
+.store-account.online .ico{color:var(--ok-text);background:rgba(23,192,122,.14)}
+.store-account .ico .ico-svg{width:18px;height:18px}
+.store-account-text{flex:1;min-width:0}
+.store-account-text b{font-size:12.5px;font-weight:800;display:block}
+.store-account-text small{font-size:10px;color:var(--muted);display:block;margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5a6660;margin-right:5px;vertical-align:1px}
+.sync-dot.on{background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.sync-dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+/* ---------- personal ---------- */
+.personal-banner{position:relative;overflow:hidden;padding:17px;border-radius:22px;
+  background:linear-gradient(122deg,rgba(255,255,255,.14) 0,rgba(255,255,255,0) 45%),
+    linear-gradient(135deg,rgba(139,123,255,.30),rgba(17,24,34,.35) 75%);
+  border:1px solid rgba(139,123,255,.4);box-shadow:var(--shadow)}
+.personal-banner small{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--violet-text)}
+.personal-banner strong{display:block;font-size:21px;font-weight:800;margin:10px 0 6px;color:#e6e1ff}
+.personal-banner p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+.banner-ico{width:18px;height:18px;display:inline-block;vertical-align:-3px;color:var(--violet)}
+.personal-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.personal-card{position:relative;padding:15px;min-height:120px;cursor:pointer}
+.personal-card:active{transform:scale(.97)}
+.personal-card .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;
+  color:var(--violet-text);background:rgba(139,123,255,.17)}
+.personal-card .ico .ico-svg{width:20px;height:20px}
+.personal-card b{font-size:12.5px;font-weight:800;display:block}
+.personal-card small{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.progress{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--emerald),var(--lime));
+  box-shadow:0 0 14px -4px rgba(198,242,78,.6);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.timeline{padding:14px}
+.timeline-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.timeline-item:last-child{border:0}
+.timeline-dot{width:9px;height:9px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 10px rgba(198,242,78,.7);margin-top:4px;flex:0 0 auto}
+.timeline-item b{font-size:12px;font-weight:800}
+.timeline-item small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+/* ---------- profile ---------- */
+.profile-cover{padding:18px;border-radius:22px;
+  background:linear-gradient(122deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 45%),
+    linear-gradient(135deg,rgba(23,192,122,.26),rgba(13,20,16,.4) 72%);
+  border:1px solid rgba(23,192,122,.35);box-shadow:var(--shadow)}
+.profile-top{display:flex;align-items:center;gap:13px}
+.profile-photo{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:0 0 auto;
+  color:#eaffdd;background:rgba(23,192,122,.2);border:1px solid rgba(23,192,122,.45)}
+.profile-photo .ico-svg{width:30px;height:30px}
+.profile-name{font-size:16px;font-weight:800}
+.profile-role{font-size:10px;color:var(--muted);margin-top:5px}
+.verified{font-size:10px;font-weight:700;color:var(--ok-text);margin-top:6px;display:flex;align-items:center;gap:5px}
+.verified .ico-svg{width:13px;height:13px;display:inline-block}
+.profile-info{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.info-cell{background:rgba(0,0,0,.25);border:1px solid var(--line);padding:11px;border-radius:14px}
+.info-cell small{display:block;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:5px}
+.info-cell b{font-size:12px;font-weight:800}
+.profile-list{padding:4px 14px}
+.profile-action{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.profile-action:last-child{border:0}
+.profile-action .ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  color:var(--ok-text);background:rgba(23,192,122,.14)}
+.profile-action .ico .ico-svg{width:17px;height:17px}
+.profile-action b{font-size:12.5px;font-weight:800}
+.profile-action small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.profile-action .end{margin-left:auto;color:var(--muted)}
+/* ---------- settings ---------- */
+.setting-group{padding:3px 14px;margin-bottom:12px}
+.setting-row{min-height:58px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.setting-row:last-child{border:0}
+.setting-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+  color:var(--ok-text);background:rgba(23,192,122,.14)}
+.setting-icon .ico-svg{width:17px;height:17px}
+.setting-text b{font-size:12.5px;font-weight:800;display:block}
+.setting-text small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.setting-end{margin-left:auto;color:var(--muted);font-size:11px;flex:0 0 auto}
+.locked{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;
+  background:rgba(23,192,122,.14);border:1px solid rgba(23,192,122,.35);color:var(--ok-text);
+  font-size:9.5px;font-weight:700;flex:0 0 auto}
+.locked .ico-svg{width:12px;height:12px}
+.setting-note{font-size:10px;color:var(--muted);line-height:1.8;padding:6px 2px}
+/* ---------- calendar ---------- */
+.calendar{padding:14px;border-radius:22px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.month-title{font-size:14px;font-weight:800}
+.month-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.month-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.weekdays div{text-align:center;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.08em;padding:6px 0}
+.day{height:40px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05);color:var(--ink);
+  font-size:11.5px;font-weight:700;cursor:pointer;padding:0}
+.day:active{transform:scale(.92)}
+.day.empty{background:transparent;border-color:transparent;pointer-events:none}
+.day.normal{border-color:rgba(23,192,122,.4);color:var(--ok-text)}
+.day.warning{border-color:rgba(242,168,59,.45);color:var(--warn-text)}
+.day.critical,.day.expired{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.45);color:var(--bad-text)}
+.day.selected{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#0b0e12;border-color:transparent;
+  box-shadow:0 0 24px -8px rgba(198,242,78,.7)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--emerald)}
+.day.warning .dot{background:var(--amber)}
+.day.critical .dot,.day.expired .dot{background:var(--red)}
+.day.selected .dot{background:#0b0e12}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:14px 2px 2px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.detail-box{margin-top:14px;padding:15px;border-radius:20px}
+.detail-title{font-size:13px;font-weight:800;margin-bottom:10px}
+/* ---------- functional UI ---------- */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:13px;
+  padding:11px 16px;font-size:12px;font-weight:800;color:#0b0e12;text-decoration:none;
+  background:linear-gradient(135deg,var(--lime),var(--emerald));
+  box-shadow:0 10px 22px -12px rgba(198,242,78,.7);transition:transform .14s ease}
+.btn:active{transform:scale(.95)}
+.btn.small{padding:8px 12px;font-size:10.5px;border-radius:11px}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.secondary{background:rgba(139,123,255,.16);border:1px solid rgba(139,123,255,.4);color:var(--violet-text);box-shadow:none}
+.btn.danger{background:rgba(255,107,107,.15);border:1px solid rgba(255,107,107,.4);color:var(--bad-text);box-shadow:none}
+.data-list{display:grid;gap:10px;margin-top:12px}
+.data-card{padding:13px;border-radius:18px;display:flex;align-items:flex-start;gap:10px;justify-content:space-between;position:relative}
+.data-card .main{min-width:0;flex:1}
+.data-card b{font-size:12.5px;font-weight:800}
+.data-card small{display:block;color:var(--muted);font-size:10.5px;margin-top:4px;line-height:1.65}
+.data-card.lot-card{flex-wrap:wrap}
+.data-card.lot-card .main{flex:1 1 150px}
+.lot-actions{display:flex;gap:6px;width:100%;margin-top:9px;flex-wrap:wrap}
+.lot-actions .icon-btn{flex:1;min-width:74px;justify-content:center}
+.actions{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.icon-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:11px;
+  padding:8px 11px;font-size:10.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.07);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  transition:transform .14s ease}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn.danger{border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.12);color:var(--bad-text)}
+.field{display:grid;gap:6px;margin:11px 0}
+.field label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--input-line);border-radius:12px;
+  padding:11px;background:var(--input);color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.5;outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease}
+.field textarea{min-height:75px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(198,242,78,.15)}
+.field input.date-field{cursor:pointer;padding-right:38px;background-size:17px 17px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c6f24e' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center}
+.date-chip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;white-space:nowrap;
+  color:var(--ok-text);background:rgba(23,192,122,.12);border:1px solid rgba(23,192,122,.3);
+  border-radius:999px;padding:4px 9px;margin-top:6px}
+.lot-date-emph{display:flex;align-items:flex-start;gap:10px;margin-top:4px;flex-wrap:wrap}
+.lot-date-emph .date-chip{font-size:10.5px;padding:6px 10px;margin-top:22px}
+.lot-note{font-size:9.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.seg{display:flex;gap:8px;margin:12px 0}
+.seg-btn{flex:1;padding:11px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.06);color:var(--muted);font-size:11.5px;font-weight:700}
+.seg-btn.active{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#0b0e12;border-color:transparent}
+.empty-state{padding:20px 14px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8;
+  border:1px dashed var(--line);border-radius:16px}
+.tag{display:inline-block;font-size:9px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink)}
+.tag-ok{background:rgba(23,192,122,.16);border-color:rgba(23,192,122,.35);color:var(--ok-text)}
+.tag-warn{background:rgba(242,168,59,.16);border-color:rgba(242,168,59,.35);color:var(--warn-text)}
+.tag-danger{background:rgba(255,107,107,.16);border-color:rgba(255,107,107,.35);color:var(--bad-text)}
+.tag-info{background:rgba(120,190,255,.16);border-color:rgba(120,190,255,.35);color:var(--info-text)}
+.mini-tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.mini-tag{font-size:9px;font-weight:700;padding:3px 8px;border-radius:8px;
+  background:rgba(23,192,122,.13);border:1px solid rgba(23,192,122,.3);color:var(--ok-text)}
+.mini-tag.info{background:rgba(120,190,255,.13);border-color:rgba(120,190,255,.3);color:var(--info-text)}
+/* ---------- brand / type chip pickers ---------- */
+.chip-field{display:grid;gap:9px;margin:13px 0}
+.chip-field>label{font-size:10px;font-weight:700;color:var(--muted);display:flex;align-items:center;
+  justify-content:space-between;gap:8px;letter-spacing:.04em}
+.chip-field>label small{font-size:9px;color:var(--muted);font-weight:600;text-align:right;line-height:1.6;letter-spacing:0}
+.chip-scroll{display:flex;flex-wrap:wrap;gap:7px;max-height:150px;overflow-y:auto;padding:2px;
+  scrollbar-width:none;overscroll-behavior:contain}
+.chip-scroll::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+  padding:7px 12px;font-size:10.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.06);
+  white-space:nowrap;transition:transform .14s ease}
+.chip:active{transform:scale(.94)}
+.chip .dot-mark{width:6px;height:6px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.chip.on{background:linear-gradient(135deg,var(--lime),var(--emerald));color:#0b0e12;border-color:transparent;animation:chipPop .22s ease}
+.chip.on .dot-mark{background:#0b0e12}
+@keyframes chipPop{from{transform:scale(.86)}to{transform:scale(1)}}
+.chip.add{border-style:dashed;color:var(--lime);background:transparent}
+.chip.add .ico-svg{width:12px;height:12px;stroke-width:2.2}
+.chip-input{display:flex;align-items:center;gap:6px;animation:pageIn .2s ease}
+.chip-input input{flex:1;min-width:0;border:1px solid var(--input-line);border-radius:12px;padding:9px 12px;
+  background:var(--input);color:var(--ink);font-family:inherit;font-size:12px;outline:none}
+.chip-input input:focus{border-color:var(--lime)}
+.chip-input button{border:0;border-radius:11px;padding:9px 12px;font-size:10.5px;font-weight:800;color:#0b0e12;
+  background:linear-gradient(135deg,var(--lime),var(--emerald))}
+.chip-input .chip-cancel{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:13px;padding:9px 11px}
+.filter-row{display:grid;gap:6px;margin:11px 0}
+.filter-label{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.chip-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:none;overscroll-behavior-x:contain}
+.chip-bar::-webkit-scrollbar{display:none}
+.chip-bar .chip{flex:0 0 auto}
+.chip-manage-row{margin-top:4px}
+.chip-manage{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:10px;
+  padding:6px 10px;font-size:9.5px;font-weight:700;color:var(--muted);background:transparent}
+.chip-manage .ico-svg{width:12px;height:12px}
+/* ---------- token gate ---------- */
+.token-gate{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(ellipse at 70% 0%,rgba(23,192,122,.25),transparent 50%),var(--bg)}
+.token-gate.show{display:flex}
+.setup-card{width:100%;max-width:360px;padding:24px;border-radius:26px;text-align:center;
+  background:var(--surface);border:1px solid var(--line);
+  backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:var(--shadow)}
+.setup-logo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin:0 auto 14px;
+  color:var(--lime);background:rgba(23,192,122,.16);border:1px solid rgba(23,192,122,.4)}
+.setup-logo .ico-svg{width:26px;height:26px}
+.setup-card h2{margin:0 0 6px;font-size:19px}
+.setup-card p{font-size:11.5px;line-height:1.8;color:var(--muted);margin:0 0 14px}
+.setup-card .btn{width:100%;margin-top:9px}
+.setup-error{color:var(--bad-text);font-size:11px;min-height:18px;margin-top:8px}
+.setup-note{font-size:9.5px;color:var(--muted);line-height:1.8;margin-top:12px}
+.setup-note b{color:var(--ok-text)}
+/* ---------- toast ---------- */
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(10px);z-index:80;max-width:88%;
+  padding:10px 15px;border-radius:14px;background:rgba(15,23,19,.85);border:1px solid var(--line);
+  color:var(--ink);font-size:11px;line-height:1.6;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.22s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{background:rgba(46,20,18,.95);border-color:rgba(255,107,107,.4);color:var(--bad-text)}
+/* ---------- modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  z-index:50;display:none;align-items:flex-end;justify-content:center;padding:12px;opacity:0;transition:opacity .2s ease}
+.modal-backdrop.show{display:flex;opacity:1}
+.modal{width:min(100%,430px);max-height:86dvh;overflow-y:auto;padding:18px;border-radius:26px;
+  background:rgba(15,23,19,.72);animation:pageIn .3s cubic-bezier(.22,1.2,.36,1) both;scrollbar-width:none}
+.modal::-webkit-scrollbar{display:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-head b{font-size:15px;font-weight:800}
+.modal-close{border:0;background:rgba(255,255,255,.08);color:var(--ink);width:32px;height:32px;
+  border-radius:11px;font-size:15px;flex:0 0 auto}
+/* ---------- date picker ---------- */
+.picker-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;
+  padding:12px;background:rgba(0,0,0,.7);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.picker-backdrop.show{display:flex}
+.picker{width:min(100%,430px);border-radius:26px;padding:16px 16px 12px;background:rgba(15,23,19,.78);
+  border:1px solid var(--line);box-shadow:var(--shadow);animation:pageIn .24s ease}
+.picker-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;margin-bottom:8px}
+.picker-preview{font-size:10.5px;font-weight:700;color:var(--ok-text);background:rgba(23,192,122,.12);
+  border:1px solid rgba(23,192,122,.3);border-radius:9px;padding:5px 9px}
+.picker-cols{position:relative;display:flex;gap:6px;justify-content:center;padding:8px 0;touch-action:pan-y}
+.picker-col{flex:1;height:170px;overflow-y:auto;scroll-snap-type:y mandatory;padding:68px 0;
+  scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain}
+.picker-col::-webkit-scrollbar{display:none}
+.picker-item{height:34px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;
+  font-size:13.5px;color:var(--muted);transition:color .15s ease,transform .15s ease}
+.picker-item.on{color:var(--lime);font-weight:800;transform:scale(1.1)}
+.picker-fade{position:absolute;inset:0;pointer-events:none;border-radius:14px;
+  background:linear-gradient(180deg,rgba(20,27,23,.96) 0,transparent 36%,transparent 64%,rgba(20,27,23,.96) 100%)}
+.picker-band{position:absolute;left:0;right:0;top:calc(50% - 17px);height:34px;pointer-events:none;border-radius:11px;
+  border-top:1px solid rgba(198,242,78,.4);border-bottom:1px solid rgba(198,242,78,.4);background:rgba(198,242,78,.08)}
+.picker-note{text-align:center;font-size:9px;color:var(--muted);margin:6px 0 2px}
+/* ---------- misc ---------- */
+.check-list{display:flex;flex-direction:column;gap:7px;max-height:180px;overflow:auto;padding:4px}
+.check-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.check-row input{width:16px;height:16px;accent-color:var(--lime)}
+.perm-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;margin-top:4px;background:#5a6660}
+.perm-dot.on{background:var(--emerald);box-shadow:0 0 6px var(--emerald)}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.account-cell{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:10px}
+.account-cell small{display:block;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.account-cell b{display:block;font-size:11.5px;font-weight:800;margin-top:5px;word-break:break-word}
+.panel-hint{font-size:9.5px;color:var(--muted);line-height:1.8;margin-top:8px}
+.lot{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lot b{font-size:11.5px;font-weight:800}
+.lot small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.qty{font-size:12px;color:var(--ok-text);font-weight:800}
+.kpi-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;padding:9px 0;border-bottom:1px solid var(--line)}
+.kpi-line:last-child{border:0}
+.ico-svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.inline-ico{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+/* ---------- bottom nav (icon-only, liquid glass) ---------- */
+.main-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;
+  width:min(398px,calc(100% - 24px));display:flex;padding:9px 12px;border-radius:34px;
+  background:rgba(10,20,20,.34);border:1px solid rgba(255,255,255,.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(255,255,255,.05),
+    inset 0 0 18px rgba(255,255,255,.03),
+    0 22px 50px -20px rgba(0,0,0,.65);
+  backdrop-filter:blur(32px) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter:blur(32px) saturate(180%) brightness(1.08)}
+.main-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.10) 46%,rgba(255,255,255,.02) 54%,transparent 70%);
+  background-size:230% 100%;animation:navSheen 8s ease-in-out infinite}
+@keyframes navSheen{0%,55%{background-position:130% 0}100%{background-position:-50% 0}}
+.main-nav .capsule{position:absolute;top:9px;bottom:9px;left:0;border-radius:22px;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 42%,rgba(0,0,0,.30));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -6px 14px rgba(0,0,0,.30),0 8px 20px -12px rgba(0,0,0,.6);
+  transition:transform .4s cubic-bezier(.3,1.35,.4,1),width .3s ease;will-change:transform}
+.nav-btn{position:relative;z-index:1;flex:1;min-width:0;border:0;background:none;color:rgba(255,255,255,.42);
+  display:flex;align-items:center;justify-content:center;padding:12px 2px;border-radius:22px;
+  transition:color .25s,transform .2s ease}
+.nav-btn:active{transform:scale(.92)}
+.nav-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.nav-btn span{display:none}
+.nav-btn.active{color:#f4fbf8}
+body.light .main-nav{background:rgba(255,255,255,.55);border-color:rgba(22,40,30,.12)}
+body.light .main-nav::after{background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.1) 54%,transparent 70%);background-size:230% 100%}
+body.light .nav-btn{color:rgba(22,40,30,.45)}
+body.light .nav-btn.active{color:#16241c}
+body.light .main-nav .capsule{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.35) 42%,rgba(22,40,30,.12));
+  box-shadow:inset 0 1px 0 #fff,0 8px 20px -12px rgba(22,40,30,.35)}
+/* ---------- light theme ---------- */
+body.light{--bg:#eef2ee;--ink:#16241c;--muted:#5f7267;
+  --surface:rgba(255,255,255,.78);--line:rgba(22,40,30,.14);
+  --input:rgba(255,255,255,.95);--input-line:rgba(22,40,30,.16);
+  --ok-text:#127a4a;--warn-text:#9a641d;--bad-text:#b3362f;--info-text:#23608f;--violet-text:#5b47b8;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 30px -20px rgba(23,58,40,.35)}
+body.light .app{background:var(--bg)}
+body.light .app-glow .g1{background:radial-gradient(closest-side,rgba(23,192,122,.2),transparent 72%)}
+body.light .app-glow .g2{background:radial-gradient(closest-side,rgba(139,123,255,.16),transparent 72%)}
+body.light .app-glow .g3{background:radial-gradient(closest-side,rgba(198,242,78,.12),transparent 74%)}
+body.light .hero{background:linear-gradient(122deg,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 45%),
+  linear-gradient(135deg,rgba(23,192,122,.18),rgba(255,255,255,.4) 72%)}
+body.light .hero strong{color:#1d7a45}
+body.light .personal-banner{background:linear-gradient(122deg,rgba(255,255,255,.65) 0,rgba(255,255,255,0) 45%),
+  linear-gradient(135deg,rgba(139,123,255,.2),rgba(255,255,255,.5) 75%)}
+body.light .personal-banner strong{color:#3d2f8f}
+body.light .profile-cover{background:linear-gradient(122deg,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 45%),
+  linear-gradient(135deg,rgba(23,192,122,.16),rgba(255,255,255,.5) 72%)}
+body.light .info-cell,body.light .account-cell{background:rgba(255,255,255,.7)}
+body.light .modal,body.light .picker,body.light .toast{background:rgba(255,255,255,.96)}
+body.light .picker-fade{background:linear-gradient(180deg,rgba(255,255,255,.96) 0,transparent 36%,transparent 64%,rgba(255,255,255,.96) 100%)}
+body.light .picker-item.on{color:#1d7a45}
+body.light .token-gate{background:radial-gradient(ellipse at 70% 0%,rgba(23,192,122,.16),transparent 50%),var(--bg)}
+body.light .day{background:rgba(22,40,30,.05);border-color:rgba(22,40,30,.1)}
+body.light .day.empty{background:transparent;border-color:transparent}
+body.light .main-nav{background:rgba(255,255,255,.85)}
+body.light .field input.date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d7a45' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+/* ---------- responsive & motion ---------- */
+@media(max-width:360px){.content{padding-left:12px;padding-right:12px}.stat-grid{gap:9px}.store-grid{gap:9px}.personal-actions{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= NEO-SKEUOMORPHIC TACTILE SYSTEM ================= */
+:root{
+  --bg:#141414;--ink:#eae7e2;--muted:#9a948d;
+  --lime:#ef8f4f;--emerald:#d96f35;--violet:#c97b45;--amber:#e8a13c;--red:#e06655;--sky:#93a0ad;
+  --mint:#ef8f4f;--green:#d96f35;--text:#eae7e2;--orange:#ef8f4f;
+  --surface:#222222;--surface-2:#262626;
+  --line:#2d2d2d;--input:#191919;--input-line:#0c0c0c;
+  --ok-text:#f0a97a;--warn-text:#e8b06a;--bad-text:#eb9a8d;--info-text:#a9b4bf;--violet-text:#dba37c;
+  --raise:7px 7px 16px rgba(0,0,0,.55),-5px -5px 12px rgba(255,255,255,.035);
+  --press:inset 4px 4px 9px rgba(0,0,0,.5),inset -2px -2px 6px rgba(255,255,255,.03);
+  --well:inset 3px 3px 8px rgba(0,0,0,.5),inset -2px -2px 5px rgba(255,255,255,.035);
+  --copper-grad:linear-gradient(180deg,#f29a5e,#d96f35);
+  --shadow:var(--raise);
+}
+body{background:#101010}
+.app{background:#141414}
+.app-glow{display:none}
+/* raised surfaces */
+.card,.rowcard,.data-card,.stat,.store-card,.personal-card,.setting-group,
+.calendar,.detail-box,.profile-list,.store-account,.modal,.picker,.setup-card,.timeline{
+  background:linear-gradient(145deg,#232323,#1a1a1a);
+  border:1px solid #0b0b0b;border-radius:22px;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:var(--raise)}
+.card{border-radius:18px}
+/* header */
+.brand::before{background:var(--copper-grad);color:#2a1206;
+  box-shadow:0 0 18px rgba(239,143,79,.35),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.25)}
+.brand span{color:#ef8f4f}
+.header-avatar{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:#ef8f4f;
+  box-shadow:4px 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.net-badge{background:var(--copper-grad);color:#2a1206}
+.net-status{background:linear-gradient(145deg,#222222,#1a1a1a);border:1px solid #0b0b0b;color:var(--muted);
+  box-shadow:4px 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.net-status.on .dot{background:#ef8f4f;box-shadow:0 0 8px rgba(239,143,79,.7)}
+.net-status.warn .dot{background:#e8a13c;box-shadow:0 0 8px #e8a13c}
+/* hero */
+.hero{background:linear-gradient(145deg,#2a2320,#1b1815);border:1px solid #0b0b0b;
+  box-shadow:var(--raise),inset 0 1px 0 rgba(255,255,255,.05)}
+.hero strong{color:#ef8f4f;text-shadow:0 1px 0 #000}
+/* stats */
+.stat .symbol{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#f0a97a}
+.stat .symbol .ico-svg{stroke:#f0a97a}
+.stat .symbol.sym-alerts{background:#191919!important;color:#e8b06a!important}
+.stat .symbol.sym-alerts .ico-svg{stroke:#e8b06a}
+.stat .symbol.sym-prices,.stat .symbol.sym-progress{color:#a9b4bf!important}
+.stat .symbol.sym-prices .ico-svg,.stat .symbol.sym-progress .ico-svg{stroke:#a9b4bf}
+.stat .symbol.sym-lots{color:#f0a97a!important}
+.stat .symbol.sym-lots .ico-svg{stroke:#f0a97a}
+.stat strong{color:var(--ink)}
+/* rows */
+.pill{background:#191919;border:1px solid #0b0b0b;color:#f0a97a;box-shadow:var(--well)}
+.back{color:#ef8f4f}
+/* store */
+.store-card:active{box-shadow:var(--press)}
+.store-card .ico{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#f0a97a}
+.store-card .ico .ico-svg{stroke:#f0a97a}
+.store-card .card-arrow{stroke:#7c766f}
+.store-alert{background:linear-gradient(145deg,#2c211a,#1d1815);border:1px solid #0b0b0b;
+  box-shadow:var(--raise),inset 0 1px 0 rgba(255,255,255,.04)}
+.store-account .ico{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#a9b4bf}
+.store-account.online .ico{color:#f0a97a}
+.sync-dot.on{background:#ef8f4f;box-shadow:0 0 8px rgba(239,143,79,.7)}
+.sync-dot.warn{background:#e8a13c;box-shadow:0 0 8px #e8a13c}
+/* personal */
+.personal-banner{background:linear-gradient(145deg,#2a2320,#1b1815);border:1px solid #0b0b0b;
+  box-shadow:var(--raise),inset 0 1px 0 rgba(255,255,255,.05)}
+.personal-banner small{color:#dba37c}
+.personal-banner strong{color:#f2c9a8}
+.personal-card:active{box-shadow:var(--press)}
+.personal-card .ico{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#f0a97a}
+.personal-card .ico .ico-svg{stroke:#f0a97a}
+.progress{background:#101010;border:1px solid #0b0b0b;box-shadow:var(--well)}
+.progress span{background:var(--copper-grad);box-shadow:0 0 12px rgba(239,143,79,.5)}
+.timeline-dot{background:#ef8f4f;box-shadow:0 0 8px rgba(239,143,79,.6)}
+/* profile */
+.profile-cover{background:linear-gradient(145deg,#28221e,#1a1714);border:1px solid #0b0b0b;
+  box-shadow:var(--raise),inset 0 1px 0 rgba(255,255,255,.05)}
+.profile-photo{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#f0a97a}
+.profile-photo .ico-svg{stroke:#f0a97a}
+.info-cell{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well)}
+.profile-action .ico{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#f0a97a}
+.profile-action .ico .ico-svg{stroke:#f0a97a}
+.verified{color:#f0a97a}
+/* settings */
+.setting-icon{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#f0a97a}
+.setting-icon .ico-svg{stroke:#f0a97a}
+.locked{background:#191919;border:1px solid #0b0b0b;color:#f0a97a;box-shadow:var(--well)}
+/* calendar */
+.month-btn{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:#ef8f4f;
+  box-shadow:4px 4px 9px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.day{background:#1c1c1c;border:1px solid #0b0b0b;box-shadow:var(--well);color:#cfc9c2}
+.day.empty{background:transparent;border-color:transparent;box-shadow:none}
+.day.normal{color:#f0a97a}
+.day.warning{color:#e8b06a}
+.day.critical,.day.expired{color:#eb9a8d}
+.day.selected{background:var(--copper-grad);color:#2a1206;border-color:#7a3a17;
+  box-shadow:0 0 18px rgba(239,143,79,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.day.selected .dot{background:#2a1206}
+.dot{background:#ef8f4f}
+/* buttons */
+.btn{background:var(--copper-grad);color:#2a1206;border:1px solid #7a3a17;
+  box-shadow:0 7px 16px rgba(0,0,0,.5),0 0 22px rgba(239,143,79,.28),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.28)}
+.btn:active{transform:scale(.97);box-shadow:inset 3px 3px 8px rgba(0,0,0,.35)}
+.btn.ghost{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:var(--ink);
+  box-shadow:4px 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.btn.ghost:active{box-shadow:var(--press)}
+.btn.secondary{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:#f0a97a;
+  box-shadow:4px 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.btn.danger{background:linear-gradient(145deg,#2a1c1a,#1d1514);border:1px solid #0b0b0b;color:#eb9a8d;
+  box-shadow:4px 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04)}
+.icon-btn{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:var(--ink);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:3px 3px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.icon-btn:active{transform:scale(.95);box-shadow:var(--press)}
+.icon-btn.danger{color:#eb9a8d}
+/* fields */
+.field input,.field select,.field textarea{background:#191919;border:1px solid #0b0b0b;color:var(--ink);box-shadow:var(--well)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#ef8f4f;
+  box-shadow:var(--well),0 0 0 2px rgba(239,143,79,.22),0 0 16px rgba(239,143,79,.18)}
+.field input.date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ef8f4f' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+.date-chip{background:#191919;border:1px solid #0b0b0b;color:#f0a97a;box-shadow:var(--well)}
+.seg-btn{background:linear-gradient(145deg,#222222,#1a1a1a);border:1px solid #0b0b0b;color:var(--muted);
+  box-shadow:3px 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+.seg-btn.active{background:var(--copper-grad);color:#2a1206;border-color:#7a3a17;
+  box-shadow:0 0 16px rgba(239,143,79,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+/* tags */
+.tag{background:#1d1d1d;border:1px solid #0b0b0b;color:var(--ink);box-shadow:inset 1px 1px 3px rgba(0,0,0,.4)}
+.tag-ok{color:#f0a97a}
+.tag-warn{color:#e8b06a}
+.tag-danger{color:#eb9a8d}
+.tag-info{color:#a9b4bf}
+.mini-tag{background:#191919;border:1px solid #0b0b0b;color:#f0a97a;box-shadow:var(--well)}
+.mini-tag.info{color:#a9b4bf}
+/* chips */
+.chip{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:var(--muted);
+  box-shadow:3px 3px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.chip .dot-mark{background:#6f6a64}
+.chip.on{background:var(--copper-grad);color:#2a1206;border-color:#7a3a17;
+  box-shadow:0 0 16px rgba(239,143,79,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip.on .dot-mark{background:#2a1206}
+.chip.add{background:transparent;border-style:dashed;color:#ef8f4f;box-shadow:none}
+.chip-input input{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well)}
+.chip-input button{background:var(--copper-grad);color:#2a1206;border:1px solid #7a3a17}
+.chip-input .chip-cancel{background:linear-gradient(145deg,#242424,#1b1b1b);border:1px solid #0b0b0b;color:var(--ink)}
+.chip-manage{color:var(--muted);border:1px dashed #3a3a3a}
+/* token gate */
+.token-gate{background:radial-gradient(ellipse at 50% 0%,rgba(239,143,79,.08),transparent 55%),#101010}
+.setup-card{background:linear-gradient(145deg,#232323,#1a1a1a);border:1px solid #0b0b0b}
+.setup-logo{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well);color:#ef8f4f}
+.setup-logo .ico-svg{stroke:#ef8f4f}
+.setup-note b{color:#f0a97a}
+/* toast */
+.toast{background:linear-gradient(145deg,#232323,#1a1a1a);border:1px solid #0b0b0b;color:var(--ink);
+  box-shadow:6px 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+.toast.error{background:linear-gradient(145deg,#2a1c1a,#1d1514);border-color:#0b0b0b;color:#eb9a8d}
+/* modal */
+.modal{background:linear-gradient(145deg,#232323,#1a1a1a)}
+.modal-close{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well)}
+/* picker */
+.picker{background:linear-gradient(145deg,#232323,#1a1a1a)}
+.picker-preview{background:#191919;border:1px solid #0b0b0b;color:#f0a97a;box-shadow:var(--well)}
+.picker-item.on{color:#ef8f4f}
+.picker-band{border-top:1px solid rgba(239,143,79,.5);border-bottom:1px solid rgba(239,143,79,.5);background:rgba(239,143,79,.08)}
+.picker-fade{background:linear-gradient(180deg,rgba(26,26,26,.96) 0,transparent 36%,transparent 64%,rgba(26,26,26,.96) 100%)}
+/* misc */
+.perm-dot{background:#4a4642}
+.perm-dot.on{background:#ef8f4f;box-shadow:0 0 6px rgba(239,143,79,.6)}
+.account-cell{background:#191919;border:1px solid #0b0b0b;box-shadow:var(--well)}
+.empty-state{border:1px dashed #3a3a3a}
+/* nav */
+.main-nav{background:linear-gradient(145deg,#212121,#171717);border:1px solid #0b0b0b;
+  box-shadow:7px 7px 18px rgba(0,0,0,.55),-4px -4px 10px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+.main-nav::after{display:none}
+.main-nav .capsule{background:var(--copper-grad);border:1px solid #7a3a17;
+  box-shadow:0 0 20px rgba(239,143,79,.4),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.25)}
+.nav-btn{color:#8f8a83}
+.nav-btn:active{transform:scale(.9)}
+.nav-btn.active{color:#2a1206}
+/* light theme */
+body.light{--bg:#e6e6e6;--ink:#26241f;--muted:#6d675f;
+  --surface:#ececec;--line:#d4d4d4;--input:#e2e2e2;--input-line:#cfcfcf;
+  --ok-text:#b45f1e;--warn-text:#8a5a12;--bad-text:#a53d2e;--info-text:#4a5a68;--violet-text:#8a5a2a;
+  --raise:6px 6px 14px rgba(0,0,0,.18),-5px -5px 12px rgba(255,255,255,.75);
+  --press:inset 3px 3px 8px rgba(0,0,0,.15),inset -2px -2px 5px rgba(255,255,255,.7);
+  --well:inset 3px 3px 7px rgba(0,0,0,.14),inset -2px -2px 5px rgba(255,255,255,.75);
+  --shadow:var(--raise)}
+body.light .app{background:var(--bg)}
+body.light .card,body.light .rowcard,body.light .data-card,body.light .stat,body.light .store-card,
+body.light .personal-card,body.light .setting-group,body.light .calendar,body.light .detail-box,
+body.light .profile-list,body.light .store-account,body.light .modal,body.light .picker,
+body.light .setup-card,body.light .timeline{background:linear-gradient(145deg,#f2f2f2,#e6e6e6);border-color:#cfcfcf;box-shadow:var(--raise)}
+body.light .brand::before{box-shadow:0 0 14px rgba(239,143,79,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+body.light .header-avatar,body.light .net-status{background:linear-gradient(145deg,#f0f0f0,#e4e4e4);border-color:#cfcfcf;box-shadow:var(--raise)}
+body.light .hero,body.light .personal-banner,body.light .profile-cover{background:linear-gradient(145deg,#f4f2f0,#e4e1de);border-color:#cfcfcf;box-shadow:var(--raise)}
+body.light .hero strong{color:#c2601f;text-shadow:none}
+body.light .stat .symbol,body.light .store-card .ico,body.light .personal-card .ico,
+body.light .profile-photo,body.light .info-cell,body.light .profile-action .ico,body.light .setting-icon,
+body.light .locked,body.light .date-chip,body.light .mini-tag,body.light .account-cell,
+body.light .setup-logo,body.light .pill,body.light .store-account .ico{background:#e4e4e4;border-color:#cfcfcf;box-shadow:var(--well);color:#b45f1e}
+body.light .stat .symbol.sym-alerts{color:#8a5a12!important}
+body.light .stat .symbol.sym-prices,body.light .stat .symbol.sym-progress,body.light .stat .symbol.sym-lots{color:#4a5a68!important}
+body.light .stat .symbol .ico-svg,body.light .store-card .ico .ico-svg,body.light .personal-card .ico .ico-svg,
+body.light .profile-photo .ico-svg,body.light .profile-action .ico .ico-svg,body.light .setting-icon .ico-svg,
+body.light .setup-logo .ico-svg{stroke:#b45f1e}
+body.light .stat .symbol.sym-alerts .ico-svg{stroke:#8a5a12}
+body.light .stat .symbol.sym-prices .ico-svg,body.light .stat .symbol.sym-progress .ico-svg,body.light .stat .symbol.sym-lots .ico-svg{stroke:#4a5a68}
+body.light .personal-banner small{color:#8a5a2a}
+body.light .personal-banner strong{color:#8a4d1e}
+body.light .store-card .card-arrow{stroke:#8a847c}
+body.light .day{background:#e4e4e4;border-color:#cfcfcf;box-shadow:var(--well);color:#57524b}
+body.light .day.empty{background:transparent;border-color:transparent;box-shadow:none}
+body.light .day.normal{color:#b45f1e}
+body.light .day.warning{color:#8a5a12}
+body.light .day.critical,body.light .day.expired{color:#a53d2e}
+body.light .day.selected{background:var(--copper-grad);color:#2a1206;box-shadow:0 0 14px rgba(239,143,79,.35)}
+body.light .dot{background:#b45f1e}
+body.light .month-btn{background:linear-gradient(145deg,#f0f0f0,#e4e4e4);border-color:#cfcfcf;color:#b45f1e;box-shadow:var(--raise)}
+body.light .btn{border-color:#b4511a}
+body.light .btn.ghost,body.light .btn.secondary,body.light .btn.danger,
+body.light .icon-btn,body.light .seg-btn,body.light .chip{background:linear-gradient(145deg,#f0f0f0,#e4e4e4);border-color:#cfcfcf;color:#26241f;box-shadow:var(--raise)}
+body.light .btn.secondary{color:#b45f1e}
+body.light .btn.danger{color:#a53d2e}
+body.light .icon-btn.danger{background:linear-gradient(145deg,#f4e7e4,#e8d5d1);border-color:#cfcfcf;color:#a53d2e}
+body.light .chip.on{color:#2a1206}
+body.light .chip.add{background:transparent;border-color:#b8b2aa;color:#b45f1e}
+body.light .chip-input input{background:#e4e4e4;border-color:#cfcfcf;box-shadow:var(--well)}
+body.light .chip-input button{color:#2a1206;border-color:#b4511a}
+body.light .chip-input .chip-cancel{background:#e8e8e8;border-color:#cfcfcf;color:#26241f}
+body.light .chip-manage{border-color:#b8b2aa}
+body.light .field input,body.light .field select,body.light .field textarea{background:#e6e6e6;border-color:#cfcfcf;color:#26241f;box-shadow:var(--well)}
+body.light .field input:focus,body.light .field select:focus,body.light .field textarea:focus{border-color:#c2601f;box-shadow:var(--well),0 0 0 2px rgba(194,96,31,.18)}
+body.light .field input.date-field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b45f1e' stroke-width='1.7' stroke-linecap='round'><rect x='3' y='5' width='18' height='16' rx='3'/><path d='M8 3v4M16 3v4M3 10h18'/></svg>")}
+body.light .tag{background:#e4e4e4;border-color:#cfcfcf;color:#26241f;box-shadow:inset 1px 1px 2px rgba(0,0,0,.06)}
+body.light .toast{background:linear-gradient(145deg,#f2f2f2,#e6e6e6);border-color:#cfcfcf;color:#26241f;box-shadow:var(--raise)}
+body.light .toast.error{background:linear-gradient(145deg,#f4e7e4,#e8d5d1);border-color:#cfcfcf;color:#a53d2e}
+body.light .modal,body.light .picker{background:linear-gradient(145deg,#f4f4f4,#e8e8e8)}
+body.light .modal-close{background:#e4e4e4;border-color:#cfcfcf;color:#26241f;box-shadow:var(--well)}
+body.light .picker-fade{background:linear-gradient(180deg,rgba(240,240,240,.96) 0,transparent 36%,transparent 64%,rgba(240,240,240,.96) 100%)}
+body.light .picker-preview{background:#e4e4e4;border-color:#cfcfcf;color:#b45f1e;box-shadow:var(--well)}
+body.light .picker-item.on{color:#b45f1e}
+body.light .picker-band{border-color:rgba(180,95,30,.5);background:rgba(180,95,30,.08)}
+body.light .token-gate{background:radial-gradient(ellipse at 50% 0%,rgba(239,143,79,.10),transparent 55%),var(--bg)}
+body.light .main-nav{background:linear-gradient(145deg,#f2f2f2,#e6e6e6);border-color:#cfcfcf;box-shadow:var(--raise)}
+body.light .nav-btn{color:#8a847c}
+body.light .nav-btn.active{color:#2a1206}
+body.light .main-nav .capsule{box-shadow:0 0 14px rgba(239,143,79,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+body.light .empty-state{border-color:#c9c9c9;color:#6d675f}
+body.light .verified,body.light .back{color:#b45f1e}
+/* ---------- Persian (RTL) mode ---------- */
+html[dir="rtl"] .header>div:first-child{margin-left:0;margin-right:auto}
+html[dir="rtl"] .profile-action .end,html[dir="rtl"] .setting-end{margin-left:0;margin-right:auto}
+html[dir="rtl"] .actions{justify-content:flex-start}
+html[dir="rtl"] .store-card .card-arrow{right:auto;left:14px;transform:rotate(-135deg)}
+html[dir="rtl"] .field input.date-field{padding-right:11px;padding-left:38px;background-position:left 12px center}
+html[dir="rtl"] .inline-ico{margin-right:0;margin-left:5px}
+html[dir="rtl"] .sync-dot{margin-right:0;margin-left:5px}
+html[dir="rtl"] .chip-field>label small{text-align:left}
+.lang-opts{display:flex;gap:8px;padding:12px 2px}
+.lang-opts .chip{flex:1;justify-content:center}
+.lang-opts .chip.on{color:#2a1206}
 </style>
 </head>
 <body>
@@ -814,7 +1597,9 @@ body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9
   <p>برای دیدن و ثبت اطلاعات فروشگاه، توکن شخصی خودت را وارد کن. برای دریافت توکن به پشتیبانی پیام بده.</p>
   <a class="btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none" href="https://t.me/iborn"><svg class="ico-svg" style="width:16px;height:16px" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.9 4.4 19 19.2c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.5-.2L7.6 13.4 3.2 12c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.4z"/></svg>دریافت توکن از پشتیبانی</a>
   <button class="btn secondary" onclick="storeServerForm()">ثبت توکن</button>
+  <button class="btn ghost" onclick="openAccessRequestForm()">Request direct access</button>
   <div class="setup-note">بدون توکن، برنامه در انتظار می‌ماند و هیچ داده‌ای از فروشگاه نمایش داده یا ثبت نمیشود.</div>
+  <div class="setup-note" id="accessReqGateNote"></div>
  </div>
 </div>
 
@@ -870,7 +1655,7 @@ body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9
  <div class="section-title">پیشرفت امروز</div>
  <div class="card" style="padding:16px">
   <div style="display:flex;justify-content:space-between;font-size:11px">
-   <b>انجام کارهای امروز</b><strong id="personalPercent" style="color:#b9d2ff">۰٪</strong>
+   <b>انجام کارهای امروز</b><strong id="personalPercent" style="color:#ef8f4f">۰٪</strong>
   </div>
   <div class="progress"><span id="personalProgress" style="width:0%"></span></div>
   <div class="muted" id="personalProgressText">۰ کار از ۰ کار انجام شده</div>
@@ -935,6 +1720,10 @@ body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9
  <div class="setting-group">
   <div class="setting-row" data-setting="theme"><div class="setting-icon"><svg class="ico-svg"><use href="#i-palette"/></svg></div><div class="setting-text"><b>ظاهر برنامه</b><small>تم تاریک و روشن</small></div><span class="setting-end" id="themeValue">تاریک ‹</span></div>
   <div class="setting-row" data-setting="language"><div class="setting-icon"><svg class="ico-svg"><use href="#i-globe"/></svg></div><div class="setting-text"><b>زبان برنامه</b><small>زبان نمایش منوها</small></div><span class="setting-end">فارسی ‹</span></div>
+  <div class="lang-opts">
+   <button type="button" class="chip" data-lang-opt="en">English</button>
+   <button type="button" class="chip" data-lang-opt="fa">فارسی</button>
+  </div>
   <div class="setting-row" data-setting="calendar"><div class="setting-icon"><svg class="ico-svg"><use href="#i-calendar-days"/></svg></div><div class="setting-text"><b>نوع تقویم</b><small>نمایش تاریخ‌ها</small></div><span class="setting-end">شمسی ‹</span></div>
  </div>
  <div class="section-title">اعلان‌ها و یادآورها</div>
@@ -1095,7 +1884,7 @@ function loadDB(){try{return {...blankDB(),...JSON.parse(localStorage.getItem(DB
 function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db));renderAll();syncNotifications()}
 function log(action,detail){db.history.unshift({id:uid(),action,detail,date:new Date().toLocaleString('fa-IR')});db.history=db.history.slice(0,250)}
 function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-const toFaDigits=s=>String(s??'').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+var toFaDigits=s=>String(s??'').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 function normalizeDateInput(v){const s=enDigits(v).trim().replace(/[.\-]/g,'/');const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return '';const y=m[1],mo=String(Number(m[2])).padStart(2,'0'),d=String(Number(m[3])).padStart(2,'0');return parseAppDate(y+'/'+mo+'/'+d)?(y+'/'+mo+'/'+d):''}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active','entering'));const target=document.getElementById(id);if(!target)return;target.classList.add('active','entering');clearTimeout(go._t);go._t=setTimeout(()=>target.classList.remove('entering'),520);document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));if(btn&&btn.classList.contains('nav-btn'))btn.classList.add('active');else{const index={profile:0,personal:1,home:2,store:3,settings:4,products:3,newlot:3,calendar:3,transfer:3,ledger:3,price:3,history:3}[id];document.querySelectorAll('.nav-btn')[index]?.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'});renderAll();updateNetStatusUI()}
@@ -2304,6 +3093,406 @@ settingAction = function (s) {
 renderAll();
 syncNotifications();
 
+</script>
+<script>
+/* English LTR presentation, section-aligned navigation, and safer access switching. */
+(function(){
+  document.documentElement.lang='en';
+  document.documentElement.dir='ltr';
+  const translations={
+    'مدیریت هوشمند کارهای روزانه':'Smart workspace for everyday operations','پروفایل من':'My profile','اطلاعات حساب و وضعیت فعالیت شما':'Your account and recent activity','فضای کاری فروشگاه':'Store workspace','فروشگاه متصل به سرور':'Store account active','شناسه کاربری':'Account ID','نوع فضا':'Workspace type','فروشگاه':'Store','وضعیت':'Status','متصل':'Connected','آخرین فعالیت':'Recent activity','امروز':'Today','اطلاعات و حساب':'Account','اطلاعات شخصی':'Personal details','نام و مشخصات حساب':'Your account details','امنیت حساب':'Account security','مدیریت امنیت و دسترسی':'Security and access','گزارش فعالیت‌ها':'Activity history','سوابق فعالیت در برنامه':'Your recent activity','اطلاعات محل کار':'Workplace details','مشخصات مجموعه':'Workspace information','درباره برنامه':'About the app','نسخه برنامه':'App version','مدیریت کارهای روزانه':'Daily workspace',
+    'فضای شخصی':'Personal space','برنامه‌ها، یادآورها و فعالیت‌های شخصی شما':'Your plans, reminders, and personal activity','امروز برای خودت وقت بذار':'Make room for what matters','یک روز پربازده':'A productive day','کارهای مهمت رو مرتب کن و با خیال راحت جلو برو.':'Keep important tasks organized and move through your day with clarity.','دسترسی سریع':'Quick access','یادآورهای من':'My reminders','مدیریت یادآورهای شخصی':'Manage personal reminders','کارهای روزانه':'Daily tasks','لیست کارهای امروز':'Today’s task list','هدف‌های من':'My goals','پیگیری هدف‌های شخصی':'Track personal goals','تقویم شخصی':'Personal calendar','برنامه روزهای آینده':'Your upcoming plans','پیشرفت امروز':'Today’s progress','انجام کارهای امروز':'Tasks completed today','کار از':'of','کار انجام شده':'tasks complete','برنامه امروز':'Today’s plan','هنوز برنامه‌ای ثبت نشده است.':'Nothing planned yet.',
+    'داشبورد':'Overview','خلاصه وضعیت امروز شما':'A clear view of your day','خلاصه فعالیت امروز':'Today at a glance','همه‌چیز تحت کنترله':'Your workspace, in focus','نمای کلی فعالیت‌های شخصی و وضعیت فروشگاه':'A quick view of store operations and personal tasks','آمار فروشگاه':'Store operations','نمای کلی':'Overview','محصول ثبت‌شده':'Products','محصول نیازمند بررسی':'Urgent batches','مغایرت قیمت باز':'Open price checks','سری انقضای ثبت‌شده':'Expiry batches','آمار شخصی':'Personal activity','یادآور فعال':'Active reminders','پیشرفت امروز':'Today’s progress',
+    'مدیریت فروشگاه':'Store','مرکز کنترل محصولات، انقضا و گزارش‌های فروشگاه':'Products, expiry, inventory, and store activity','مدیریت محصولات':'Store tools','بانک محصولات':'Product catalog','محصولات پایه و اطلاعات کالاها':'Shared product catalog','ثبت انقضای جدید':'Expiry batches','ثبت سری جدید و تعداد محصول':'Add expiry dates and quantities','تقویم انقضا':'Expiry calendar','مشاهده تاریخ‌های حساس و معتبر':'Track upcoming expiry dates','فیره و اضافه':'Inventory ledger','حساب مستقل هر محصول':'Product-by-product in/out totals','مغایرت قیمت':'Price checks','گزارش اختلاف قیمت قفسه و صندوق':'Compare shelf and checkout prices','ترانسفر انبار':'Stock transfers','ورود و خروج کالا با شماره شعبه':'Track stock moved between branches','تاریخچه':'Activity log','سوابق ثبت و تغییرات':'Recent changes and records','نیازمند توجه فوری':'Needs attention','محصولاتی که باید بررسی شوند':'Batches to review','مورد':'items',
+    'تنظیمات':'Settings','شخصی‌سازی و کنترل برنامه Reminder':'Personalize your Reminder experience','عمومی':'General','ظاهر برنامه':'Appearance','تم تاریک و روشن':'Choose light or dark theme','تاریک':'Dark','روشن':'Light','زبان برنامه':'Language','زبان نمایش منوها':'Interface language','نوع تقویم':'Calendar','نمایش تاریخ‌ها':'Date display','شمسی':'Jalali','اعلان‌ها و یادآورها':'Notifications','اعلان‌های برنامه':'App notifications','زمان‌بندی محلی روی همین دستگاه':'Scheduled on this device','فعال':'On','غیرفعال':'Off','یادآوری‌های شخصی':'Personal reminders','اعلان در زمان تعیین‌شده':'Get notified at the scheduled time','هشدار انقضا':'Expiry alerts','هفت روز و یک روز پیش از انقضا':'7 days and 1 day before expiry','درباره و پشتیبانی':'About & support','اتصال فروشگاه':'Store account','وضعیت همگام‌سازی با سرور':'Account and sync status','راهنما و پشتیبانی':'Help & support','کمک و آموزش استفاده':'Guides and help','درباره Reminder':'About Reminder','اطلاعات نسخه و برنامه':'Version information','به‌روزرسانی برنامه':'App updates','بررسی و نصب آخرین نسخه منتشرشده':'Check for the latest release','بررسی':'Check','اعلان‌ها با اجازه‌ی شما و به‌صورت زمان‌بندی محلی روی همین گوشی کار می‌کنند؛ بدون اینترنت. روی هر ردیف بزنید تا وضعیت دقیق و دکمه‌ی آزمایش را ببینید.':'Notifications are scheduled on this device with your permission. Select an item to view its status and test controls.',
+    'بازگشت به فروشگاه':'Back to store','ثبت و مدیریت محصولات پایه فروشگاه':'Create and manage products in the shared catalog','جست‌وجوی محصول':'Search products','نام یا کد محصول...':'Name or product code…','فیلتر برند':'Filter by brand','فیلتر نوع کالا':'Filter by type','افزودن محصول':'Add product','محصولی ثبت نشده است. از دکمه افزودن محصول استفاده کنید.':'No products yet. Add your first product.','ثبت یک یا چند تاریخ انقضا برای یک محصول':'Add one or more expiry dates to a product','محصول':'Product','تاریخ انقضا':'Expiry date','مهم':'Required','امروز:':'Today:','افزودن تاریخ انقضا دیگری':'Add another expiry date','حذف این تاریخ':'Remove date','تاریخ انقضا را به دقت ثبت کنید؛ اعلان انقضا ۷ روز، ۱ روز و روز انقضا ارسال می‌شود.':'Expiry alerts are sent 7 days before, 1 day before, and on the expiry date.','تعداد (برای همه موارد)':'Quantity (for all dates)','تعداد موجودی':'Stock quantity','ثبت سری‌های جدید':'Save expiry batches','سری‌های ثبت‌شده':'Saved batches','هنوز سری انقضایی ثبت نشده است.':'No expiry batches yet.','رنگ روزها وضعیت انقضا را نشان می‌دهد؛ روی هر روز بزنید':'Days are color-coded by expiry status. Select a day to view batches.','یک روز را انتخاب کنید':'Select a day','برای دیدن اقلام هر روز، روی آن بزنید.':'Select a day to view its batches.','در این روز سری انقضا ثبت نشده است.':'No batches expire on this day.','مانده حساب محصولات':'Product balances','ثبت ورود و خروج و محاسبه مانده هر محصول':'Record stock in and out for each product','نوع عملیات':'Movement type','اضافه':'Stock in','فیره':'Stock out','توضیحات':'Notes','اختیاری':'Optional','ثبت عملیات':'Save movement','برای نمایش دفتر، ابتدا محصول ثبت کنید.':'Add a product to view balances.','ثبت اختلاف قیمت قفسه و صندوق':'Record a shelf and checkout price difference','قیمت قفسه':'Shelf price','قیمت صندوق':'Checkout price','ثبت مغایرت':'Save price check','گزارش‌های مغایرت':'Price check reports','گزارش مغایرتی ثبت نشده است.':'No price checks yet.','ثبت ورود و خروج کالا با مشخصات شعبه':'Record stock transfers and branch details','ترانسفر ورود':'Stock in','ترانسفر خروج':'Stock out','تاریخ (شمسی)':'Date (Jalali)','جنس / کالا':'Product','افزودن جنس جدید از محصولات':'Add a product to the catalog','شماره شعبه':'Branch','مثلاً شعبه ۱':'e.g. Branch 1','ثبت ترانسفر ورود':'Save stock in','ثبت ترانسفر خروج':'Save stock out','لیست ترانسفرها':'Transfer history','ترانسفرهای ورود':'Stock received','ترانسفرهای خروج':'Stock sent','هیچ ترانسفری ثبت نشده است.':'No transfers yet.','تاریخچه فروشگاه':'Store activity','سوابق ثبت، ویرایش و حذف اطلاعات':'Records of additions, edits, and removals','هنوز فعالیتی ثبت نشده است.':'No activity yet.',
+    'نام محصول':'Product name','برند':'Brand','نوع کالا':'Product type','کد کالا / متریال':'Item code','نام محصول را وارد کنید.':'Enter a product name.','این کد کالا قبلاً ثبت شده است.':'This item code is already in use.','کد:':'Code:','انقضا:':'Expires:','تعداد:':'Qty:','اضافه:':'In:','فیره:':'Out:','قفسه:':'Shelf:','صندوق:':'Checkout:','اختلاف:':'Difference:','تایید':'Approve','رد':'Reject','تایید شده':'Approved','رد شده':'Rejected','در حال بررسی':'Pending','باز':'Open','بسته':'Closed','منقضی شده':'Expired','تا ۱ روز مانده':'Due within 1 day','هشدار ۷ روزه':'Due within 7 days','صحت دارد':'On track','روز مانده':'days left','امروز منقضی می‌شود':'Expires today','محصولی انتخاب یا ثبت کنید.':'Select or add a product.','تعداد باید عدد صحیح و بیشتر از صفر باشد.':'Quantity must be a whole number greater than zero.','حداقل یک تاریخ انقضا وارد کنید.':'Add at least one expiry date.','محصول و تعداد معتبر وارد کنید.':'Choose a product and enter a valid quantity.','محصول و دو قیمت متفاوت و معتبر وارد کنید.':'Choose a product and enter two different valid prices.','جنس را از لیست محصولات انتخاب کنید.':'Select a product from the catalog.','تعداد معتبر وارد کنید.':'Enter a valid quantity.','شماره شعبه را وارد کنید.':'Enter a branch.','ثبت شد':'Saved','ویرایش':'Edit','حذف':'Delete','ذخیره':'Save','افزودن':'Add','لغو':'Cancel','تأیید':'Confirm','انصراف':'Cancel','همه برندها':'All brands','همه انواع':'All types','ویرایش و حذف':'Manage','برند جدید':'New brand','نوع کالای جدید':'New product type','هنوز موردی ثبت نشده':'Nothing added yet','بدون استفاده':'Unused','موردی ثبت نشده است.':'No records yet.','روی آن بزنید':'Select to view','تغییر تعداد':'Adjust quantity','جمع‌آوری':'Collect','اتمام':'Finish','تغییر تعداد سری':'Adjust batch quantity','اتمام سری انقضا':'Finish expiry batch','جمع‌آوری سری انقضا':'Collect expired batch','تغییر تعداد':'Adjust quantity','برای دیدن اقلام هر روز، روی آن بزنید.':'Select a day to view its batches.','انتخاب تاریخ شمسی':'Choose a Jalali date','ستون‌ها را بالا و پایین بکشید':'Scroll to choose a date','تأیید تاریخ':'Confirm date','امروز':'Today','پنجره':'',
+    'یادآور جدید':'New reminder','عنوان یادآور':'Reminder title','زمان (مثلاً ۱۸:۳۰)':'Time (e.g. 18:30)','کار جدید':'New task','عنوان کار':'Task title','موعد (اختیاری)':'Due date (optional)','هدف جدید':'New goal','عنوان هدف':'Goal title','توضیحات':'Notes','عنوان را وارد کنید.':'Enter a title.','بدون جزئیات':'No details','برنامه‌های شخصی ثبت‌شده در این دستگاه':'Personal plans saved on this device','برنامه‌ای ثبت نشده است.':'No plans yet.','یادآور جدید':'New reminder','کار روزانه':'Daily task','هدف':'Goal','تکمیل مورد':'Complete item','بازگشایی مورد':'Reopen item','انجام شده':'Done','در انتظار':'Upcoming','انجام شد':'Done','بازگردانی':'Undo','حذف شود؟':'Delete this item?','حذف این ترانسفر؟':'Delete this transfer?','تغییر ظاهر برنامه':'Change appearance','تغییر زبان':'Change language','در این نسخه فقط زبان فارسی فعال است.':'English is currently selected.','تاریخ‌های این نسخه با قالب شمسی ثبت می‌شوند.':'Dates use the Jalali calendar.','نسخه آفلاین با ذخیره‌سازی محلی':'Offline features are saved on this device','خروجی پشتیبان اطلاعات':'Export a data backup','برای شروع، ابتدا محصولات را در بانک محصولات ثبت کنید؛ سپس سری‌های انقضا، فیره و اضافه و مغایرت قیمت را اضافه کنید. اطلاعات روی همین دستگاه ذخیره می‌شوند.':'Start by adding products, then track expiry batches, inventory movements, and price checks. Personal reminders and tasks stay on this device.',
+    'اجازه نمایش اعلان':'Notification permission','فعال است':'Enabled','غیرفعال — اعلان‌ها نمایش داده نمی‌شوند':'Disabled — notifications will not appear','فعال‌سازی':'Enable','اعلان دقیق (سرساعت)':'Exact-time alerts','محدود شده توسط اندروید؛ ممکن است با تأخیر برسد':'Restricted by Android; alerts may be delayed','اجازه':'Allow','زمان‌بندی فعال':'Scheduled alerts','مورد در صف اعلان':'alerts scheduled','موردی برای اعلان ثبت نشده است':'No alerts scheduled','یادآوری روزانه':'Daily reminder','هر روز ساعت ۱۰:۰۰':'Daily at 10:00 AM','ارسال اعلان آزمایشی':'Send test notification','همگام‌سازی مجدد':'Reschedule alerts','تنظیمات اعلان':'Notification settings','اعلان‌ها روی همین دستگاه و بدون اینترنت زمان‌بندی می‌شوند. بستن برنامه یا ری‌استارت گوشی زمان‌بندی را از بین نمی‌برد.':'Alerts are scheduled on this device and remain in place if you close the app or restart your phone.','نیازمند اجازه':'Permission needed','اعلان‌های یادآور فقط داخل نسخه اندروید فعال می‌شوند؛ در پیش‌نمایش مرورگر زمان‌بندی وجود ندارد.':'Scheduled notifications are available in the Android app. Browser previews do not schedule alerts.',
+    'نیازمند توکن دسترسی':'Access required','برای دیدن و ثبت اطلاعات فروشگاه، توکن شخصی خودت را وارد کن. برای دریافت توکن به پشتیبانی پیام بده.':'Enter your personal access key to open your store workspace. Contact support if you need a key.','دریافت توکن از پشتیبانی':'Get an access key','ثبت توکن':'Enter access key','بدون توکن، برنامه در انتظار می‌ماند و هیچ داده‌ای از فروشگاه نمایش داده یا ثبت نمیشود.':'Your store workspace stays locked until access is verified.','سرور و توکن':'Account access','توکن دسترسی':'Personal access key','توکن شخصی خودت را اینجا وارد کن؛ با «بررسی توکن» می‌بینی برای کدام فروشگاه صادر شده. توکن را از پشتیبانی یا مدیر بگیر.':'Enter the personal access key provided to you.','بررسی توکن':'Verify access','توکن مدیر':'Manager access key','مدیریت توکن‌ها':'Manage access','ذخیره و نمایش فهرست':'Save and view access','اول توکن را وارد کن.':'Enter an access key first.','در حال بررسی توکن…':'Verifying access…','این توکن، توکن مدیر است.':'Manager access verified.','سرور هنوز هیچ توکنی را نمی‌شناسد.':'This access key is not linked to a store.','این توکن برای فروشگاه':'This key is linked to','توکن معتبر است.':'Access verified.','توکن ذخیره شد':'Access saved','توکن مدیر ذخیره شد.':'Manager access saved.','توکن پذیرفته نشد؛ برای ادامه توکن معتبر وارد کن.':'Access was not accepted. Enter a valid key to continue.','بدون توکن، فروشگاه قفل می‌ماند.':'Enter a valid key to open your store.','فروشگاه جدید ساخته شد و آماده استفاده است.':'Your store workspace is ready.','همگام‌سازی انجام شد.':'Sync complete.','همگام‌سازی الان':'Sync now','وضعیت فروشگاه':'Store account','کد فروشگاه':'Store code','آخرین همگام‌سازی':'Last synced','یوزرنیم (توکن)':'Signed in as','تنظیم شده':'Set','تنظیم نشده':'Not set','نمای فروشگاه‌ها':'Store overview','مدیریت فروشگاه‌ها':'Store overview','در حال گرفتن فهرست فروشگاه‌ها…':'Loading store overview…','کد':'Code','ادمین فعال':'active manager','بدون ادمین فعال':'No active manager','ادمین:':'Manager:','آخرین استفاده:':'Last active:','بدون استفاده':'Not used yet','هنوز فروشگاهی ثبت نشده است.':'No stores yet.','فهرست خوانده نشد:':'Could not load the list:','توکن‌های صادرشده':'Issued access keys','یوزرنیم دارنده‌ی توکن':'Person','فروشگاهِ این توکن را انتخاب کن':'Choose a store for this key','فروشگاهِ این توکن (الزامی؛ دارنده فقط همین فروشگاه را می‌بیند)':'Store for this key (required)','یا کد یک فروشگاه تازه':'Or create a new store code','مثلاً علی — شعبه مرکزی':'e.g. Alex — Central branch','مثلاً shop2600':'e.g. branch-2600','صدور توکن جدید':'Issue access key','فروشگاهِ این توکن را انتخاب کن.':'Choose a store for this key.','توکن جدید — فقط همین یک‌بار':'New access key — shown once','برای «':'For “',' · فروشگاه ':' · Store ','کپی توکن':'Copy key','این توکن دیگر هیچ‌وقت نشان داده نمیشود (روی سرور رمزشده نگه داشته میشود). اگر گم شد، از فهرست لغوش کن و توکن تازه صادر کن. دارنده باید آن را در «سرور و توکن» وارد کند.':'This key is shown only once. Copy it now and share it securely. Revoke it if it is lost.','توکن کپی شد؛ برای دارنده‌اش بفرست.':'Access key copied. Share it with its owner.','کپی نشد؛ متن را دستی انتخاب و کپی کن.':'Could not copy. Select and copy the key manually.','توکن لغو شد؛ دارنده‌ی آن دیگر به سرور دسترسی ندارد.':'Access revoked. This key can no longer be used.','لغو شده':'Revoked','فعال':'Active','بدون نام':'Unnamed','همه فروشگاه‌ها':'All stores','همه فروشگاه‌ها':'All stores','— فروشگاهِ این توکن را انتخاب کن —':'— Choose a store —','تغییرها در فرصت بعدی اینترنت به سرور هم فرستاده می‌شوند.':'Changes sync automatically when you’re online.','ویرایش یک مقدار، آن را روی همه محصولات هم به‌روز می‌کند و حذف، مقدار را از محصولات پاک می‌کند.':'Renaming updates matching products. Removing a value clears it from products.','مدیریت ':'Manage ','ها':'','محصول از این مقدار استفاده می‌کند':'products use this value','محصول از این مقدار استفاده می‌کنند':'products use this value','ثبت':'Save','عملیات انبار ثبت شد.':'Inventory movement saved.','محصول در سرور ذخیره شد.':'Product saved.','سری انقضا در سرور ثبت شد.':'Expiry batch saved.','تاریخ‌های انقضا در سرور ثبت شدند.':'Expiry batches saved.','مغایرت قیمت ثبت شد.':'Price check saved.','ترانسفر در سرور ثبت شد.':'Transfer saved.','ترانسفر از سرور حذف شد.':'Transfer deleted.','از سرور حذف شد.':'Deleted.','ابتدا محصول را در سرور ثبت کنید.':'Sync this product before recording a movement.','اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.':'Could not connect. Check your connection and try again.','این دستگاه':'this device','سرور':'account','باشه':'OK','نمایش':'View','تاریک ‹':'Dark ‹','روشن ‹':'Light ‹','فارسی ‹':'English ‹','شمسی ‹':'Jalali ‹','تلاش دوباره':'Retry','در حال همگام‌سازی…':'Syncing…','قطع ارتباط':'Offline','آفلاین':'Offline','متصل · آخرین همگام‌سازی':'Connected · last synced','حساب کاربری':'Account','محصولات بین همه فروشگاه‌ها مشترک است؛ سری‌های انقضا، فیره و اضافه، مغایرت قیمت و ترانسفر مال هر فروشگاه جدا هستند. اطلاعات شخصی (یادآورها، کارهای شخصی و اهداف) روی همین دستگاه می‌ماند و رکوردهایی که آفلاین ثبت شده‌اند بعد از وصل شدن سرور باقی می‌مانند.':'The product catalog is shared. Expiry batches, inventory, price checks, and transfers belong to this store. Personal items stay on this device.',
+    'نام مجموعه':'Workspace name','شماره تماس':'Phone number','ذخیره محصول':'Save product','نام را وارد کنید':'Enter a name','گزارش فعالیت':'Activity report','نسخه Reminder':'Reminder version','کار روزانه':'Daily task','ترانسفر':'Transfer','ورود':'In','خروج':'Out','تعداد':'Qty','شعبه:':'Branch:','تاریخ:':'Date:','تعداد:':'Qty:','محصولات':'Products','سری':'batch','تاریخ انقضا ۱ (شمسی) · مهم':'Expiry date 1 · required','بررسی و نصب آخرین نسخه منتشرشده':'Check for the latest app release','بستن':'Close','باز کردن':'Reopen','خطا:':'Error:','یادآور:':'Reminder:','کار:':'Task:','انقضای محصول':'Product expiry','مغایرت قیمت باز':'Open price checks','امروز منقضی می‌شود':'Expires today','فردا منقضی می‌شود':'Expires tomorrow','روز تا انقضا':'days until expiry','تعداد ':'Qty ','مورد مغایرت قیمت هنوز باز است.':'open price checks remain.','روز':'days','ساعت':'at','دقیقه':'minutes',' · ':' · '
+  };
+  /* ---- language engine: 'en' (default) or 'fa'. For en the dictionary is
+     applied; for fa the original Persian text is restored, and English-built
+     panels are translated back through the reverse map. ---- */
+  const pairs=Object.entries(translations).sort((a,b)=>b[0].length-a[0].length);
+  const extras=[
+    ['Request direct access','درخواست مستقیم از مدیر'],
+    ['Send your username and store code to the manager. Once it is approved, the access key is placed here automatically.','نام کاربری و کد فروشگاهت را برای مدیر بفرست. بعد از تایید، کلید دسترسی خودکار همین‌جا قرار می‌گیرد.'],
+    ['Username (shown to the manager)','یوزرنیم (برای مدیر)'],
+    ['Store code','کد فروشگاه'],
+    ['Send request','ارسال درخواست'],
+    ['Check now','بررسی الان'],
+    ['Remove from this device','حذف از این دستگاه'],
+    ['Enter a username.','یوزرنیم را وارد کن.'],
+    ['Enter a valid store code (letters, numbers and dashes).','کد فروشگاه معتبر وارد کن (حرف، عدد و خط تیره).'],
+    ['Sending…','در حال ارسال…'],
+    ['Request sent. It waits for the manager to approve it.','درخواست ارسال شد؛ منتظر تایید مدیر است.'],
+    ['Request sent — waiting for the manager to approve it.','درخواست ارسال شد؛ منتظر تایید مدیر است.'],
+    ['Waiting for the manager to approve.','در انتظار تایید مدیر.'],
+    ['The manager rejected this request.','مدیر این درخواست را رد کرد.'],
+    ['Access is already set up.','دسترسی قبلاً تنظیم شده است.'],
+    ['Status: ','وضعیت: '],
+    ['Access approved. Opening your store…','دسترسی تایید شد؛ فروشگاهت باز می‌شود…'],
+    ['Removed from this device. Ask the manager to reject it if it is still pending.','از این دستگاه حذف شد. اگر هنوز در انتظار است، از مدیر بخواه آن را رد کند.'],
+    ['Access requests','درخواست‌های دسترسی'],
+    ['unnamed','بدون نام'],
+    ['Store: ','فروشگاه: '],
+    ['Approve','تایید'],
+    ['Reject','رد'],
+    ['No access requests.','درخواستی ثبت نشده است.'],
+    ['Could not load requests: ','فهرست درخواست‌ها خوانده نشد: '],
+    ['Access key issued — shown once','کلید دسترسی صادر شد — فقط همین یک‌بار'],
+    ['For «','برای «'],
+    ['» · store ','» · فروشگاه '],
+    ['. Their app picks it up automatically; send it manually only if needed.','اپ او خودکار آن را تحویل می‌گیرد؛ فقط در صورت نیاز دستی بفرست.'],
+    ['Copy key','کپی کلید'],
+    ['Request approved.','درخواست تایید شد.'],
+    ['Request rejected.','درخواست رد شد.'],
+    ['No activity on the server yet.','هنوز فعالیتی روی سرور ثبت نشده است.']
+  ];
+  const reversePairs=Object.entries(translations).map(([faStr,enStr])=>[enStr,faStr]).concat(extras).sort((a,b)=>b[0].length-a[0].length);
+  const isFa=()=>((typeof db!=='undefined'&&db.settings&&db.settings.language)==='fa');
+  const L=(en,faStr)=>isFa()?faStr:en;
+  const faDigitsEn=v=>String(v??'').replace(/٪/g,'%').replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
+  const faDigitsFa=v=>String(v??'').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  function translateText(value){
+    let text=String(value??'');
+    const list=isFa()?reversePairs:pairs;
+    for(const [from,to] of list)if(from)text=text.split(from).join(to);
+    return isFa()?text:faDigitsEn(text);
+  }
+  const nodeOriginals=new WeakMap(),attrOriginals=new WeakMap();
+  const hasFaScript=s=>/[\u0600-\u06FF]/.test(String(s));
+  function translateDocument(){
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      if(node.parentElement&&node.parentElement.closest('script,style'))return;
+      if(!nodeOriginals.has(node))nodeOriginals.set(node,node.nodeValue);
+      const base=nodeOriginals.get(node);
+      const target=isFa()?(hasFaScript(base)?base:translateText(base)):translateText(base);
+      if(target!==node.nodeValue)node.nodeValue=target;
+    });
+    document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+      ['placeholder','title','aria-label'].forEach(attr=>{
+        if(!el.hasAttribute(attr))return;
+        if(!attrOriginals.has(el))attrOriginals.set(el,{});
+        const store=attrOriginals.get(el);
+        if(!(attr in store))store[attr]=el.getAttribute(attr);
+        const base=store[attr];
+        const next=isFa()?(hasFaScript(base)?base:translateText(base)):translateText(base);
+        if(next!==el.getAttribute(attr))el.setAttribute(attr,next);
+      });
+    });
+  }
+  window.alert=(()=>{const native=window.alert.bind(window);return message=>native(translateText(message))})();
+  window.confirm=(()=>{const native=window.confirm.bind(window);return message=>native(translateText(message))})();
+  if(typeof fa==='function')fa=function(value){return isFa()?faDigitsFa(value):faDigitsEn(value)};
+  if(typeof toFaDigits==='function')toFaDigits=function(value){return isFa()?faDigitsFa(value):String(value??'')};
+  const JAL_MONTHS_FA=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+  const JAL_MONTHS_EN=['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+  function setJalMonths(){if(typeof JAL_MONTHS!=='undefined')JAL_MONTHS.splice(0,JAL_MONTHS.length,...(isFa()?JAL_MONTHS_FA:JAL_MONTHS_EN))}
+  if(typeof faDateTime==='function')faDateTime=function(ms){try{return new Date(ms).toLocaleString(isFa()?'fa-IR-u-ca-persian':'en-US-u-ca-persian',{dateStyle:'medium',timeStyle:'short'})}catch(e){return new Date(ms).toLocaleString(isFa()?'fa-IR':'en-US')}};
+  if(typeof storeErrorText==='function')storeErrorText=function(e){
+    if(e&&e.status===401)return L('Access was not accepted. Enter a valid key.','سرور توکن را نپذیرفت. توکن معتبر وارد کن.');
+    if(e&&e.status===451)return L('Connection is temporarily unavailable.','سرور از شبکه‌ی شما مسدود است. فیلترشکن را روشن کنید.');
+    const msg=(e&&e.message)||'';
+    const map=L(
+      {not_found:'The requested item was not found.',unauthorized:'Access was not accepted. Enter a valid key.',store_not_found:'This key is not linked to an available store.',store_required:'Choose a store for this access key.',timeout:'The connection timed out. Try again.',network_error:'Could not connect. Check your connection and try again.',https_required:'A secure connection could not be established.',invalid_prices:'Enter two different valid prices.',invalid_movement:'Enter a valid inventory movement.',invalid_batch:'Enter a valid quantity and expiry date.','Failed to fetch':'Could not connect. Check your connection and try again.','Failed_to_fetch':'Could not connect. Check your connection and try again.'},
+      {not_found:'مورد موردنظر روی سرور پیدا نشد.',unauthorized:'سرور توکن را نپذیرفت. توکن را از پشتیبانی بگیر و دقیقاً همان را وارد کن.',store_not_found:'فروشگاهِ این توکن روی سرور پیدا نشد.',store_required:'صدور توکن بدون انتخاب فروشگاه ممکن نیست.',timeout:'پاسخی از سرور نرسید. اتصال یا فیلترشکن را بررسی کنید.',network_error:'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.',https_required:'اتصال امن به سرور برقرار نشد.',invalid_prices:'قیمت قفسه و صندوق باید پر شوند و با هم برابر نباشند.',invalid_movement:'نوع و تعداد عملیات انبار معتبر نیست.',invalid_batch:'تعداد یا تاریخ سری معتبر نیست.','Failed to fetch':'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.','Failed_to_fetch':'اتصال به سرور برقرار نشد. فیلترشکن را روشن کنید.'});
+    return map[msg]||L('Something went wrong. Please try again.','خطا: '+msg);
+  };
+  if(typeof updateNetStatusUI==='function')updateNetStatusUI=function(){
+    const el=document.getElementById('netStatus'),txt=document.getElementById('netText');if(!el||!txt)return;
+    const state=typeof storeNet!=='undefined'&&storeNet.state||'offline';
+    el.classList.remove('hidden','on','warn','off');
+    if(state==='online'){el.classList.add('on');txt.textContent=L('Connected','متصل · سرور')}
+    else if(state==='syncing'){el.classList.add('warn');txt.textContent=L('Syncing…','در حال همگام‌سازی…')}
+    else{el.classList.add('off');txt.textContent=L('Offline',(typeof storeNet!=='undefined'&&storeNet&&storeNet.error)?storeNet.error:'آفلاین · فیلترشکن را بررسی کنید')}
+  };
+  if(typeof storeInvalidateToken==='function')storeInvalidateToken=function(){db.settings.storeToken='';db.settings.masterToken='';db.settings.tokenLabel='';db.settings.isMaster=false;db.settings.storeCode='';db.settings.storeName='';db.store=null;db.products=[];db.lots=[];db.ledger=[];db.prices=[];db.transfers=[];storePending={};storeProfile=STORE_PROFILE;storeNet={state:'offline',error:'',lastSync:0};closeModal();saveDB();renderAll();applyStoreUI();updateNetStatusUI();storeToast(L('Access was not accepted. Enter a valid key to continue.','توکن پذیرفته نشد؛ برای ادامه توکن معتبر وارد کن.'),true)};
+  storeAccountPanel=function(){
+    const p=storeProfile||{};
+    const last=storeNet.lastSync?faDateTime(storeNet.lastSync):L('Not synced yet','هنوز همگام‌سازی نشده');
+    const status=storeNet.state==='online'?L('Connected','متصل'):storeNet.state==='syncing'?L('Syncing','در حال همگام‌سازی'):L('Offline','قطع');
+    openModal(L('Store account','وضعیت فروشگاه'),
+      '<div class="account-grid">'+
+      '<div class="account-cell"><small>'+L('Workspace','فضای کاری')+'</small><b>'+esc(db.settings.storeName||p.display_name||L('Store','مدیریت فروشگاه'))+'</b></div>'+
+      '<div class="account-cell"><small>'+L('Connection','وضعیت')+'</small><b>'+status+'</b></div>'+
+      '<div class="account-cell"><small>'+L('Last synced','آخرین همگام‌سازی')+'</small><b>'+esc(last)+'</b></div>'+
+      '<div class="account-cell"><small>'+L('Signed in as','یوزرنیم (توکن)')+'</small><b>'+esc(db.settings.tokenLabel||(db.settings.isMaster?L('Manager','مدیر'):'—'))+'</b></div>'+
+      '</div>'+
+      '<p class="panel-hint">'+L('The product catalog is shared. Expiry batches, inventory, price checks, and transfers belong to this store. Personal reminders, tasks, and goals stay on this device.','محصولات بین همه فروشگاه‌ها مشترک است؛ سری‌های انقضا، فیره و اضافه، مغایرت قیمت و ترانسفر مال هر فروشگاه جدا هستند. اطلاعات شخصی (یادآورها، کارهای شخصی و اهداف) روی همین دستگاه می‌ماند.')+'</p>'+
+      '<div class="btn-row"><button class="btn" onclick="storeBootstrap()">'+L('Sync now','همگام‌سازی الان')+'</button></div>'+
+      '<div class="btn-row">'+(db.settings.isMaster?'<button class="btn" onclick="openMasterOverview()">'+L('Read-only store overview','نمای فروشگاه‌ها')+'</button><button class="btn secondary" onclick="openTokenAdmin()">'+L('Manage access','مدیریت توکن‌ها')+'</button>':'')+
+      '<button class="btn secondary" onclick="storeServerForm()">'+L('Account access','سرور و توکن')+'</button></div>');
+  };
+  storeServerForm=function(){openModal(L('Account access','سرور و توکن'),
+    field(L('Personal access key','توکن دسترسی'),'token',storeToken(),'password')+
+    '<div id="tokenVerifyOut"></div>'+
+    '<p class="panel-hint">'+L('Enter the personal access key provided to you.','توکن شخصی خودت را اینجا وارد کن؛ با «بررسی توکن» می‌بینی برای کدام فروشگاه صادر شده. توکن را از پشتیبانی یا مدیر بگیر.')+'</p>'+
+    '<div class="btn-row"><button class="btn" onclick="storeSaveServer()">'+L('Save and connect','ذخیره')+'</button><button class="btn secondary" onclick="storeVerifyToken()">'+L('Verify key','بررسی توکن')+'</button>'+(db.settings.isMaster?'<button class="btn secondary" onclick="openTokenAdmin()">'+L('Manage access','مدیریت توکن‌ها')+'</button>':'')+'</div>')};
+  storeVerifyToken=async function(){
+    const out=document.getElementById('tokenVerifyOut'),input=document.querySelector('#modalBackdrop input[name="token"]'),raw=((input&&input.value)||'').trim();
+    if(!raw){if(out)out.innerHTML='<p class="setting-note">'+L('Enter an access key first.','اول توکن را وارد کن.')+'</p>';return}
+    if(out)out.innerHTML='<p class="setting-note">'+L('Verifying…','در حال بررسی توکن…')+'</p>';
+    try{
+      const info=await storeHttp('GET','/whoami',null,null,raw);
+      if(info.kind==='personal'&&info.store){if(out)out.innerHTML='<p class="setting-note">'+L('This key is linked to <b>','این توکن برای فروشگاه <b>')+esc(info.store.name||'')+'</b>.</p>'}
+      else if(info.kind==='master'){if(out)out.innerHTML='<p class="setting-note">'+L('Manager access verified.','این توکن، توکن مدیر است.')+'</p>'}
+      else if(info.kind==='open'){if(out)out.innerHTML='<p class="setting-note">'+L('This key is not linked to a store.','سرور هنوز هیچ توکنی را نمی‌شناسد.')+'</p>'}
+      else{storeInvalidateToken();closeModal();return}
+    }catch(e){if(e&&e.status===401){storeInvalidateToken();closeModal();return}if(out)out.innerHTML='<p class="setting-note">'+esc(storeErrorText(e))+'</p>'}
+  };
+  storeSaveServer=async function(){
+    const raw=(formData().token||'').trim(),out=document.getElementById('tokenVerifyOut');
+    if(!raw){closeModal();storeInvalidateToken();return}
+    if(out)out.innerHTML='<p class="setting-note">'+L('Verifying access…','در حال بررسی توکن…')+'</p>';
+    try{
+      const info=await storeHttp('GET','/whoami',null,null,raw),
+        master=info.kind==='master',
+        personal=info.kind==='personal'&&info.store&&String(info.store.code||'').trim();
+      if(!master&&!personal){closeModal();storeInvalidateToken();return}
+      const currentStoreCode=String(db.settings.storeCode||(db.store&&db.store.store&&db.store.store.code)||'').trim(),
+        targetStoreCode=personal?String(info.store.code||'').trim():'';
+      const changed=raw!==storeToken()||(!!currentStoreCode&&(!personal||currentStoreCode!==targetStoreCode));
+      if(changed){db.products=[];db.lots=[];db.ledger=[];db.prices=[];db.transfers=[];db.store=null;db.settings.storeCode='';db.settings.storeName='';storePending={};storeProfile=STORE_PROFILE;storeNet={state:'offline',error:'',lastSync:0}}
+      db.settings.storeToken=raw;db.settings.isMaster=master;db.settings.tokenLabel=personal?(info.label||''):'';
+      db.settings.masterToken=master?raw:'';
+      if(personal){db.settings.storeCode=targetStoreCode;db.settings.storeName=info.store.name||''}
+      saveDB();closeModal();applyTokenGate();
+      storeToast(L('Access verified. Syncing your workspace…','توکن ذخیره شد؛ در حال اتصال…'));
+      await storeBootstrap({silent:true});
+    }catch(e){
+      if(e&&(e.status===401||e.message==='unauthorized')){closeModal();storeInvalidateToken();return}
+      if(out)out.innerHTML='<p class="setting-note">'+esc(storeErrorText(e))+'</p>';
+      storeToast(L('Could not verify access. Your current account is unchanged.','بررسی ممکن نشد؛ تنظیم فعلی تغییر نکرد.'),true);
+    }
+  };
+  const nav=document.querySelector('.main-nav');
+  if(nav){const order=['home','store','personal','profile','settings'];order.forEach(id=>{const btn=nav.querySelector('[onclick="go(\''+id+'\',this)"]');if(btn)nav.appendChild(btn)})}
+  go=function(id,btn){document.querySelectorAll('.page').forEach(page=>page.classList.remove('active','entering'));const target=document.getElementById(id);if(!target)return;target.classList.add('active','entering');clearTimeout(go._t);go._t=setTimeout(()=>target.classList.remove('entering'),460);document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));if(btn&&btn.classList.contains('nav-btn'))btn.classList.add('active');else{const index={home:0,store:1,personal:2,profile:3,settings:4,products:1,newlot:1,calendar:1,transfer:1,ledger:1,price:1,history:1}[id];document.querySelectorAll('.nav-btn')[index]?.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'});renderAll();updateNetStatusUI()};
+  function applyLocaleChrome(){
+    const fa=isFa();
+    const days=fa?['ش','ی','د','س','چ','پ','ج']:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+    document.querySelectorAll('.weekdays div').forEach((day,index)=>day.textContent=days[index]||'');
+    document.querySelectorAll('#calendar .cal-head .month-btn').forEach((button,index)=>button.textContent=index===0?(fa?'›':'‹'):(fa?'‹':'›'));
+    const langCell=document.querySelector('[data-setting="language"] .setting-end');
+    if(langCell)langCell.textContent=fa?'فارسی':'English';
+    document.querySelectorAll('[data-lang-opt]').forEach(b=>b.classList.toggle('on',(fa?'fa':'en')===b.dataset.langOpt));
+    setJalMonths();
+  }
+  window.applyLanguage=function(){
+    const fa=isFa();
+    document.documentElement.lang=fa?'fa':'en';
+    document.documentElement.dir=fa?'rtl':'ltr';
+    applyLocaleChrome();
+    if(typeof renderAll==='function'){try{renderAll()}catch(e){}}
+    translateDocument();
+    if(typeof updateNetStatusUI==='function')updateNetStatusUI();
+  };
+  function langOptionRow(code,label,cur){
+    return '<div class="data-card" style="cursor:pointer" onclick="chooseLanguage(\''+code+'\')"><div class="main"><b>'+label+'</b><small>'+(cur===code?L('Selected','انتخاب‌شده'):'')+'</small></div>'+(cur===code?'<span class="tag tag-ok">'+L('Active','فعال')+'</span>':'')+'</div>';
+  }
+  window.chooseLanguage=function(code){
+    db.settings.language=code==='fa'?'fa':'en';
+    saveDB();closeModal();applyLanguage();
+    storeToast(L('Language updated.','زبان برنامه تغییر کرد.'));
+  };
+  const baseSettingAction=window.settingAction;
+  window.settingAction=function(s){
+    if(s==='language'){
+      const cur=isFa()?'fa':'en';
+      openModal(L('Language','زبان برنامه'),
+        '<div class="data-list">'+
+        langOptionRow('en','English',cur)+
+        langOptionRow('fa','فارسی',cur)+
+        '</div><p class="panel-hint">'+L('Dates use the Jalali calendar in both languages.','تاریخ‌ها در هر دو زبان با تقویم شمسی ثبت می‌شوند.')+'</p>');
+      return;
+    }
+    if(baseSettingAction)baseSettingAction(s);
+  };
+  if(typeof buildNotificationItems==='function'){const original=buildNotificationItems;buildNotificationItems=function(){const items=original();return isFa()?items:items.map(item=>({...item,title:translateText(item.title),body:translateText(item.body||'')}))}}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-lang-opt]');if(b)chooseLanguage(b.dataset.langOpt)});
+  new MutationObserver(translateDocument).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+  applyLanguage();
+})();
+</script>
+<script>
+/* Aurora bottom-nav capsule: slides under the active tab */
+(function(){
+  const nav=document.querySelector('.main-nav');
+  if(!nav)return;
+  const cap=document.createElement('span');
+  cap.className='capsule';
+  cap.style.transform='translateX(-999px)';
+  nav.prepend(cap);
+  function place(){
+    const on=nav.querySelector('.nav-btn.active');
+    if(!on){cap.style.opacity='0';return}
+    cap.style.opacity='1';
+    cap.style.width=(on.offsetWidth+8)+'px';
+    cap.style.transform='translateX('+(on.offsetLeft-4)+'px)';
+  }
+  const prevGo=window.go;
+  window.go=function(id,btn){const r=prevGo?prevGo(id,btn):undefined;requestAnimationFrame(place);return r};
+  window.addEventListener('resize',place);
+  window.addEventListener('load',place);
+  requestAnimationFrame(place);
+  setTimeout(place,80);setTimeout(place,400);
+})();
+</script>
+<script>
+/* ---------- direct access request: user asks, manager approves, key lands automatically ---------- */
+(function(){
+  let pollTimer=null;
+  const reqId=()=>String((db.settings||{}).accessRequestId||'');
+  function noteWaiting(){
+    const el=document.getElementById('accessReqGateNote');
+    if(el)el.textContent=(reqId()&&!storeToken())?'Request sent — waiting for the manager to approve it.':'';
+  }
+  async function adopt(raw){
+    db.settings.storeToken=raw;
+    db.settings.isMaster=false;
+    db.settings.tokenLabel=db.settings.accessReqLabel||'';
+    try{
+      const info=await storeHttp('GET','/whoami',null,null,raw);
+      if(info.kind==='personal'&&info.store){
+        db.settings.storeCode=String(info.store.code||'').trim();
+        db.settings.storeName=info.store.name||'';
+        db.settings.tokenLabel=info.label||db.settings.tokenLabel;
+      }
+    }catch(e){}
+    try{await storeHttp('POST','/access-requests/'+encodeURIComponent(reqId())+'/claim')}catch(e){}
+    db.settings.accessRequestId='';
+    saveDB();closeModal();applyTokenGate();noteWaiting();
+    storeToast('Access approved. Opening your store…');
+    await storeBootstrap({silent:true});
+  }
+  async function refresh(verbose){
+    const id=reqId();if(!id)return;
+    let r=null;
+    try{r=await storeHttp('GET','/access-requests/'+encodeURIComponent(id))}
+    catch(e){if(verbose)storeToast(storeErrorText(e),true);return}
+    if(r.status==='approved'&&r.token){if(pollTimer)clearInterval(pollTimer);pollTimer=null;await adopt(r.token);return}
+    if(r.status==='rejected'){if(pollTimer)clearInterval(pollTimer);pollTimer=null;
+      if(verbose)storeToast('The manager rejected this request.',true)}
+    const out=document.getElementById('accessReqOut');
+    if(out){const map={pending:'Waiting for the manager to approve.',rejected:'The manager rejected this request.',claimed:'Access is already set up.'};
+      out.innerHTML='<p class="setting-note">'+(map[r.status]||('Status: '+esc(r.status)))+'</p>'}
+    if(r.status==='pending'&&!pollTimer)poll();
+  }
+  function poll(){
+    if(pollTimer)clearInterval(pollTimer);
+    pollTimer=setInterval(()=>{
+      if(!reqId()||storeToken()){clearInterval(pollTimer);pollTimer=null;return}
+      refresh(false);
+    },10000);
+  }
+  window.openAccessRequestForm=async function(){
+    const id=reqId();
+    openModal('Request direct access',
+      '<p class="panel-hint">Send your username and store code to the manager. Once it is approved, the access key is placed here automatically.</p>'+
+      field('Username (shown to the manager)','arLabel',db.settings.accessReqLabel||'')+
+      field('Store code','arStore',db.settings.accessReqStore||'','text','dir="ltr" autocomplete="off" spellcheck="false"')+
+      '<div id="accessReqOut"></div>'+
+      '<div class="btn-row"><button class="btn" onclick="submitAccessRequest()">Send request</button>'+
+      (id?'<button class="btn secondary" onclick="checkAccessRequest()">Check now</button><button class="btn ghost" onclick="forgetAccessRequest()">Remove from this device</button>':'')+
+      '</div>');
+    if(id)refresh(false);
+  };
+  window.submitAccessRequest=async function(){
+    const f=formData();
+    const label=String(f.arLabel||'').trim().slice(0,80);
+    const code=normalizeStoreCode(f.arStore||'');
+    const out=document.getElementById('accessReqOut');
+    if(!label){if(out)out.innerHTML='<p class="setting-note">Enter a username.</p>';return}
+    if(!code){if(out)out.innerHTML='<p class="setting-note">Enter a valid store code (letters, numbers and dashes).</p>';return}
+    if(out)out.innerHTML='<p class="setting-note">Sending…</p>';
+    try{
+      const r=await storeApi('POST','/access-requests',{label:label,store_code:code});
+      db.settings.accessRequestId=r.id;
+      db.settings.accessReqLabel=label;
+      db.settings.accessReqStore=code;
+      saveDB();
+      closeModal();applyTokenGate();noteWaiting();
+      if(r.status==='approved'){await refresh(false);return}
+      storeToast('Request sent. It waits for the manager to approve it.');
+      poll();
+    }catch(e){
+      if(out)out.innerHTML='<p class="setting-note">'+esc(storeErrorText(e))+'</p>';
+    }
+  };
+  window.checkAccessRequest=function(){refresh(true)};
+  window.forgetAccessRequest=function(){
+    if(pollTimer)clearInterval(pollTimer);pollTimer=null;
+    db.settings.accessRequestId='';
+    saveDB();closeModal();applyTokenGate();noteWaiting();
+    storeToast('Removed from this device. Ask the manager to reject it if it is still pending.');
+  };
+  /* manager side: list and decide requests inside the token panel */
+  const baseRenderTokenList=window.renderTokenList;
+  window.renderTokenList=async function(){
+    if(baseRenderTokenList)await baseRenderTokenList();
+    const wrap=document.getElementById('tokenListWrap');if(!wrap)return;
+    let html='<div class="section-title">Access requests</div>';
+    try{
+      const d=await storeAdminApi('GET','/access-requests');
+      const rows=d.requests||[];
+      html+=rows.length?rows.map(r=>
+        '<div class="data-card"><div class="main"><b>'+esc(r.label||'unnamed')+'</b>'+
+        '<small>Store: <b dir="ltr">'+esc(r.store_code)+'</b> · '+esc(r.status)+
+        (r.created_at?' · '+esc(String(r.created_at).slice(0,16).replace('T',' ')):'')+'</small></div>'+
+        (r.status==='pending'?'<div class="actions"><button class="icon-btn" onclick="approveAccessRequest(\''+r.id+'\')">Approve</button><button class="icon-btn danger" onclick="rejectAccessRequest(\''+r.id+'\')">Reject</button></div>':'')+
+        '</div>').join(''):'<div class="empty-state">No access requests.</div>';
+    }catch(e){html+='<div class="empty-state">Could not load requests: '+esc(storeErrorText(e))+'</div>'}
+    wrap.insertAdjacentHTML('beforeend',html);
+  };
+  window.approveAccessRequest=async function(id){
+    try{
+      const r=await storeAdminApi('POST','/access-requests/'+encodeURIComponent(id)+'/approve');
+      await renderTokenList();
+      openModal('Access key issued — shown once',
+        '<p class="setting-note">For «'+esc(r.label||'unnamed')+'» · store <b dir="ltr">'+esc(r.store_code||'')+'</b>. '+
+        'Their app picks it up automatically; send it manually only if needed.</p>'+
+        '<div class="data-card" dir="ltr"><b style="word-break:break-all;font-size:13px" id="newTokRaw">'+esc(r.token||'')+'</b></div>'+
+        '<div class="btn-row"><button class="btn" onclick="copyNewToken()">Copy key</button></div>');
+      storeToast('Request approved.');
+    }catch(e){storeToast(storeErrorText(e),true)}
+  };
+  window.rejectAccessRequest=async function(id){
+    try{await storeAdminApi('POST','/access-requests/'+encodeURIComponent(id)+'/reject');
+      await renderTokenList();storeToast('Request rejected.')}
+    catch(e){storeToast(storeErrorText(e),true)}
+  };
+  /* boot: resume watching a pending request */
+  if(reqId()&&!storeToken()){refresh(false);poll()}
+  noteWaiting();
+})();
+</script>
+<script>
+/* history: server records with the username that made each change; local log as offline fallback */
+(function(){
+  const baseRenderHistory=window.renderHistory;
+  window.renderHistory=async function(){
+    const el=document.getElementById('historyList');
+    if(!el){if(baseRenderHistory)baseRenderHistory();return}
+    try{
+      const d=await storeApi('GET','/history?limit=150');
+      const rows=d.history||[];
+      if(rows.length){
+        el.innerHTML=rows.map(x=>'<div class="data-card"><div class="main"><b>'+esc(x.action)+'</b><small>'+
+          esc(x.detail||'')+(x.created_at?' · '+esc(String(x.created_at).slice(0,16).replace('T',' ')):'')+
+          (x.actor?' · <b>'+esc(x.actor)+'</b>':'')+'</small></div></div>').join('');
+        return;
+      }
+      el.innerHTML=empty('No activity on the server yet.');
+    }catch(e){
+      if(baseRenderHistory)baseRenderHistory();
+    }
+  };
+})();
 </script>
 </body>
 </html>
