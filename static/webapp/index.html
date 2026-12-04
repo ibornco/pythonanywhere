@@ -350,8 +350,13 @@ body{background:#05090a}
 .app-glow .g2{width:66%;height:46%;bottom:-18%;left:-20%;
   background:radial-gradient(closest-side,#1b545680,transparent 74%);
   animation:glowDrift2 12s ease-in-out infinite alternate}
+.app-glow .g3{width:52%;height:36%;top:44%;right:26%;
+  background:radial-gradient(closest-side,#5e3f8e66,transparent 74%);
+  animation:glowDrift3 15s ease-in-out infinite alternate}
 @keyframes glowDrift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-12%,13%,0) scale(1.26)}}
 @keyframes glowDrift2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(13%,-12%,0) scale(1.2)}}
+@keyframes glowDrift3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-10%,-9%,0) scale(1.22)}}
+body.light .app-glow .g3{background:radial-gradient(closest-side,#dcd0f2,transparent 74%)}
 body.light .app-glow .g1{background:radial-gradient(closest-side,#cfe9d4,transparent 72%)}
 body.light .app-glow .g2{background:radial-gradient(closest-side,#d5e9ef,transparent 72%)}
 @media (prefers-reduced-motion:reduce){.app-glow i{animation:none}}
@@ -787,7 +792,7 @@ body.light .token-gate .setup-card{background:linear-gradient(160deg,#ffffff,#e9
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol>
 </svg>
 <div class="app">
-<div class="app-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<div class="app-glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 
 <header class="header">
  <div>
