@@ -1961,11 +1961,38 @@ async function storeIssueToken() {
   try {
     const r = await storeAdminApi('POST', '/tokens', { label: label, store_code: store });
     await renderTokenList();
-    out.innerHTML = '<p class="setting-note">توکن جدید فقط همین یک‌بار نشان داده می‌شود؛ همان را به دارنده‌اش بده تا در «سرور و توکن» وارد کند. این توکن فقط برای فروشگاه <b dir="ltr">' + esc(store) + '</b> باز می‌شود:</p>' +
-      '<div class="data-card" dir="ltr"><b style="word-break:break-all">' + esc(r.token) + '</b></div>';
+    /* پنجره مخصوص توکن خام: تنها جایی که نشان داده میشود، همراه دکمه کپی */
+    openModal('توکن جدید — فقط همین یک‌بار',
+      '<p class="setting-note">برای «' + esc(label || 'بدون نام') + '» · فروشگاه <b dir="ltr">' + esc(store) + '</b></p>' +
+      '<div class="data-card" dir="ltr"><b style="word-break:break-all;font-size:13px" id="newTokRaw">' + esc(r.token) + '</b></div>' +
+      '<div class="btn-row"><button class="btn" onclick="copyNewToken()">کپی توکن</button></div>' +
+      '<p class="setting-note">این توکن دیگر هیچ‌وقت نشان داده نمیشود (روی سرور رمزشده نگه داشته میشود). اگر گم شد، از فهرست لغوش کن و توکن تازه صادر کن. دارنده باید آن را در «سرور و توکن» وارد کند.</p>');
+    out.innerHTML = '';
   } catch (e) {
     out.innerHTML = '<p class="setting-note">' + esc(storeErrorText(e)) + '</p>';
   }
+}
+function copyNewToken() {
+  const el = document.getElementById('newTokRaw');
+  if (!el) return;
+  const text = el.textContent || '';
+  const done = () => storeToast('توکن کپی شد؛ برای دارنده‌اش بفرست.');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, () => copyFallback(text, done));
+  } else { copyFallback(text, done); }
+}
+function copyFallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  if (ok) done(); else storeToast('کپی نشد؛ متن را دستی انتخاب و کپی کن.', true);
 }
 async function storeRevokeToken(id) {
   try {
